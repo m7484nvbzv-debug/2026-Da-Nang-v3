@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>5人成團 峴港貴婦遊 · Da Nang 2026</title>
+  <title>5人成團 峴港貴婦遊 · 2026 慢活行程管家</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome Icons -->
@@ -11,7 +12,7 @@
   <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -19,20 +20,20 @@
         extend: {
           colors: {
             cream: '#FAF8F5',
-            sand: '#EFEAE2',
-            terracotta: '#C89B6E',
-            terracottaDark: '#B08254',
+            sand: '#EFECE6',
             emeraldDeep: '#1E3A3A',
-            sage: '#E6EFEA',
-            ink: '#2D2A26',
-            muted: '#7A7267',
+            terracotta: '#C89B6E',
+            terracottaDark: '#A67B50',
+            sage: '#E4ECE9',
+            ink: '#1F2933',
+            muted: '#616E7C'
           },
           fontFamily: {
-            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans TC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           },
           boxShadow: {
-            soft: '0 8px 24px -6px rgba(30, 58, 58, 0.12)',
-            card: '0 2px 12px rgba(45, 42, 38, 0.05)',
+            soft: '0 10px 28px -6px rgba(30, 58, 58, 0.14)',
+            card: '0 4px 16px -2px rgba(30, 58, 58, 0.06)'
           }
         }
       }
@@ -40,181 +41,260 @@
   </script>
 
   <style>
-    body {
-      background-color: #FAF8F5;
-      color: #2D2A26;
+    * {
       -webkit-tap-highlight-color: transparent;
-      padding-bottom: 88px;
+      box-sizing: border-box;
     }
-    /* Hide scrollbar for horizontal pill lists */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Smooth card expand/collapse */
-    .card-details {
-      transition: all 0.25s ease;
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF8F5;
+      color: #1F2933;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
     }
-
-    /* Toast animation */
-    @keyframes slideUpFade {
-      0% { opacity: 0; transform: translate(-50%, 16px); }
-      15% { opacity: 1; transform: translate(-50%, 0); }
-      85% { opacity: 1; transform: translate(-50%, 0); }
-      100% { opacity: 0; transform: translate(-50%, -8px); }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .toast-animate {
-      animation: slideUpFade 2.6s ease forwards;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .safe-pb {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .nav-safe-pb {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-terracotta/20">
+<body class="bg-cream text-ink antialiased selection:bg-terracotta/20">
 
-  <!-- Top Luxury Resort Header -->
-  <header class="bg-emeraldDeep text-cream rounded-b-3xl shadow-soft px-5 pt-6 pb-5 sticky top-0 z-30 overflow-hidden">
-    <!-- Subtle decorative circle -->
-    <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
-    <div class="absolute -bottom-16 -left-10 w-36 h-36 rounded-full bg-terracotta/15 pointer-events-none"></div>
-
-    <div class="max-w-md mx-auto relative z-10">
-      <div class="flex items-start justify-between gap-2">
+  <!-- ==================== TOP STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-sand">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-emeraldDeep text-terracotta flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-spa text-sm"></i>
+        </div>
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-wider uppercase bg-white/10 text-sand px-2.5 py-1 rounded-full mb-2">
-            <i class="fa-solid fa-sparkles text-terracotta"></i> Da Nang &amp; Hoi An · Girls' Trip
-          </span>
-          <h1 class="text-2xl font-bold tracking-tight text-white">5人成團 峴港貴婦遊</h1>
-          <p class="text-xs text-sand/90 mt-1 flex items-center gap-1.5">
-            <i class="fa-regular fa-calendar"></i> 2026/12/19 (六) – 12/22 (二)
-          </p>
-        </div>
-        <div class="text-right bg-white/10 backdrop-blur-sm rounded-2xl px-3 py-2 border border-white/10">
-          <div class="text-[10px] text-sand/80 uppercase tracking-wide">預估預算 / 人</div>
-          <div class="text-sm font-bold text-white mt-0.5">~HKD 2,230</div>
+          <h1 class="text-sm font-extrabold text-emeraldDeep tracking-tight leading-tight">5人成團 峴港貴婦遊</h1>
+          <p class="text-[11px] text-muted font-medium">2026/12/19 – 12/22 · Da Nang &amp; Hoi An</p>
         </div>
       </div>
-
-      <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-sand/90">
-        <div class="flex items-center gap-1.5 truncate pr-2">
-          <i class="fa-solid fa-hotel text-terracotta"></i>
-          <span class="truncate">Centre Point Danang Hotel &amp; Residence</span>
-        </div>
-        <button onclick="openMaps('Centre Point Danang Hotel and Residence')" class="shrink-0 bg-terracotta hover:bg-terracottaDark text-white text-[11px] font-medium px-2.5 py-1 rounded-full transition flex items-center gap-1">
-          <i class="fa-solid fa-location-dot"></i> 導航
-        </button>
-      </div>
+      <button onclick="switchTab('phrases')" class="bg-sage hover:bg-sage/80 text-emeraldDeep text-[11px] font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 border border-emeraldDeep/10">
+        <i class="fa-solid fa-taxi text-terracottaDark"></i> 酒店地址卡
+      </button>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="max-w-md mx-auto px-4 pt-4">
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-lg mx-auto px-4 pt-4 safe-pb">
 
     <!-- ==================== TAB 1: ITINERARY (行程) ==================== -->
     <section id="tab-itinerary" class="tab-section space-y-4">
-      <!-- Day Switcher Pills -->
-      <div id="day-pills" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
-
-      <!-- Day Header Summary Bar -->
-      <div id="day-summary-bar" class="bg-white rounded-2xl p-3.5 shadow-card border border-sand flex items-center justify-between gap-2">
-        <div>
-          <h2 id="day-title" class="text-sm font-bold text-emeraldDeep"></h2>
-          <p id="day-subtitle" class="text-xs text-muted mt-0.5"></p>
+      <!-- Resort Hero Summary Card -->
+      <div class="bg-emeraldDeep text-white rounded-3xl p-4 shadow-soft relative overflow-hidden space-y-3">
+        <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-terracotta/15 pointer-events-none"></div>
+        <div class="flex items-start justify-between gap-2 relative z-10">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-terracotta bg-white/10 px-2.5 py-0.5 rounded-full">
+              4D3N Luxury Girls' Trip
+            </span>
+            <h2 class="text-base font-bold text-white mt-1.5">Centre Point Danang Hotel</h2>
+            <p class="text-[11px] text-sand/85 mt-0.5">02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng</p>
+          </div>
+          <button onclick="copyText('Centre Point Danang Hotel & Residence - 02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng', '已複製酒店地址！')" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/10 shrink-0 transition">
+            <i class="fa-regular fa-copy text-terracotta"></i>
+          </button>
         </div>
-        <div class="text-right shrink-0">
-          <span id="day-budget-badge" class="inline-block bg-sage text-emeraldDeep text-xs font-semibold px-2.5 py-1 rounded-xl"></span>
+
+        <div class="grid grid-cols-2 gap-2 text-[11px] relative z-10">
+          <div class="bg-white/10 rounded-2xl px-3 py-2 border border-white/10">
+            <span class="text-sand/75 block text-[10px]">去程抵達 Arrival</span>
+            <strong class="text-white font-semibold">12/19 (六) 09:20</strong>
+          </div>
+          <div class="bg-white/10 rounded-2xl px-3 py-2 border border-white/10">
+            <span class="text-sand/75 block text-[10px]">回程起飛 Departure</span>
+            <strong class="text-white font-semibold">12/22 (二) 16:30</strong>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-white/10 relative z-10">
+          <span class="text-sand/90">成員：Penny · Momo · Chaney · Ceci · Jamie</span>
+          <span class="text-terracotta font-bold">預算 ~HKD 2,230/人</span>
         </div>
       </div>
 
-      <!-- Itinerary Cards List -->
+      <!-- Day Selector Pills -->
+      <div id="day-pills" class="grid grid-cols-4 gap-1.5"></div>
+
+      <!-- Daily Progress & Add Button Bar -->
+      <div class="flex items-center justify-between bg-white rounded-2xl px-3.5 py-2.5 border border-sand shadow-card">
+        <div class="text-xs font-semibold text-emeraldDeep">
+          <span id="day-heading-label">Day 1 (12/19 六)</span>
+          <span id="day-progress-text" class="text-[11px] text-muted font-normal ml-1.5">0/0 完成</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="day-est-cost" class="text-xs font-bold text-terracottaDark bg-cream px-2.5 py-1 rounded-lg border border-sand">~$0</span>
+          <button onclick="openItemModal()" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+            <i class="fa-solid fa-plus text-[10px] text-terracotta"></i> 新增
+          </button>
+        </div>
+      </div>
+
+      <!-- Itinerary Timeline List -->
       <div id="itinerary-list" class="space-y-3"></div>
-
-      <!-- Action Buttons: Add Stop & Reset Default -->
-      <div class="flex gap-2.5 pt-2">
-        <button onclick="openItemModal()" class="flex-1 bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-sm font-medium py-3 px-4 rounded-2xl shadow-card transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-plus"></i> 新增行程 Add Stop
-        </button>
-        <button onclick="confirmResetItinerary()" class="bg-white hover:bg-sand text-muted text-xs font-medium py-3 px-3.5 rounded-2xl border border-sand shadow-card transition flex items-center justify-center gap-1.5" title="重設為最新預設行程">
-          <i class="fa-solid fa-rotate-left"></i> 重設預設行程
-        </button>
-      </div>
     </section>
 
-    <!-- ==================== TAB 2: EXPLORE & POCKET LIST (探索清單) ==================== -->
+    <!-- ==================== TAB 2: EXPLORE DIRECTORY (探索) ==================== -->
     <section id="tab-explore" class="tab-section hidden space-y-3.5">
-      <!-- Top Summary Banner -->
-      <div class="bg-emeraldDeep text-white rounded-3xl p-4 shadow-soft flex items-center justify-between gap-3 relative overflow-hidden">
-        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-terracotta/20 pointer-events-none"></div>
-        <div class="relative z-10">
-          <div class="text-[11px] text-terracotta font-semibold uppercase tracking-wider">Pocket List &amp; Guide</div>
-          <h2 class="text-base font-bold text-white mt-0.5">峴港 &amp; 會安 精選探索清單</h2>
-          <p id="explore-summary-stats" class="text-xs text-sand/90 mt-1">共收錄 41 個精選地點 · 已收藏 0 個</p>
+      <div class="bg-emeraldDeep text-white rounded-3xl p-4 shadow-soft flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Curated Pocket List</span>
+          <h2 class="text-base font-bold mt-0.5">峴港 &amp; 會安精選口袋名單</h2>
+          <p class="text-[11px] text-sand/80 mt-0.5">高評價餐廳、美學咖啡、設計師小店與必去景點</p>
         </div>
-        <button onclick="openExploreAddModal()" class="relative z-10 shrink-0 bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold px-3 py-2.5 rounded-2xl shadow-sm transition flex items-center gap-1">
-          <i class="fa-solid fa-plus"></i> 新增口袋名單
+        <button onclick="openNewExploreModal()" class="bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition shrink-0 flex items-center gap-1">
+          <i class="fa-solid fa-plus"></i> 新增地點
         </button>
       </div>
 
-      <!-- Search Bar -->
+      <!-- Search Input -->
       <div class="relative">
-        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-xs"></i>
-        <input id="explore-search" type="text" oninput="renderExplore()" placeholder="搜尋景點、必吃菜式、風格或地區（例：煎餅、法包、燈籠）..." class="w-full bg-white border border-sand rounded-2xl pl-9 pr-9 py-2.5 text-xs focus:outline-none focus:border-terracotta shadow-card" />
-        <button id="explore-clear-search" onclick="clearExploreSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-xs">
-          <i class="fa-solid fa-circle-xmark"></i>
-        </button>
+        <i class="fa-solid fa-magnifying-glass text-muted text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="explore-search" type="text" oninput="renderExplore()" placeholder="搜尋店名、菜式或關鍵字（例：法餐、洗頭、會安）..." class="w-full bg-white border border-sand rounded-2xl pl-9 pr-4 py-2.5 text-xs focus:outline-none focus:border-terracotta shadow-card" />
       </div>
 
-      <!-- Filter Row 1: Category Filter Pills -->
+      <!-- Category Filter Pills -->
       <div id="explore-cat-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
 
-      <!-- Filter Row 2: Area Filter Pills -->
+      <!-- Area Filter Pills -->
       <div id="explore-area-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
 
-      <!-- Active Filter Info Bar -->
-      <div class="flex items-center justify-between text-[11px] text-muted px-1">
-        <span id="explore-result-count">顯示 41 個地點</span>
-        <button onclick="resetExploreFilters()" class="text-terracottaDark font-medium hover:underline">重設篩選</button>
+      <!-- Explore Results Counter -->
+      <div class="flex items-center justify-between px-1">
+        <span id="explore-count" class="text-[11px] font-semibold text-muted">顯示 0 個地點</span>
+        <span class="text-[11px] text-terracottaDark font-medium">點擊「+ 加入行程」可排入指定日子</span>
       </div>
 
-      <!-- Explore Spots Cards List -->
+      <!-- Explore Cards Container -->
       <div id="explore-list" class="space-y-3"></div>
     </section>
 
     <!-- ==================== TAB 3: EXPENSE SPLITTER (記帳) ==================== -->
-          <input id="exp-desc" type="text" placeholder="項目名稱（例：Ăn Thôi 午餐 / Grab 7人車）" class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+    <section id="tab-expenses" class="tab-section hidden space-y-4">
+      <!-- Total & Budget Overview Card -->
+      <div class="bg-emeraldDeep text-white rounded-3xl p-4 shadow-soft space-y-3 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-terracotta/15 pointer-events-none"></div>
+        <div class="flex items-start justify-between relative z-10">
+          <div>
+            <div class="text-[11px] text-terracotta font-semibold uppercase tracking-wider">Group Expense Tracker</div>
+            <h2 class="text-base font-bold text-white mt-0.5">5人公數記帳 &amp; 自動結算</h2>
+          </div>
+          <button type="button" onclick="openMembersModal()" class="bg-white/10 hover:bg-white/20 text-sand text-[11px] font-medium px-2.5 py-1.5 rounded-xl border border-white/10 transition flex items-center gap-1">
+            <i class="fa-solid fa-user-pen text-terracotta"></i> 編輯成員
+          </button>
+        </div>
+
+        <!-- Members Badge Row -->
+        <div id="members-chips" class="flex flex-wrap gap-1.5 relative z-10"></div>
+
+        <!-- Totals Grid -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1 relative z-10">
+          <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+            <div class="text-[10px] text-sand/80">全團總支出 Total Spent</div>
+            <div id="exp-total-hkd" class="text-lg font-bold text-white mt-0.5">HKD 0.0</div>
+            <div id="exp-total-vnd" class="text-[11px] text-terracotta font-medium">≈ 0 VND</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+            <div class="text-[10px] text-sand/80">人均花費 Per Person</div>
+            <div id="exp-avg-hkd" class="text-lg font-bold text-white mt-0.5">HKD 0</div>
+            <div id="exp-budget-status" class="text-[11px] text-sand/90">進度 0% (預算內)</div>
+          </div>
+        </div>
+
+        <!-- Budget Progress Bar -->
+        <div class="w-full bg-white/15 h-2 rounded-full overflow-hidden relative z-10">
+          <div id="exp-progress-bar" class="bg-terracotta h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Add New Expense Form Card -->
+      <div class="bg-white rounded-3xl p-4 shadow-card border border-sand space-y-3.5">
+        <h3 class="text-sm font-bold text-emeraldDeep flex items-center gap-1.5">
+          <i class="fa-solid fa-receipt text-terracotta"></i> 新增公數支出 Add Expense
+        </h3>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-medium text-muted mb-1">項目名稱 Item Description</label>
+            <input id="exp-desc" type="text" placeholder="例：Ăn Thôi 午餐 / Grab 7人車 / Trees Spa" class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
 
           <div class="flex gap-2">
-            <input id="exp-amount" type="number" inputmode="decimal" placeholder="金額 Amount" class="flex-1 bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
-            <div class="flex bg-cream border border-sand rounded-xl p-1 shrink-0">
-              <button type="button" id="curr-vnd-btn" onclick="setExpenseCurrency('VND')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldDeep text-white transition">VND</button>
-              <button type="button" id="curr-hkd-btn" onclick="setExpenseCurrency('HKD')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-muted transition">HKD</button>
+            <div class="flex-1">
+              <label class="block text-[11px] font-medium text-muted mb-1">金額 Amount</label>
+              <input id="exp-amount" type="number" inputmode="decimal" placeholder="輸入金額" class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-muted mb-1">幣別 Currency</label>
+              <div class="flex bg-cream border border-sand rounded-xl p-1 shrink-0 h-[42px]">
+                <button type="button" id="curr-vnd-btn" onclick="setExpenseCurrency('VND')" class="px-3 rounded-lg text-xs font-semibold bg-emeraldDeep text-white transition">VND</button>
+                <button type="button" id="curr-hkd-btn" onclick="setExpenseCurrency('HKD')" class="px-3 rounded-lg text-xs font-semibold text-muted transition">HKD</button>
+              </div>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-muted mb-1">誰先墊付 Paid By</label>
-              <select id="exp-paidby" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta"></select>
+              <label class="block text-[11px] font-medium text-muted mb-1">分類 Category</label>
+              <select id="exp-category" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-xs font-medium focus:outline-none focus:border-terracotta">
+                <option value="🍽️ 餐飲">🍽️ 餐飲 Dining</option>
+                <option value="🚗 交通Grab">🚗 交通 Grab</option>
+                <option value="💆‍♀️ 按摩SPA">💆‍♀️ 按摩 SPA</option>
+                <option value="🛍️ 購物">🛍️ 購物 Shopping</option>
+                <option value="🎫 門票/其他">🎫 門票/其他</option>
+              </select>
             </div>
             <div>
-              <label class="block text-[11px] text-muted mb-1">日期 / 分類 Day</label>
-              <select id="exp-day" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
-                <option value="Day 1">Day 1 (12/19)</option>
-                <option value="Day 2">Day 2 (12/20)</option>
-                <option value="Day 3">Day 3 (12/21)</option>
-                <option value="Day 4">Day 4 (12/22)</option>
+              <label class="block text-[11px] font-medium text-muted mb-1">日期 Day</label>
+              <select id="exp-day" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-xs font-medium focus:outline-none focus:border-terracotta">
+                <option value="Day 1">Day 1 (12/19 六)</option>
+                <option value="Day 2">Day 2 (12/20 日)</option>
+                <option value="Day 3">Day 3 (12/21 一)</option>
+                <option value="Day 4">Day 4 (12/22 二)</option>
                 <option value="共用">其他共用</option>
               </select>
             </div>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-[11px] text-muted">分攤成員 Split Between</label>
-              <button type="button" onclick="toggleAllSplit()" class="text-[11px] text-terracotta font-medium">全選 / 取消</button>
+          <!-- Payer Selector: Pill Buttons + Synced Select -->
+          <div class="bg-cream/60 p-3 rounded-2xl border border-sand space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-emeraldDeep flex items-center gap-1">
+                <i class="fa-solid fa-hand-holding-dollar text-terracotta"></i> 誰先墊付 Who Paid
+              </label>
+              <select id="exp-paidby" onchange="selectPayer(this.value)" class="bg-white border border-sand rounded-lg px-2 py-1 text-xs font-semibold text-emeraldDeep focus:outline-none focus:border-terracotta"></select>
             </div>
-            <div id="exp-split-checkboxes" class="flex flex-wrap gap-2"></div>
+            <div id="exp-payer-pills" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <button onclick="addExpense()" class="w-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition">
-            <i class="fa-solid fa-plus-circle mr-1"></i> 記錄支出 Save Expense
+          <!-- Split Between Selector: Interactive Multi-Select Pill Buttons -->
+          <div class="bg-cream/60 p-3 rounded-2xl border border-sand space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-emeraldDeep flex items-center gap-1">
+                <i class="fa-solid fa-users text-terracotta"></i> 分攤成員 Split Between (<span id="split-count-label">5/5</span>)
+              </label>
+              <button type="button" onclick="toggleAllSplit()" class="text-[11px] bg-white border border-sand text-terracottaDark font-semibold px-2.5 py-1 rounded-lg hover:bg-sand/50 transition">
+                全選 / 取消
+              </button>
+            </div>
+            <div id="exp-split-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <button type="button" onclick="addExpense()" class="w-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-plus-circle"></i> 記錄支出 Save Expense
           </button>
         </div>
       </div>
@@ -222,7 +302,7 @@
       <!-- Settlement Calculator (誰應該付給誰) -->
       <div class="bg-white rounded-2xl p-4 shadow-card border border-sand space-y-3">
         <h3 class="text-sm font-bold text-emeraldDeep flex items-center gap-1.5">
-          <i class="fa-solid fa-scale-balanced text-terracotta"></i> 結算轉帳建議 Settlement Plan
+          <i class="fa-solid fa-scale-balanced text-terracotta"></i> 誰給誰多少錢 Settlement Plan
         </h3>
         <div id="settlement-list" class="space-y-2 text-sm"></div>
 
@@ -244,59 +324,43 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: CONVERTER (匯率) ==================== -->
+    <!-- ==================== TAB 4: CONVERTER (匯率) ==================== -->
     <section id="tab-converter" class="tab-section hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-sand space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-emeraldDeep flex items-center gap-2">
-            <i class="fa-solid fa-coins text-terracotta"></i> 即時匯率換算 VND ⇄ HKD
-          </h2>
-        </div>
-
-        <!-- Editable Rate -->
-        <div class="bg-cream rounded-2xl p-3 flex items-center justify-between border border-sand">
-          <span class="text-xs font-medium text-muted">目前匯率 Rate：1 HKD =</span>
-          <div class="flex items-center gap-1.5">
-            <input id="rate-input" type="number" value="3250" onchange="updateRate()" class="w-24 bg-white border border-sand rounded-lg px-2 py-1 text-right text-sm font-bold text-emeraldDeep focus:outline-none focus:border-terracotta" />
-            <span class="text-xs font-semibold text-muted">VND</span>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Instant Currency</span>
+            <h2 class="text-base font-bold text-emeraldDeep">越南盾 ⇄ 港幣即時換算</h2>
+          </div>
+          <div class="flex items-center gap-1.5 bg-cream px-2.5 py-1.5 rounded-xl border border-sand">
+            <span class="text-[11px] text-muted">1 HKD =</span>
+            <input id="rate-input" type="number" value="3250" oninput="updateExchangeRate(this.value)" class="w-14 bg-white border border-sand rounded-lg px-1.5 py-0.5 text-xs font-bold text-emeraldDeep text-center focus:outline-none focus:border-terracotta" />
+            <span class="text-[11px] text-muted">₫</span>
           </div>
         </div>
 
-        <!-- VND Input -->
+        <div class="space-y-3">
+          <div class="bg-cream rounded-2xl p-3.5 border border-sand">
+            <label class="block text-[11px] font-semibold text-muted mb-1">越南盾 VND (₫)</label>
+            <input id="conv-vnd" type="number" inputmode="decimal" placeholder="輸入 VND 金額，例如 350000" oninput="convertFromVND(this.value)" class="w-full bg-transparent text-xl font-extrabold text-emeraldDeep focus:outline-none" />
+          </div>
+
+          <div class="bg-sage/60 rounded-2xl p-3.5 border border-emeraldDeep/10">
+            <label class="block text-[11px] font-semibold text-emeraldDeep mb-1">港幣 HKD ($)</label>
+            <input id="conv-hkd" type="number" inputmode="decimal" placeholder="輸入 HKD 金額，例如 100" oninput="convertFromHKD(this.value)" class="w-full bg-transparent text-xl font-extrabold text-terracottaDark focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Quick VND Presets -->
         <div>
-          <label class="block text-xs font-semibold text-muted mb-1">越南盾 Vietnamese Dong (VND)</label>
-          <div class="relative">
-            <input id="conv-vnd" type="number" inputmode="decimal" placeholder="輸入越南盾金額" oninput="convertFromVND()" class="w-full bg-cream border border-sand rounded-2xl px-4 py-3.5 text-lg font-bold text-ink focus:outline-none focus:border-terracotta pr-16" />
-            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-muted">VND</span>
-          </div>
-        </div>
-
-        <!-- Swap Indicator -->
-        <div class="flex justify-center -my-1">
-          <div class="w-9 h-9 rounded-full bg-sage text-emeraldDeep flex items-center justify-center shadow-sm">
-            <i class="fa-solid fa-arrow-down-up-across-line text-sm"></i>
-          </div>
-        </div>
-
-        <!-- HKD Input -->
-        <div>
-          <label class="block text-xs font-semibold text-muted mb-1">港幣 Hong Kong Dollar (HKD)</label>
-          <div class="relative">
-            <input id="conv-hkd" type="number" inputmode="decimal" placeholder="輸入港幣金額" oninput="convertFromHKD()" class="w-full bg-cream border border-sand rounded-2xl px-4 py-3.5 text-lg font-bold text-terracotta focus:outline-none focus:border-terracotta pr-16" />
-            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-muted">HKD</span>
-          </div>
-        </div>
-
-        <!-- Quick Preset Chips -->
-        <div>
-          <div class="text-xs font-medium text-muted mb-2">常用越南盾金額快速換算 Quick Tap</div>
+          <div class="text-[11px] font-semibold text-muted mb-2">常見越南盾面額速算 Quick Presets：</div>
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="setQuickVND(50000)" class="bg-cream hover:bg-sand border border-sand rounded-xl py-2 text-xs font-semibold text-ink transition">50,000 ₫</button>
-            <button onclick="setQuickVND(100000)" class="bg-cream hover:bg-sand border border-sand rounded-xl py-2 text-xs font-semibold text-ink transition">100,000 ₫</button>
-            <button onclick="setQuickVND(200000)" class="bg-cream hover:bg-sand border border-sand rounded-xl py-2 text-xs font-semibold text-ink transition">200,000 ₫</button>
-            <button onclick="setQuickVND(500000)" class="bg-cream hover:bg-sand border border-sand rounded-xl py-2 text-xs font-semibold text-ink transition">500,000 ₫</button>
-            <button onclick="setQuickVND(1000000)" class="bg-cream hover:bg-sand border border-sand rounded-xl py-2 text-xs font-semibold text-ink transition">1,000,000 ₫</button>
-            <button onclick="setQuickVND(2000000)" class="bg-cream hover:bg-sand border border-sand rounded-xl py-2 text-xs font-semibold text-ink transition">2,000,000 ₫</button>
+            <button type="button" onclick="setQuickVND(50000)" class="bg-cream hover:bg-sand text-emeraldDeep text-xs font-bold py-2 rounded-xl border border-sand transition">50,000 ₫</button>
+            <button type="button" onclick="setQuickVND(100000)" class="bg-cream hover:bg-sand text-emeraldDeep text-xs font-bold py-2 rounded-xl border border-sand transition">100,000 ₫</button>
+            <button type="button" onclick="setQuickVND(200000)" class="bg-cream hover:bg-sand text-emeraldDeep text-xs font-bold py-2 rounded-xl border border-sand transition">200,000 ₫</button>
+            <button type="button" onclick="setQuickVND(350000)" class="bg-cream hover:bg-sand text-emeraldDeep text-xs font-bold py-2 rounded-xl border border-sand transition">350,000 ₫</button>
+            <button type="button" onclick="setQuickVND(500000)" class="bg-cream hover:bg-sand text-emeraldDeep text-xs font-bold py-2 rounded-xl border border-sand transition">500,000 ₫</button>
+            <button type="button" onclick="setQuickVND(1000000)" class="bg-cream hover:bg-sand text-emeraldDeep text-xs font-bold py-2 rounded-xl border border-sand transition">1,000,000 ₫</button>
           </div>
         </div>
       </div>
@@ -310,669 +374,519 @@
         </div>
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900 flex items-start gap-2">
           <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5"></i>
-          <span><strong>防呆提醒：</strong><span class="text-blue-700 font-bold">20,000 ₫</span> 與 <span class="text-cyan-700 font-bold">500,000 ₫</span> 同為藍色系，付錢時務必數清楚「0」的數量！</span>
+          <span><strong>防呆提醒：</strong><span class="text-blue-700 font-bold">20,000 ₫</span> 與 <span class="text-cyan-700 font-bold">500,000 ₫</span> 同為藍色系；<span class="text-amber-800 font-bold">10,000 ₫</span> 與 <span class="text-orange-700 font-bold">200,000 ₫</span> 皆偏暖黃橘色，付錢時務必數清楚「0」的數量！</span>
         </div>
-          <div class="overflow-hidden rounded-2xl border border-sand">
-          <table class="w-full text-xs text-left">
-            <thead class="bg-cream text-muted">
-              <tr>
-                <th class="py-2.5 px-3 font-semibold">日期</th>
-                <th class="py-2.5 px-3 font-semibold">主題</th>
-                <th class="py-2.5 px-3 font-semibold text-right">預估 / 人</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-sand">
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-emeraldDeep">Day 1<br><span class="text-[10px] font-normal text-muted">12/19 六</span></td>
-                <td class="py-2.5 px-3">Ăn Thôi、設計師掃貨、Trees Spa、4P's</td>
-                <td class="py-2.5 px-3 text-right font-semibold">~HKD 735</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-emeraldDeep">Day 2<br><span class="text-[10px] font-normal text-muted">12/20 日</span></td>
-                <td class="py-2.5 px-3">會安古鎮、Morning Glory、燈籠夜色</td>
-                <td class="py-2.5 px-3 text-right font-semibold">~HKD 535</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-emeraldDeep">Day 3<br><span class="text-[10px] font-normal text-muted">12/21 一</span></td>
-                <td class="py-2.5 px-3">Herbal Spa、美溪沙灘、Le Comptoir</td>
-                <td class="py-2.5 px-3 text-right font-semibold">~HKD 1,140</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-emeraldDeep">Day 4<br><span class="text-[10px] font-normal text-muted">12/22 二</span></td>
-                <td class="py-2.5 px-3">伴手禮衝刺、LoCo 海鮮告別宴、返港</td>
-                <td class="py-2.5 px-3 text-right font-semibold">~HKD 345</td>
-              </tr>
-              <tr class="bg-sage/60 font-bold text-emeraldDeep">
-                <td colspan="2" class="py-3 px-3">4 天核心預算目標 (不含個人購物)</td>
-                <td class="py-3 px-3 text-right text-sm text-terracottaDark">~HKD 2,230</td>
-              </tr>
-            </tbody>
-          </table>
+        <div id="banknote-guide" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PHRASEBOOK & DRIVER CARD (越語) ==================== -->
+    <section id="tab-phrases" class="tab-section hidden space-y-4">
+      <!-- Big Driver Card -->
+      <div class="bg-emeraldDeep text-white rounded-3xl p-5 shadow-soft space-y-3 relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-terracotta/15 pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">Taxi &amp; Grab Driver Card</span>
+          <button type="button" onclick="copyText('Centre Point Danang Hotel & Residence - 02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng', '已複製酒店越南文地址！')" class="bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-regular fa-copy"></i> 複製地址
+          </button>
+        </div>
+        <div class="bg-white text-ink rounded-2xl p-4 space-y-1.5 relative z-10">
+          <div class="text-xs font-semibold text-muted">請載我們回這間酒店（給司機看）：</div>
+          <div class="text-lg font-extrabold text-emeraldDeep leading-snug">Xin đưa tôi về khách sạn Centre Point Danang</div>
+          <div class="text-sm font-bold text-terracottaDark pt-1 border-t border-sand">
+            02 Nguyễn Thị Minh Khai, Thạch Thang, Hải Châu, Đà Nẵng
+          </div>
+        </div>
+      </div>
+
+      <!-- Phrasebook Category Pills -->
+      <div id="phrase-category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+
+      <!-- Phrase Cards -->
+      <div id="phrase-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 6: BACKUP & SYNC (備份) ==================== -->
+    <section id="tab-sync" class="tab-section hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 shadow-card border border-sand space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-emeraldDeep flex items-center gap-2">
+            <i class="fa-solid fa-share-nodes text-terracotta"></i> 姐妹群組同步備份 WhatsApp Sync
+          </h2>
+          <button type="button" onclick="openResetModal()" class="text-[11px] text-terracottaDark font-semibold hover:underline shrink-0">
+            重設為預設行程
+          </button>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">
+          所有行程勾選與公數記帳皆安全儲存在你手機的瀏覽器內。若要與 <strong>Penny、Momo、Chaney、Ceci、Jamie</strong> 同步最新公數，只需複製下方備份碼貼到 WhatsApp 群組即可！
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="copyBackupJSON()" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-xs font-semibold py-3 px-3 rounded-2xl transition flex items-center justify-center gap-1.5">
+            <i class="fa-regular fa-copy text-terracotta"></i> 複製同步碼
+          </button>
+          <button type="button" onclick="exportJSONFile()" class="bg-cream hover:bg-sand text-emeraldDeep border border-sand text-xs font-semibold py-3 px-3 rounded-2xl transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-download text-terracotta"></i> 下載 JSON 檔
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-sand space-y-2">
+          <label class="block text-xs font-semibold text-emeraldDeep">貼上姐妹傳來的同步碼以還原數據：</label>
+          <textarea id="import-json-text" rows="3" placeholder="在此貼上 JSON 同步碼..." class="w-full bg-cream border border-sand rounded-2xl p-3 text-xs focus:outline-none focus:border-terracotta"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="importJSONText()" class="flex-1 bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold py-2.5 rounded-xl transition">
+              匯入並覆蓋本機資料
+            </button>
+            <label class="bg-cream hover:bg-sand text-muted border border-sand text-xs font-semibold py-2.5 px-3 rounded-xl cursor-pointer transition flex items-center gap-1">
+              <i class="fa-solid fa-file-import"></i> 選檔
+              <input type="file" accept=".json" onchange="importJSONFile(event)" class="hidden" />
+            </label>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== FIXED BOTTOM NAVIGATION BAR (6 TABS) ==================== -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-sand shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-40">
-    <div class="max-w-md mx-auto grid grid-cols-6 h-16">
-      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta font-semibold">
-        <i class="fa-solid fa-map-pin text-base"></i>
+  <!-- ==================== BOTTOM NAVIGATION BAR (6 TABS) ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-sand nav-safe-pb">
+    <div class="max-w-lg mx-auto grid grid-cols-6 h-16">
+      <button type="button" data-tab="itinerary" onclick="switchTab('itinerary')" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta font-semibold transition">
+        <i class="fa-solid fa-calendar-day text-base"></i>
         <span class="text-[10px]">行程</span>
       </button>
-      <button onclick="switchTab('explore')" data-tab="explore" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
+      <button type="button" data-tab="explore" onclick="switchTab('explore')" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted transition">
         <i class="fa-solid fa-compass text-base"></i>
         <span class="text-[10px]">探索</span>
       </button>
-      <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
+      <button type="button" data-tab="expenses" onclick="switchTab('expenses')" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted transition">
         <i class="fa-solid fa-wallet text-base"></i>
         <span class="text-[10px]">記帳</span>
       </button>
-      <button onclick="switchTab('converter')" data-tab="converter" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
-        <i class="fa-solid fa-calculator text-base"></i>
+      <button type="button" data-tab="converter" onclick="switchTab('converter')" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted transition">
+        <i class="fa-solid fa-coins text-base"></i>
         <span class="text-[10px]">匯率</span>
       </button>
-      <button onclick="switchTab('phrases')" data-tab="phrases" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
+      <button type="button" data-tab="phrases" onclick="switchTab('phrases')" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted transition">
         <i class="fa-solid fa-language text-base"></i>
         <span class="text-[10px]">越語</span>
       </button>
-      <button onclick="switchTab('sync')" data-tab="sync" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
-        <i class="fa-solid fa-arrows-rotate text-base"></i>
+      <button type="button" data-tab="sync" onclick="switchTab('sync')" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted transition">
+        <i class="fa-solid fa-cloud-arrow-up text-base"></i>
         <span class="text-[10px]">備份</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== MODAL: ADD EXPLORE SPOT TO ITINERARY ==================== -->
-  <div id="add-to-day-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-emeraldDeep">加入哪一天的行程？</h3>
-        <button onclick="closeModal('add-to-day-modal')" class="w-8 h-8 rounded-full bg-cream text-muted flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="bg-cream p-3 rounded-2xl border border-sand">
-        <div id="add-to-day-spot-name" class="text-sm font-bold text-ink"></div>
-        <div id="add-to-day-spot-meta" class="text-xs text-muted mt-0.5"></div>
-      </div>
-      <div>
-        <label class="block text-xs text-muted mb-1">預計時間 Time (選填)</label>
-        <input id="add-to-day-time" type="text" placeholder="例如：15:00 或 彈性安排" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
-      </div>
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button onclick="confirmAddSpotToDay(1)" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white py-3 px-3 rounded-2xl text-xs font-semibold text-left transition">
-          <div class="text-terracotta text-[10px]">12/19 (六)</div>
-          <div class="text-sm font-bold mt-0.5">加入 Day 1</div>
-        </button>
-        <button onclick="confirmAddSpotToDay(2)" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white py-3 px-3 rounded-2xl text-xs font-semibold text-left transition">
-          <div class="text-terracotta text-[10px]">12/20 (日)</div>
-          <div class="text-sm font-bold mt-0.5">加入 Day 2</div>
-        </button>
-        <button onclick="confirmAddSpotToDay(3)" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white py-3 px-3 rounded-2xl text-xs font-semibold text-left transition">
-          <div class="text-terracotta text-[10px]">12/21 (一)</div>
-          <div class="text-sm font-bold mt-0.5">加入 Day 3</div>
-        </button>
-        <button onclick="confirmAddSpotToDay(4)" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white py-3 px-3 rounded-2xl text-xs font-semibold text-left transition">
-          <div class="text-terracotta text-[10px]">12/22 (二)</div>
-          <div class="text-sm font-bold mt-0.5">加入 Day 4</div>
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- ==================== MODALS ==================== -->
 
-  <!-- ==================== MODAL: ADD CUSTOM SPOT TO EXPLORE ==================== -->
-  <div id="explore-add-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+  <!-- Modal 1: Add / Edit Itinerary Item -->
+  <div id="item-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-soft space-y-3.5">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-emeraldDeep">新增口袋名單 Add to Explore</h3>
-        <button onclick="closeModal('explore-add-modal')" class="w-8 h-8 rounded-full bg-cream text-muted flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div>
-        <label class="block text-xs text-muted mb-1">地點名稱 (中英對照更佳)</label>
-        <input id="exp-spot-name" type="text" placeholder="例如：Son Tra Marina 希臘風海景咖啡" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-xs text-muted mb-1">分類 Category</label>
-          <select id="exp-spot-cat" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
-            <option value="📸 景點 Attractions">📸 景點 Attractions</option>
-            <option value="🍽️ 高分餐廳 Restaurants">🍽️ 高分餐廳 Restaurants</option>
-            <option value="☕ 網美咖啡 Cafes">☕ 網美咖啡 Cafes</option>
-            <option value="🛍️ 購物血拼 Shopping">🛍️ 購物血拼 Shopping</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-muted mb-1">區域 Area</label>
-          <select id="exp-spot-area" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
-            <option value="峴港市中心">峴港市中心</option>
-            <option value="美溪沙灘">美溪沙灘</option>
-            <option value="山茶/五行山">山茶/五行山</option>
-            <option value="會安古鎮">會安古鎮</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-xs text-muted mb-1">評分 Rating</label>
-          <input id="exp-spot-rating" type="text" value="4.8" placeholder="4.8" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
-        </div>
-        <div>
-          <label class="block text-xs text-muted mb-1">預估花費 (~HKD)</label>
-          <input id="exp-spot-cost" type="text" placeholder="~HKD 60" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
-        </div>
-      </div>
-      <div>
-        <label class="block text-xs text-muted mb-1">特色亮點 / 必點推介</label>
-        <textarea id="exp-spot-desc" rows="3" placeholder="寫下推薦原因、必吃菜式或打卡貼士..." class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta"></textarea>
-      </div>
-      <div class="flex gap-2.5 pt-1">
-        <button onclick="closeModal('explore-add-modal')" class="flex-1 bg-cream text-muted font-semibold text-sm py-3 rounded-xl">取消</button>
-        <button onclick="saveCustomExploreSpot()" class="flex-1 bg-emeraldDeep text-white font-semibold text-sm py-3 rounded-xl">加入探索清單</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: ADD / EDIT ITINERARY ITEM ==================== -->
-  <div id="item-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="item-modal-title" class="text-base font-bold text-emeraldDeep">新增行程 Add Stop</h3>
-        <button onclick="closeModal('item-modal')" class="w-8 h-8 rounded-full bg-cream text-muted flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <h3 id="item-modal-title" class="text-base font-bold text-emeraldDeep">新增行程項目</h3>
+        <button type="button" onclick="closeModal('item-modal')" class="text-muted hover:text-ink p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <input type="hidden" id="edit-item-id" />
-      <div class="grid grid-cols-2 gap-2.5">
+      <div class="grid grid-cols-2 gap-2">
         <div>
-          <label class="block text-xs text-muted mb-1">時間 Time</label>
-          <input id="modal-time" type="text" placeholder="14:00" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
+          <label class="block text-[11px] font-medium text-muted mb-1">時間 Time</label>
+          <input id="item-time" type="text" placeholder="14:00" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
         </div>
         <div>
-          <label class="block text-xs text-muted mb-1">分類 Category</label>
-          <select id="modal-category" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
-            <option value="🍽️ 美食">🍽️ 美食</option>
-            <option value="🛍️ 購物">🛍️ 購物</option>
-            <option value="💆‍♀️ 按摩">💆‍♀️ 按摩</option>
-            <option value="🏖️ 景點">🏖️ 景點</option>
-            <option value="☔ 雨天備案">☔ 雨天備案</option>
-            <option value="🚗 交通">🚗 交通</option>
-            <option value="🏨 交通/酒店">🏨 交通/酒店</option>
-            <option value="✈️ 交通">✈️ 交通</option>
+          <label class="block text-[11px] font-medium text-muted mb-1">分類 Category</label>
+          <select id="item-cat" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold">
+            <option value="餐廳">餐廳</option>
+            <option value="咖啡">咖啡</option>
+            <option value="景點">景點</option>
+            <option value="購物">購物</option>
+            <option value="按摩SPA">按摩SPA</option>
+            <option value="交通">交通</option>
+            <option value="住宿">住宿</option>
           </select>
         </div>
       </div>
       <div>
-        <label class="block text-xs text-muted mb-1">地點 / 活動名稱 Place Name</label>
-        <input id="modal-title" type="text" placeholder="例如：Pizza 4P's Indochina" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
+        <label class="block text-[11px] font-medium text-muted mb-1">地點 / 活動名稱 Title</label>
+        <input id="item-title" type="text" placeholder="輸入地點名稱" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
       </div>
       <div>
-        <label class="block text-xs text-muted mb-1">亮點 / 備註 Highlights &amp; Remarks</label>
-        <textarea id="modal-notes" rows="3" placeholder="必試菜式、訂位提醒、逛街重點..." class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta"></textarea>
+        <label class="block text-[11px] font-medium text-muted mb-1">亮點 / 必試菜式 / 備註 Notes</label>
+        <textarea id="item-notes" rows="2" placeholder="輸入必試菜式或注意事項" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs"></textarea>
       </div>
-      <div class="grid grid-cols-2 gap-2.5">
+      <div class="grid grid-cols-2 gap-2">
         <div>
-          <label class="block text-xs text-muted mb-1">交通提示 Grab / Walk</label>
-          <input id="modal-transport" type="text" placeholder="搭 Grab 約 8 分鐘" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
+          <label class="block text-[11px] font-medium text-muted mb-1">交通指引 Transport</label>
+          <input id="item-transport" type="text" placeholder="搭 Grab 約 8 分鐘" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs" />
         </div>
         <div>
-          <label class="block text-xs text-muted mb-1">預估花費 (HKD/人)</label>
-          <input id="modal-cost" type="text" placeholder="HKD 150" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
+          <label class="block text-[11px] font-medium text-muted mb-1">預估花費 (HKD/人)</label>
+          <input id="item-cost" type="number" placeholder="100" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
         </div>
       </div>
-      <div>
-        <label class="block text-xs text-muted mb-1">Google Maps 搜尋關鍵字 (選填)</label>
-        <input id="modal-map" type="text" placeholder="留空將自動使用地點名稱搜尋" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
-      </div>
-      <div class="flex gap-2.5 pt-2">
-        <button onclick="closeModal('item-modal')" class="flex-1 bg-cream text-muted font-semibold text-sm py-3 rounded-xl">取消</button>
-        <button onclick="saveItineraryItem()" class="flex-1 bg-emeraldDeep text-white font-semibold text-sm py-3 rounded-xl">儲存 Save</button>
-      </div>
+      <button type="button" onclick="saveItineraryItem()" class="w-full bg-emeraldDeep hover:bg-emeraldDeep/90 text-white font-semibold text-sm py-3 rounded-xl transition">
+        儲存行程 Save
+      </button>
     </div>
   </div>
 
-  <!-- ==================== MODAL: EDIT MEMBERS ==================== -->
-  <div id="members-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 space-y-3.5">
+  <!-- Modal 2: Edit Group Members -->
+  <div id="members-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-soft space-y-3.5">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-emeraldDeep">編輯 5 位成員名字</h3>
-        <button onclick="closeModal('members-modal')" class="w-8 h-8 rounded-full bg-cream text-muted flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="text-base font-bold text-emeraldDeep">編輯同行成員名稱</h3>
+        <button type="button" onclick="closeModal('members-modal')" class="text-muted hover:text-ink p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div id="members-inputs" class="space-y-2"></div>
-      <div class="flex gap-2 pt-2">
-        <button onclick="closeModal('members-modal')" class="flex-1 bg-cream text-muted font-semibold text-sm py-2.5 rounded-xl">取消</button>
-        <button onclick="saveMembers()" class="flex-1 bg-emeraldDeep text-white font-semibold text-sm py-2.5 rounded-xl">儲存</button>
-      </div>
+      <button type="button" onclick="saveMembers()" class="w-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3 rounded-xl transition">
+        確認更新成員
+      </button>
     </div>
   </div>
 
-  <!-- ==================== MODAL: CONFIRMATION DIALOG ==================== -->
-  <div id="confirm-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-xs rounded-3xl p-5 space-y-4 text-center">
-      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-xl">
-        <i class="fa-solid fa-circle-question"></i>
+  <!-- Modal 3: Add Explore Spot to Itinerary -->
+  <div id="add-to-day-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-soft space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-emeraldDeep">加入行程表 Add to Itinerary</h3>
+        <button type="button" onclick="closeModal('add-to-day-modal')" class="text-muted hover:text-ink p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <p id="add-to-day-spot-name" class="text-xs font-bold text-terracottaDark bg-cream px-3 py-2 rounded-xl border border-sand"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] font-medium text-muted mb-1">選擇日子 Select Day</label>
+          <select id="target-day-select" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-xs font-semibold">
+            <option value="1">Day 1 (12/19 六)</option>
+            <option value="2">Day 2 (12/20 日)</option>
+            <option value="3">Day 3 (12/21 一)</option>
+            <option value="4">Day 4 (12/22 二)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-muted mb-1">預計時間 Time</label>
+          <input id="target-time-input" type="text" value="15:00" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
+        </div>
+      </div>
+      <button type="button" onclick="confirmAddExploreToDay()" class="w-full bg-emeraldDeep hover:bg-emeraldDeep/90 text-white font-semibold text-sm py-3 rounded-xl transition">
+        確認加入行程
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 4: Add Custom Explore Spot -->
+  <div id="new-explore-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-soft space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-emeraldDeep">新增私藏口袋地點</h3>
+        <button type="button" onclick="closeModal('new-explore-modal')" class="text-muted hover:text-ink p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div>
-        <h3 id="confirm-title" class="text-base font-bold text-emeraldDeep">確認操作</h3>
-        <p id="confirm-msg" class="text-xs text-muted mt-1.5 leading-relaxed"></p>
+        <label class="block text-[11px] font-medium text-muted mb-1">地點名稱 Name</label>
+        <input id="new-exp-name" type="text" placeholder="例：Bếp Cuốn Đà Nẵng" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
       </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] font-medium text-muted mb-1">分類 Category</label>
+          <select id="new-exp-cat" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold">
+            <option value="餐廳 Dining">餐廳 Dining</option>
+            <option value="咖啡 Cafe">咖啡 Cafe</option>
+            <option value="景點 Attraction">景點 Attraction</option>
+            <option value="購物 Shopping">購物 Shopping</option>
+            <option value="按摩 SPA">按摩 SPA</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-muted mb-1">區域 Area</label>
+          <select id="new-exp-area" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold">
+            <option value="峴港市區">峴港市區</option>
+            <option value="美溪/山茶">美溪/山茶</option>
+            <option value="會安古鎮">會安古鎮</option>
+            <option value="巴拿山/郊區">巴拿山/郊區</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-[11px] font-medium text-muted mb-1">推薦亮點 / 必點 Highlight</label>
+        <textarea id="new-exp-desc" rows="2" placeholder="輸入必試菜式或拍照特色" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs"></textarea>
+      </div>
+      <div>
+        <label class="block text-[11px] font-medium text-muted mb-1">預估消費 (HKD/人)</label>
+        <input id="new-exp-cost" type="number" value="100" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
+      </div>
+      <button type="button" onclick="saveNewExploreSpot()" class="w-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3 rounded-xl transition">
+        儲存至口袋名單
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 5: Confirm Reset Itinerary -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-soft space-y-4">
+      <h3 class="text-base font-bold text-emeraldDeep">重設為預設行程？</h3>
+      <p class="text-xs text-muted leading-relaxed">這將會把 Day 1–4 行程還原為最新定案版本（公數記帳紀錄將會保留）。確定繼續嗎？</p>
       <div class="flex gap-2">
-        <button onclick="closeModal('confirm-modal')" class="flex-1 bg-cream text-muted font-semibold text-xs py-2.5 rounded-xl">取消</button>
-        <button id="confirm-ok-btn" class="flex-1 bg-terracotta text-white font-semibold text-xs py-2.5 rounded-xl">確定</button>
+        <button type="button" onclick="closeModal('reset-modal')" class="flex-1 bg-cream text-muted font-semibold text-xs py-2.5 rounded-xl border border-sand">取消</button>
+        <button type="button" onclick="executeResetItinerary()" class="flex-1 bg-terracottaDark text-white font-semibold text-xs py-2.5 rounded-xl">確認重設</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-emeraldDeep text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-soft opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Fresh LocalStorage key so GitHub Pages visitors load the updated v3 itinerary & Explore tab immediately
-    const STORAGE_KEY = 'danang_luxury_trip_v3';
+    // Fresh LocalStorage key (v5) with full self-contained data & defensive hydration
+    const STORAGE_KEY = 'danang_luxury_trip_v5';
+    const DEFAULT_MEMBERS = ['Penny', 'Momo', 'Chaney', 'Ceci', 'Jamie'];
     const TARGET_BUDGET_HKD = 2230;
 
-    // Default finalized 4-day itinerary
+    // Default 4-Day Itinerary (Synced with finalized danang_agenda.md)
     function getDefaultItinerary() {
       return [
+        // DAY 1: 12/19 (六)
         {
-          day: 1,
-          label: 'Day 1',
-          date: '12/19 (六)',
-          title: '抵達峴港 & 設計師血拼洗頭夜',
-          budget: '~HKD 735 / 人',
-          items: [
-            {
-              id: 'd1-1',
-              time: '09:30',
-              category: '✈️ 交通',
-              title: '抵達峴港國際機場 (DAD) & Grab 前往酒店',
-              notes: '從國際航廈 1 樓 Gate A4/A5 出口右轉至 Grab 候車區，搭 7 人座 GrabCar 前往市中心酒店（約 10–15 分鐘）。',
-              transport: '機場搭 Grab 7人車約 10–15 分鐘',
-              cost: '~HKD 25',
-              mapQuery: 'Da Nang International Airport',
-              done: false
-            },
-            {
-              id: 'd1-2',
-              time: '10:15',
-              category: '🏨 交通/酒店',
-              title: 'Centre Point Da Nang Hotel & Residence 寄放行李',
-              notes: '位於 02 Nguyễn Thị Minh Khai，先於酒店大堂寄放行李並稍作整理，輕裝展開行程。',
-              transport: 'Grab 直達酒店正門下車',
-              cost: 'HKD 0',
-              mapQuery: 'Centre Point Danang Hotel and Residence',
-              done: false
-            },
-            {
-              id: 'd1-3',
-              time: '11:30',
-              category: '🍽️ 美食',
-              title: 'Ăn Thôi 午餐',
-              notes: '⚠️ 備註：極受歡迎可能需排隊約 1 小時！建議先取號。附近步行 1–4 分鐘打卡/逛街點：WONDERLUST 選物店、粉紅教堂、韓市場、漢江河畔步道。必試：越式煎餅、烤肉串、炸春卷。',
-              transport: '從酒店步行約 6 分鐘',
-              cost: '~HKD 110',
-              mapQuery: 'An Thoi Restaurant Da Nang',
-              done: false
-            },
-            {
-              id: 'd1-4',
-              time: '13:30',
-              category: '🛍️ 購物',
-              title: '峴港設計師服飾血拼路線（5大品牌）',
-              notes: '順路逛遍峴港最火女裝設計店：Anna Jhee → OLV Boutique (47C Lê Duẩn) → Rechic (292 Lê Duẩn) → Lolem Clothing & LOLEM Luxury (462 Lê Duẩn) → Dezus (24 Nguyễn Văn Linh)。',
-              transport: '沿 Trần Phú → Lê Duẩn → Nguyễn Văn Linh 順路步行／短程 Grab',
-              cost: '~HKD 300',
-              mapQuery: '47C Le Duan Da Nang OLV Boutique',
-              done: false
-            },
-            {
-              id: 'd1-5',
-              time: '15:30',
-              category: '💆‍♀️ 按摩',
-              title: 'Trees Spa Da Nang (The Trees Spa) 60分鐘越式護髮洗頭與肩頸按摩',
-              notes: '包含頭皮深層按摩、肩頸舒壓、臉部清潔敷臉及熱湯茶點，逛街後徹底充電。',
-              transport: '從 Dezus 搭 Grab 過橋往漢江東岸約 6–8 分鐘',
-              cost: '~HKD 160',
-              mapQuery: 'The Trees Spa Da Nang',
-              done: false
-            },
-            {
-              id: 'd1-6',
-              time: '18:30',
-              category: '🍽️ 美食',
-              title: "Pizza 4P's Indochina Da Nang 歡迎晚餐",
-              notes: '必點 Burrata 帕爾瑪火腿披薩、蟹肉番茄忌廉意粉、四重芝士薄餅（記得提前官網訂 5 人座）。',
-              transport: '位於 Indochina Riverside Towers 2 樓，距酒店步行 6–8 分鐘',
-              cost: '~HKD 140',
-              mapQuery: "Pizza 4P's Indochina Da Nang",
-              done: false
-            },
-            {
-              id: 'd1-7',
-              time: '21:00',
-              category: '🏖️ 景點',
-              title: '龍橋週末噴火噴水秀 & 漢江夜景漫步',
-              notes: '週六 21:00 準時開始噴火噴水表演，就在餐廳旁邊漢江畔，看完散步回酒店休息。',
-              transport: '沿 Bạch Đằng 漢江河畔步行欣賞',
-              cost: 'HKD 0',
-              mapQuery: 'Dragon Bridge Da Nang',
-              done: false
-            }
-          ]
+          id: 'd1-1', day: 1, time: '09:20', category: '交通',
+          title: '抵達峴港國際機場 (Danang Airport)',
+          notes: '辦理入境及領取行李，5人同行建議直接叫 7 人座 GrabCar 最舒適。',
+          transport: '國際航廈 1 樓「Gate A4 / A5」出口右轉至 Grab 候車區，搭 7 人座車約 15 分鐘',
+          costHKD: 20, mapQuery: 'Da Nang International Airport', done: false
         },
         {
-          day: 2,
-          label: 'Day 2',
-          date: '12/20 (日)',
-          title: '會安古鎮慢活 & 燈籠夜色',
-          budget: '~HKD 535 / 人',
-          items: [
-            {
-              id: 'd2-1',
-              time: '09:30',
-              category: '🍽️ 美食',
-              title: '酒店早餐 & 悠閒梳洗',
-              notes: '在 Centre Point 享用早餐，換上適合會安黃牆拍照的度假長裙。',
-              transport: '酒店內享用',
-              cost: 'HKD 0',
-              mapQuery: 'Centre Point Danang Hotel and Residence',
-              done: false
-            },
-            {
-              id: 'd2-2',
-              time: '11:15',
-              category: '🚗 交通',
-              title: 'Grab 前往會安古鎮',
-              notes: '於酒店正門搭乘 7 人座 GrabCar 南下會安古鎮。',
-              transport: '車程約 40–45 分鐘',
-              cost: '~HKD 60',
-              mapQuery: 'Hoi An Ancient Town',
-              done: false
-            },
-            {
-              id: 'd2-3',
-              time: '12:00',
-              category: '🍽️ 美食',
-              title: 'Morning Glory Original 午餐',
-              notes: '會安古鎮經典名店（備選：Cargo Club）；必試白玫瑰（White Rose）、高樓麵（Cao Lầu）與脆皮雲吞。',
-              transport: '會安古鎮中心 106 Nguyễn Thái Học 步行即達',
-              cost: '~HKD 130',
-              mapQuery: 'Morning Glory Original Hoi An',
-              done: false
-            },
-            {
-              id: 'd2-4',
-              time: '14:00',
-              category: '🏖️ 景點',
-              title: '會安古鎮漫步、日本橋、訂製皮涼鞋 & 復古咖啡館',
-              notes: '打卡日本橋與黃牆小巷，到 Friendly Shoe Shop 量腳訂製真皮涼鞋，下午到 Faifo Coffee 天台或 Reaching Out Teahouse 喝茶小休。',
-              transport: '會安古鎮內全程步行',
-              cost: '~HKD 150',
-              mapQuery: 'Faifo Coffee Hoi An',
-              done: false
-            },
-            {
-              id: 'd2-5',
-              time: '18:00',
-              category: '🏖️ 景點',
-              title: '會安秋盆河燈籠夜景 & 放水燈體驗 + 河畔晚餐',
-              notes: '傍晚滿街絲綢燈籠亮起，搭小船於秋盆河放水燈許願，逛會安夜市並享用河畔晚餐。',
-              transport: '古鎮及秋盆河畔步行',
-              cost: '~HKD 135',
-              mapQuery: 'Hoi An Night Market',
-              done: false
-            },
-            {
-              id: 'd2-6',
-              time: '20:30',
-              category: '🚗 交通',
-              title: 'Grab 返回峴港 Centre Point 酒店',
-              notes: '帶著訂製涼鞋與燈籠紀念品乘 7 人車返回峴港市中心。',
-              transport: 'Grab 7人車約 40–45 分鐘',
-              cost: '~HKD 60',
-              mapQuery: 'Centre Point Danang Hotel and Residence',
-              done: false
-            }
-          ]
+          id: 'd1-2', day: 1, time: '10:30', category: '住宿',
+          title: 'Centre Point Danang 寄放行李',
+          notes: '先於酒店大堂寄放行李並稍作休息整理，輕鬆展開貴婦之旅。',
+          transport: '乘 7 人座 Grab 直達酒店正門下車 (02 Nguyễn Thị Minh Khai)',
+          costHKD: 0, mapQuery: 'Centre Point Danang Hotel and Residence', done: false
         },
         {
-          day: 3,
-          label: 'Day 3',
-          date: '12/21 (一)',
-          title: '貴婦 SPA、美溪海風 & 法式饗宴',
-          budget: '~HKD 1,140 / 人',
-          items: [
-            {
-              id: 'd3-1',
-              time: '10:00',
-              category: '🍽️ 美食',
-              title: '睡到自然醒 & 酒店悠閒早午餐',
-              notes: '慢活渡假節奏，不趕早班行程，輕鬆享用早午餐。',
-              transport: '酒店或周邊咖啡廳',
-              cost: '~HKD 80',
-              mapQuery: 'Centre Point Danang Hotel and Residence',
-              done: false
-            },
-            {
-              id: 'd3-2',
-              time: '12:30',
-              category: '🍽️ 美食',
-              title: '午餐：Phở Thìn 或 Bếp Cuốn Đà Nẵng 越式春卷拼盤',
-              notes: '品嚐清爽道地的越式米紙春卷拼盤（烤肉、越式煎餅）與鳳梨炒飯，或熱騰騰牛肉河粉。',
-              transport: '搭 Grab 約 6–8 分鐘',
-              cost: '~HKD 90',
-              mapQuery: 'Bep Cuon Da Nang',
-              done: false
-            },
-            {
-              id: 'd3-3',
-              time: '14:30',
-              category: '💆‍♀️ 按摩',
-              title: 'Herbal Spa (Luxury Herbal Spa) 90分鐘全身按摩',
-              notes: '峴港超高口碑草本精油／熱石全身按摩（201 Dương Đình Nghệ），建議提前官網或 WhatsApp 預約 5 人同時段。',
-              transport: '距美溪沙灘僅 3 分鐘車程',
-              cost: '~HKD 260',
-              mapQuery: 'Herbal Spa 201 Duong Dinh Nghe Da Nang',
-              done: false
-            },
-            {
-              id: 'd3-4',
-              time: '16:15',
-              category: '🏖️ 景點',
-              title: '美溪沙灘 (My Khe Beach) & Esco Beach 海景小休',
-              notes: '從 Herbal Spa 步行 8 分鐘或 Grab 3 分鐘直達沙灘第一排，在懶人沙發吹海風喝特調看黃昏。',
-              transport: '從 Herbal Spa 步行 8 分鐘或 Grab 3 分鐘',
-              cost: '~HKD 60',
-              mapQuery: 'Esco Beach Bar Lounge & Restaurant Da Nang',
-              done: false
-            },
-            {
-              id: 'd3-5',
-              time: '16:45',
-              category: '☔ 雨天備案',
-              title: '[雨天備案 Rain Backup] 3D 奇幻藝術館 或 XLIII Specialty Coffee',
-              notes: '若遇下雨可改去：Art in Paradise Danang (3D 奇幻藝術館冷氣室內拍搞怪美照) 或 XLIII Specialty Coffee (原 43 Factory 水上純白玻璃屋咖啡，緊鄰 Le Comptoir)。',
-              transport: '搭 Grab 5–8 分鐘直達，無縫銜接晚餐',
-              cost: 'HKD 0 (備案)',
-              mapQuery: 'XLIII Specialty Coffee Da Nang',
-              done: false
-            },
-            {
-              id: 'd3-6',
-              time: '17:30',
-              category: '🍽️ 美食',
-              title: 'Le Comptoir 法式精緻晚餐',
-              notes: '米芝蓮入選頂級法式 Fine Dining（16 Chế Lan Viên），週一 17:00 照常營業，已訂位，主廚套餐與酒單水準極高。',
-              transport: '從美溪沙灘往南搭 Grab 約 5–6 分鐘',
-              cost: '~HKD 650',
-              mapQuery: 'Le Comptoir Danang',
-              done: false
-            },
-            {
-              id: 'd3-7',
-              time: '20:30',
-              category: '🏖️ 景點',
-              title: '漢江遊船或酒店頂樓酒吧小酌',
-              notes: '法餐後返回市中心，視心情搭乘漢江夜遊船或到酒店頂樓酒吧微醺聊天。',
-              transport: '搭 Grab 返回漢江畔約 10 分鐘',
-              cost: 'HKD 0 (自由選擇)',
-              mapQuery: 'Han River Bridge Da Nang',
-              done: false
-            }
-          ]
+          id: 'd1-3', day: 1, time: '11:30', category: '餐廳',
+          title: 'Ăn Thôi 越菜午餐',
+          notes: '米芝蓮入選名店！⚠️ 高峰時段可能需排隊約 1 小時（建議 11:30 提早到或先取號）。取號後步行 1–4 分鐘可先逛：① WONDERLUST 設計選物店、② 粉紅教堂打卡、③ 韓市場、④ 漢江河畔步道。必點越式煎餅、香茅烤肉串、菠蘿炒飯。',
+          transport: '從酒店正門往漢江方向步行約 12–15 分鐘（或搭 Grab 約 4 分鐘）',
+          costHKD: 110, mapQuery: 'An Thoi Restaurant Da Nang', done: false
         },
         {
-          day: 4,
-          label: 'Day 4',
-          date: '12/22 (二)',
-          title: '最後伴手禮 & 海鮮告別宴',
-          budget: '~HKD 345 / 人',
-          items: [
-            {
-              id: 'd4-1',
-              time: '09:30',
-              category: '🏨 交通/酒店',
-              title: '酒店早餐 & 整理戰利品行李、退房寄放行李',
-              notes: '享用最後一頓酒店早餐，將戰利品裝箱並於大堂寄放行李。',
-              transport: 'Centre Point 酒店內',
-              cost: 'HKD 0',
-              mapQuery: 'Centre Point Danang Hotel and Residence',
-              done: false
-            },
-            {
-              id: 'd4-2',
-              time: '10:30',
-              category: '🛍️ 購物',
-              title: '韓市場 (Han Market) / 粉紅教堂 / Lotte Mart 最後伴手禮採購',
-              notes: '一站買齊帶皮腰果、芒果乾、G7/Trung Nguyên 咖啡粉、椰子餅與藤編手袋。',
-              transport: '市中心步行或短程 Grab',
-              cost: '~HKD 150',
-              mapQuery: 'Han Market Da Nang',
-              done: false
-            },
-            {
-              id: 'd4-3',
-              time: '13:15',
-              category: '🍽️ 美食',
-              title: 'LoCo Restaurant - Danang Seafood 峴港海鮮告別午餐',
-              notes: '位於 1C Lê Duẩn，距酒店步行 7 分鐘；高質感冷氣海鮮餐廳，必點牛油鹹蛋黃大蝦、清蒸香茅花甲、蟹肉炒飯。',
-              transport: '漢江橋西端，距酒店步行 7 分鐘',
-              cost: '~HKD 170',
-              mapQuery: 'LoCo Restaurant Danang Seafood 1C Le Duan',
-              done: false
-            },
-            {
-              id: 'd4-4',
-              time: '14:30',
-              category: '✈️ 交通',
-              title: '返回 Centre Point 取行李 & Grab 前往峴港機場 (DAD) 返港',
-              notes: '步行 7 分鐘回酒店領取寄放行李，搭 7 人座 GrabCar 約 15 分鐘直達國際離境大堂，滿載而歸！',
-              transport: '酒店至機場車程約 15 分鐘',
-              cost: '~HKD 25',
-              mapQuery: 'Da Nang International Airport',
-              done: false
-            }
-          ]
+          id: 'd1-4', day: 1, time: '13:30', category: '購物',
+          title: '本地設計女裝巡禮 (5間順路掃貨)',
+          notes: '① Anna Jhee（Trần Phú 街：極簡真絲亞麻單品、手袋）；② OLV Boutique（47C Lê Duẩn：法式溫柔度假長裙）；③ Rechic（292 Lê Duẩn：優雅名媛風套裝）；④ Lolem Clothing & LOLEM Luxury（462 Lê Duẩn：修身氣質女裝）；⑤ Dezus（24 Nguyễn Văn Linh：時髦千金風女裝）。',
+          transport: '午餐後步行 2 分鐘先逛 Anna Jhee → 搭 Grab 沿 Lê Duẩn 依序逛 OLV → Rechic → Lolem → 轉往龍橋大道 Dezus',
+          costHKD: 0, mapQuery: 'OLV Boutique 47C Le Duan Da Nang', done: false
+        },
+        {
+          id: 'd1-5', day: 1, time: '15:30', category: '按摩SPA',
+          title: 'Trees Spa Da Nang 越式護髮洗頭 (60分鐘)',
+          notes: '小清新風格人氣 SPA！護髮洗頭含頭皮按摩、肩頸舒壓、臉部清潔敷臉及吹乾頭髮，療程後附熱湯茶點（約 350k VND，建議提前官網/Klook 預約 5 人時段）。',
+          transport: '從 Dezus 搭 7 人座 Grab 過龍橋往漢江東岸約 6–8 分鐘 (301 Dương Đình Nghệ)',
+          costHKD: 125, mapQuery: 'Trees Spa Da Nang', done: false
+        },
+        {
+          id: 'd1-6', day: 1, time: '18:30', category: '餐廳',
+          title: "Pizza 4P's Indochina Da Nang 歡迎晚餐",
+          notes: '越南必吃人氣手工芝士薄餅（強烈建議提前官網訂 5 人座）！必點布拉塔芝士巴馬火腿薄餅、蟹肉番茄忌廉意粉、四重芝士薄餅。',
+          transport: '位於 Indochina Riverside Towers 2 樓 (74 Bạch Đằng)，從 Trees Spa 搭 Grab 過橋約 6–8 分鐘（距酒店步行 6 分鐘）',
+          costHKD: 180, mapQuery: "Pizza 4P's Indochina Da Nang", done: false
+        },
+
+        // DAY 2: 12/20 (日)
+        {
+          id: 'd2-1', day: 2, time: '10:15', category: '咖啡',
+          title: 'Cửa Ngõ Café 早安咖啡',
+          notes: '酒店旁輕鬆喝杯晨間越南咖啡醒神，11:15 準時出發前往會安古鎮。',
+          transport: '酒店正門出來步行 1 分鐘即達',
+          costHKD: 35, mapQuery: 'Cua Ngo Cafe Da Nang', done: false
+        },
+        {
+          id: 'd2-2', day: 2, time: '12:00', category: '餐廳',
+          title: 'Morning Glory Original 會安越菜午餐',
+          notes: '會安古鎮經典中越料理名店（備選：Cargo Club）；必試白玫瑰、會安炸雲吞、高樓麵及香茅烤肉串（含來回包車費約 $55/人）。',
+          transport: '11:15 於酒店大堂正門搭 7 人座包車／Grab 南下會安約 35–40 分鐘，於古鎮入口下車步行 3 分鐘',
+          costHKD: 175, mapQuery: 'Morning Glory Original Hoi An', done: false
+        },
+        {
+          id: 'd2-3', day: 2, time: '14:00', category: '景點',
+          title: '會安古鎮 (Phố Cổ Hội An) & 日本橋',
+          notes: '飯後直接漫步世界文化遺產黃牆小巷、參觀百年日本橋、逛亞麻度假服飾與手工皮革店。',
+          transport: '餐廳位於古鎮中心 (106 Nguyễn Thái Học)，出門即在古鎮內全程步行',
+          costHKD: 0, mapQuery: 'Hoi An Ancient Town', done: false
+        },
+        {
+          id: 'd2-4', day: 2, time: '16:30', category: '咖啡',
+          title: 'Mê Hội An Rooftop Coffee & Kitchen',
+          notes: '古鎮高人氣天台咖啡館，俯瞰古鎮瓦頂夕陽與漸次亮起的七彩燈籠。',
+          transport: '沿古鎮 Trần Phú 主街步行 5 分鐘',
+          costHKD: 45, mapQuery: 'Me Hoi An Rooftop Coffee & Kitchen', done: false
+        },
+        {
+          id: 'd2-5', day: 2, time: '18:30', category: '餐廳',
+          title: 'Phin Coffee Restaurant 晚餐 & 會安夜市',
+          notes: '於綠意庭院品嚐會安特色料理，飯後漫步燈籠夜市及秋盆河畔夜景，約 21:00 乘車返回峴港。',
+          transport: '步行過安會橋 (An Hội Bridge) 約 6 分鐘；回程於原下車處搭車回峴港約 35 分鐘',
+          costHKD: 115, mapQuery: 'Phin Coffee Restaurant Hoi An', done: false
+        },
+
+        // DAY 3: 12/21 (一)
+        {
+          id: 'd3-1', day: 3, time: '10:00', category: '咖啡',
+          title: 'NAM house Cafe 復古咖啡',
+          notes: '兩層樓 80 年代復古越南老宅，滿屋懷舊古董擺設，必試招牌蛋咖啡、花生咖啡及拍照打卡。',
+          transport: '從酒店步行約 14 分鐘，轉入 Lê Hồng Phong 15 號靜巷內',
+          costHKD: 40, mapQuery: 'NAM house Cafe Da Nang', done: false
+        },
+        {
+          id: 'd3-2', day: 3, time: '12:00', category: '餐廳',
+          title: '韓市場 (Han Market) & Cô Ba Phở bò 午餐',
+          notes: '先逛韓市場買藤編包、度假涼鞋及腰果，再到河畔人氣老店吃熱騰騰傳統牛肉河粉。',
+          transport: '步行 10 分鐘入韓市場，出東門過馬路即達 Bạch Đằng 河畔',
+          costHKD: 60, mapQuery: 'Co Ba Pho Bo Da Nang', done: false
+        },
+        {
+          id: 'd3-3', day: 3, time: '14:30', category: '按摩SPA',
+          title: 'Herbal Spa (Luxury Herbal Spa) 全身按摩 (90分鐘)',
+          notes: '峴港口碑極佳的草本 SPA（推薦招牌草本／熱石全身按摩 90 分鐘），建議提前官網或 WhatsApp 預約 5 人同時段房間。',
+          transport: '從韓市場／河畔搭 7 人座 Grab 過漢江橋往美溪沙灘方向約 8–10 分鐘 (201 Dương Đình Nghệ)',
+          costHKD: 220, mapQuery: 'Herbal Spa Da Nang', done: false
+        },
+        {
+          id: 'd3-4', day: 3, time: '16:15', category: '景點',
+          title: '美溪沙灘 (My Khe Beach) & Esco Beach 海景小休',
+          notes: '按摩後在世界六大最美沙灘散步吹海風、拍黃昏美照，或於海灘第一排 Esco Beach 露台喝特飲（15:00–18:00 Happy Hour），約 17:15 出發往晚餐。',
+          transport: '從 Herbal Spa 搭 Grab 約 3 分鐘（或沿 Dương Đình Nghệ 步行 8 分鐘）即達濱海大道',
+          costHKD: 50, mapQuery: 'Esco Beach Bar Lounge & Restaurant Da Nang', done: false
+        },
+        {
+          id: 'd3-5', day: 3, time: '16:15', category: '景點',
+          title: '【雨天備案】3D 奇幻藝術館 / XLIII 玻璃屋咖啡',
+          notes: '下雨天二選一：① Art in Paradise 3D 美術館（全室內冷氣，9 大主題區＋130 幅立體壁畫，5 位女生超好拍）；② 若想就近避雨，選距晚餐僅 2 分鐘步程的建築美學玻璃屋 XLIII Specialty Coffee (原 43 Factory)。',
+          transport: '往 3D 美術館：Herbal Spa 搭 Grab 往北 8 分鐘；往 XLIII 咖啡：搭 Grab 往南 6 分鐘 (422 Ngô Thì Sĩ)',
+          costHKD: 55, mapQuery: 'Art in Paradise Danang', done: false
+        },
+        {
+          id: 'd3-6', day: 3, time: '17:30', category: '餐廳',
+          title: 'Le Comptoir 法式精緻晚餐',
+          notes: '米芝蓮入選法式料理（週一照常營業 17:00–21:00）；推薦 Tasting Menu 或單點配紅酒，強烈建議提前官網預約 5 人座。',
+          transport: '沿濱海大道往南搭 7 人座 Grab 約 5–6 分鐘即達 (16 Chế Lan Viên, Ngũ Hành Sơn)',
+          costHKD: 650, mapQuery: 'Le Comptoir Danang', done: false
+        },
+
+        // DAY 4: 12/22 (二)
+        {
+          id: 'd4-1', day: 4, time: '09:30', category: '咖啡',
+          title: 'Trình cà phê 牛油果咖啡 & GO! Da Nang 超市',
+          notes: '必飲人氣招牌牛油果咖啡與椰子咖啡；接著步行到大型冷氣超市掃伴手禮（帶皮腰果、越南咖啡豆、芒果乾）。',
+          transport: '酒店步行 12 分鐘至咖啡店，再步行 8 分鐘至 Hùng Vương 街 GO! 超市',
+          costHKD: 40, mapQuery: 'Trinh Ca Phe Da Nang', done: false
+        },
+        {
+          id: 'd4-2', day: 4, time: '11:30', category: '按摩SPA',
+          title: 'Maha Spa 洗頭＋肩頸按摩 (70分鐘)',
+          notes: '上機前最後貴婦享受，舒緩肩頸並吹整好柔順頭髮清爽登機。',
+          transport: '從 GO! 超市搭 7 人座 Grab 約 8 分鐘',
+          costHKD: 225, mapQuery: 'Maha Spa Da Nang', done: false
+        },
+        {
+          id: 'd4-3', day: 4, time: '13:15', category: '餐廳',
+          title: 'LoCo Restaurant - Danang Seafood 海鮮告別午餐',
+          notes: '漢江橋頭高評價現代冷氣海鮮餐廳（午市 10:30–15:00 營業，可 WhatsApp 訂位、支援刷卡）；必點牛油鹹蛋黃大蝦配蒜蓉包、清蒸香茅花甲、蒜蓉牛油焗扇貝及蟹肉炒飯。',
+          transport: '位於 1C Lê Duẩn；從 Maha Spa 搭 Grab 約 6 分鐘即達，距酒店僅 3 分鐘車程（步行 7 分鐘）',
+          costHKD: 125, mapQuery: 'LoCo Restaurant Danang Seafood', done: false
+        },
+        {
+          id: 'd4-4', day: 4, time: '14:15', category: '交通',
+          title: '回酒店取行李 → 峴港國際機場 (16:30 起飛)',
+          notes: '滿載戰利品開心返港！建議 14:45 前從酒店出發往機場辦理登機與退稅。',
+          transport: '從餐廳步行 7 分鐘回 Centre Point 取行李，再搭 7 人座 Grab 約 15 分鐘直達「國際離境大堂 2 樓」',
+          costHKD: 15, mapQuery: 'Da Nang International Airport', done: false
         }
       ];
     }
 
-    // Comprehensive Pre-populated Explore & Pocket List (41 Curated Spots)
+    // Curated Explore Pocket List (Attractions, High-Rated Restaurants, Cafes, Shopping, Spas)
     function getDefaultExploreSpots() {
       return [
-        // [ATTRACTIONS 景點] (1-11)
-        { id: 'exp-1', name: '巴拿山 & 黃金佛手橋 (Ba Na Hills & Golden Bridge)', category: '📸 景點 Attractions', area: '山茶/五行山', rating: '4.7', cost: '~HKD 320', desc: '乘世界最長單線纜車登雲端法式山城，打卡震撼巨型佛手橋（建議早出發避人潮）', liked: false },
-        { id: 'exp-2', name: '五行山 (Marble Mountains / Ngũ Hành Sơn)', category: '📸 景點 Attractions', area: '山茶/五行山', rating: '4.6', cost: '~HKD 30', desc: '五座大理石山峰組成，必探陽光灑落的玄空洞穴寺廟與觀景台俯瞰海岸線', liked: false },
-        { id: 'exp-3', name: '山茶半島 & 靈應寺 (Son Tra Peninsula & Linh Ung Pagoda)', category: '📸 景點 Attractions', area: '山茶/五行山', rating: '4.8', cost: '~HKD 0', desc: '67米高純白立姿觀音像俯瞰整個峴港灣，黃昏日落景色絕美', liked: false },
-        { id: 'exp-4', name: '峴港粉紅大教堂 (Da Nang Cathedral / Pink Church)', category: '📸 景點 Attractions', area: '峴港市中心', rating: '4.5', cost: '~HKD 0', desc: '少女心粉紅哥德式地標教堂，位於 Trần Phú 街，距離 Ăn Thôi 僅步行2分鐘', liked: true },
-        { id: 'exp-5', name: '龍橋 & 愛情碼頭 (Dragon Bridge & Love Lock Bridge)', category: '📸 景點 Attractions', area: '峴港市中心', rating: '4.7', cost: '~HKD 0', desc: '週五至週日 21:00 準時噴火噴水表演，漢江沿岸散步吹風極寫意', liked: true },
-        { id: 'exp-6', name: '美溪沙灘 (My Khe Beach)', category: '📸 景點 Attractions', area: '美溪沙灘', rating: '4.7', cost: '~HKD 0', desc: '《福布斯》評選全球最美六大海灘之一，沙質細白、日落時分最美', liked: true },
-        { id: 'exp-7', name: '3D 奇幻藝術館 (Art in Paradise Danang)', category: '📸 景點 Attractions', area: '山茶/五行山', rating: '4.5', cost: '~HKD 65', desc: '超大室內冷氣3D互動壁畫館，雨天或避暑姐妹互拍最佳備案', liked: false },
-        { id: 'exp-8', name: '占婆雕刻博物館 (Museum of Cham Sculpture)', category: '📸 景點 Attractions', area: '峴港市中心', rating: '4.5', cost: '~HKD 20', desc: '龍橋西端冷氣室內博物館，珍藏全球最豐富占婆文化石雕藝術', liked: false },
-        { id: 'exp-9', name: '會安古鎮 & 日本橋 (Hoi An Ancient Town & Japanese Bridge)', category: '📸 景點 Attractions', area: '會安古鎮', rating: '4.8', cost: '~HKD 40', desc: '世界文化遺產黃牆古建築群，傍晚滿街燈籠亮起與秋盆河放水燈極浪漫', liked: true },
-        { id: 'exp-10', name: '會安迦南島椰子船 (Cam Thanh Coconut Basket Boat)', category: '📸 景點 Attractions', area: '會安古鎮', rating: '4.6', cost: '~HKD 55', desc: '搭乘傳統圓形竹籃船穿梭水椰林，欣賞船夫水上旋轉特技', liked: false },
-        { id: 'exp-11', name: '會安印象主題公園 (Hoi An Memories Land)', category: '📸 景點 Attractions', area: '會安古鎮', rating: '4.7', cost: '~HKD 180', desc: '大型實景水上燈光歌舞史詩秀，視覺效果震撼', liked: false },
+        // Attractions
+        { id: 'exp-1', name: '粉紅教堂 (Danang Cathedral)', cat: '景點 Attraction', area: '峴港市區', cost: 0, rating: '4.5', desc: '法式哥德風夢幻粉紅外牆，位於市中心 Trần Phú 街，就在 Ăn Thôi 旁邊超順路打卡。', mapQuery: 'Da Nang Cathedral', fav: true },
+        { id: 'exp-2', name: '龍橋 (Dragon Bridge) 週末噴火秀', cat: '景點 Attraction', area: '峴港市區', cost: 0, rating: '4.7', desc: '週六及週日晚上 21:00 有噴火與噴水表演，可於漢江河畔步道或遊船欣賞。', mapQuery: 'Dragon Bridge Da Nang', fav: false },
+        { id: 'exp-3', name: 'APEC 雕塑公園 (APEC Park)', cat: '景點 Attraction', area: '峴港市區', cost: 0, rating: '4.5', desc: '純白流線型巨型風箏建築頂棚，就在龍橋西端河畔，極簡建築美學必拍。', mapQuery: 'APEC Park Da Nang', fav: false },
+        { id: 'exp-4', name: '美溪沙灘 (My Khe Beach)', cat: '景點 Attraction', area: '美溪/山茶', cost: 0, rating: '4.8', desc: '被譽為世界六大最美沙灘之一，沙質細白，傍晚散步吹海風最寫意。', mapQuery: 'My Khe Beach Da Nang', fav: true },
+        { id: 'exp-5', name: '山茶半島靈應寺 (Linh Ung Pagoda)', cat: '景點 Attraction', area: '美溪/山茶', cost: 0, rating: '4.8', desc: '擁有全越南最高 67 米白玉觀音像，居高臨下俯瞰整條峴港海岸線。', mapQuery: 'Linh Ung Pagoda Son Tra Da Nang', fav: false },
+        { id: 'exp-6', name: '五行山 (Marble Mountains)', cat: '景點 Attraction', area: '美溪/山茶', cost: 30, rating: '4.6', desc: '五座大理石山峰組成，內有壯觀天然溶洞玄空洞與百年古剎（可搭觀光電梯上山）。', mapQuery: 'The Marble Mountains Da Nang', fav: false },
+        { id: 'exp-7', name: '3D 奇幻藝術館 (Art in Paradise)', cat: '景點 Attraction', area: '美溪/山茶', cost: 55, rating: '4.6', desc: '全室內冷氣雨天首選！9 大主題展區超過 130 幅立體錯覺藝術壁畫。', mapQuery: 'Art in Paradise Danang', fav: true },
+        { id: 'exp-8', name: '會安古鎮 & 日本橋 (Hoi An Ancient Town)', cat: '景點 Attraction', area: '會安古鎮', cost: 40, rating: '4.8', desc: '世界文化遺產黃牆老街，傍晚點亮數千盞手工絲綢燈籠，浪漫指數滿分。', mapQuery: 'Hoi An Ancient Town', fav: true },
+        { id: 'exp-9', name: '秋盆河放水燈 & 燈籠遊船', cat: '景點 Attraction', area: '會安古鎮', cost: 35, rating: '4.7', desc: '黃昏時分搭乘傳統木船遊秋盆河，親手施放紙蓮花燈祈福，拍照極具氛圍感。', mapQuery: 'Thu Bon River Hoi An', fav: false },
+        { id: 'exp-10', name: '巴拿山佛手金橋 (Ba Na Hills)', cat: '景點 Attraction', area: '巴拿山/郊區', cost: 320, rating: '4.7', desc: '搭乘世界最長單線高空纜車登上雲端法國村與巨手托橋（需預留大半天時間）。', mapQuery: 'Golden Bridge Ba Na Hills', fav: false },
 
-        // [HIGH-COMMENT RESTAURANTS 高分餐廳] (12-23)
-        { id: 'exp-12', name: 'Ăn Thôi Restaurant', category: '🍽️ 高分餐廳 Restaurants', area: '峴港市中心', rating: '4.8', cost: '~HKD 110', desc: '米芝蓮必比登推介中越料理：酥脆煎餅 Bánh Xèo、烤肉串、炸春卷（常需排隊約1小時）', liked: true },
-        { id: 'exp-13', name: "Pizza 4P's Indochina Da Nang", category: '🍽️ 高分餐廳 Restaurants', area: '峴港市中心', rating: '4.8', cost: '~HKD 140', desc: '亞洲人氣手工窯烤薄餅，招牌 Burrata 帕爾瑪火腿披薩與蟹肉意粉必點（需提前官網訂座）', liked: true },
-        { id: 'exp-14', name: 'Le Comptoir', category: '🍽️ 高分餐廳 Restaurants', area: '山茶/五行山', rating: '4.9', cost: '~HKD 650', desc: '峴港頂級法式精緻料理（Fine Dining），主廚套餐與酒單水準極高，週一照常營業', liked: true },
-        { id: 'exp-15', name: 'LoCo Restaurant - Danang Seafood', category: '🍽️ 高分餐廳 Restaurants', area: '峴港市中心', rating: '4.8', cost: '~HKD 170', desc: '高質感冷氣海鮮餐廳（1C Lê Duẩn），牛油鹹蛋黃大蝦、清蒸香茅花甲極鮮甜', liked: true },
-        { id: 'exp-16', name: 'Bếp Cuốn Đà Nẵng', category: '🍽️ 高分餐廳 Restaurants', area: '美溪沙灘', rating: '4.8', cost: '~HKD 95', desc: '雅致庭院環境，主打精緻越式米紙春卷拼盤（烤肉、煎餅）與鳳梨炒飯', liked: false },
-        { id: 'exp-17', name: 'Nhà Hàng Bếp Xưa', category: '🍽️ 高分餐廳 Restaurants', area: '峴港市中心', rating: '4.7', cost: '~HKD 90', desc: '古色古香木屋餐廳，道地越式家庭料理、焦糖瓦煲魚與脆皮春卷口碑極佳', liked: false },
-        { id: 'exp-18', name: 'Mì Quảng Bà Mua', category: '🍽️ 高分餐廳 Restaurants', area: '峴港市中心', rating: '4.6', cost: '~HKD 35', desc: '峴港必吃特色廣南麵（薑黃粗米粉配大蝦、雞肉、花生與脆米餅）', liked: false },
-        { id: 'exp-19', name: 'Bánh Mì Bà Lan / Happy Bread', category: '🍽️ 高分餐廳 Restaurants', area: '峴港市中心', rating: '4.7', cost: '~HKD 25', desc: '現烤酥脆法包夾滿烤豬肉、自製肝醬與醃蘿蔔，逛街隨時補充體力', liked: false },
-        { id: 'exp-20', name: 'Hải Sản Bé Mặn (海鮮大排檔)', category: '🍽️ 高分餐廳 Restaurants', area: '美溪沙灘', rating: '4.5', cost: '~HKD 160', desc: '海濱超人氣現撈活海鮮排檔，明碼實價現點現煮（建議傍晚早點到）', liked: false },
-        { id: 'exp-21', name: 'Morning Glory Original', category: '🍽️ 高分餐廳 Restaurants', area: '會安古鎮', rating: '4.7', cost: '~HKD 130', desc: '會安古鎮傳奇名店，必試白玫瑰（White Rose）、高樓麵（Cao Lầu）與脆皮雲吞', liked: true },
-        { id: 'exp-22', name: 'Cargo Club Cafe & Restaurant', category: '🍽️ 高分餐廳 Restaurants', area: '會安古鎮', rating: '4.6', cost: '~HKD 140', desc: '兩層樓露台俯瞰秋盆河景，兼備精緻越菜、西餐與招牌手工甜點', liked: false },
-        { id: 'exp-23', name: 'Bánh Mi Phượng', category: '🍽️ 高分餐廳 Restaurants', area: '會安古鎮', rating: '4.6', cost: '~HKD 25', desc: '名廚 Anthony Bourdain 盛讚「全越南最好吃法包」，會安排隊必試', liked: false },
+        // Restaurants
+        { id: 'exp-11', name: 'Ăn Thôi Restaurant (米芝蓮入選)', cat: '餐廳 Dining', area: '峴港市區', cost: 110, rating: '4.7', desc: '漢江畔超高人氣越菜館，必點越式煎餅、香茅烤肉串、菠蘿海鮮炒飯（建議提早取號）。', mapQuery: 'An Thoi Restaurant Da Nang', fav: true },
+        { id: 'exp-12', name: "Pizza 4P's Indochina Da Nang", cat: '餐廳 Dining', area: '峴港市區', cost: 180, rating: '4.9', desc: '自家製手工芝士薄餅神店！布拉塔火腿薄餅與蟹肉番茄忌廉意粉必吃。', mapQuery: "Pizza 4P's Indochina Da Nang", fav: true },
+        { id: 'exp-13', name: 'Le Comptoir Danang (米芝蓮法餐)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 650, rating: '4.9', desc: '法國主廚主理的精緻法式餐廳，氛圍優雅浪漫，適合閨蜜慶祝大餐。', mapQuery: 'Le Comptoir Danang', fav: true },
+        { id: 'exp-14', name: 'LoCo Restaurant - Danang Seafood', cat: '餐廳 Dining', area: '峴港市區', cost: 125, rating: '4.8', desc: '漢江橋頭現代冷氣海鮮餐廳，牛油鹹蛋黃大蝦、清蒸香茅花甲水準極高。', mapQuery: 'LoCo Restaurant Danang Seafood', fav: true },
+        { id: 'exp-15', name: 'Bếp Cuốn Đà Nẵng', cat: '餐廳 Dining', area: '美溪/山茶', cost: 115, rating: '4.8', desc: '庭院式精緻越菜餐廳，主打手工越式春卷拼盤、脆皮煎餅與香茅烤豬肉。', mapQuery: 'Bep Cuon Da Nang', fav: false },
+        { id: 'exp-16', name: 'Nhà Hàng Bếp Xưa (米芝蓮推薦)', cat: '餐廳 Dining', area: '峴港市區', cost: 100, rating: '4.7', desc: '復古懷舊裝潢，招牌現烤沙爹肉串配米紙及峴港特色廣南麵 (Mì Quảng)。', mapQuery: 'Nha Hang Bep Xua Da Nang', fav: false },
+        { id: 'exp-17', name: 'Cô Ba Phở bò (河畔牛肉河粉)', cat: '餐廳 Dining', area: '峴港市區', cost: 50, rating: '4.6', desc: 'Bạch Đằng 河畔人氣老店，湯頭清甜濃郁，生熟牛肉河粉與石鍋河粉皆受歡迎。', mapQuery: 'Co Ba Pho Bo Da Nang', fav: false },
+        { id: 'exp-18', name: 'All Seasons Buffet (龍蝦海鮮自助餐)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 280, rating: '4.7', desc: '峴港熱門現烤龍蝦、生蠔及多國料理自助餐，冷氣舒適海鮮控最愛。', mapQuery: 'All Seasons Buffet Da Nang', fav: false },
+        { id: 'exp-19', name: 'Morning Glory Original (會安名店)', cat: '餐廳 Dining', area: '會安古鎮', cost: 120, rating: '4.7', desc: '會安必吃經典中越料理，白玫瑰、炸雲吞及會安高樓麵最正宗。', mapQuery: 'Morning Glory Original Hoi An', fav: true },
+        { id: 'exp-20', name: 'Cargo Club Restaurant & Patisserie', cat: '餐廳 Dining', area: '會安古鎮', cost: 140, rating: '4.6', desc: '秋盆河畔兩層樓殖民地風餐廳，提供越式與西式料理，二樓露台景觀一流。', mapQuery: 'Cargo Club Hoi An', fav: false },
+        { id: 'exp-21', name: 'Phin Coffee Restaurant (會安庭院菜)', cat: '餐廳 Dining', area: '會安古鎮', cost: 115, rating: '4.8', desc: '隱藏於古鎮靜巷的綠意庭院餐廳，越式家常菜與滴漏咖啡口碑極佳。', mapQuery: 'Phin Coffee Restaurant Hoi An', fav: false },
 
-        // [HIGH-COMMENT CAFES 高分網美咖啡] (24-31)
-        { id: 'exp-24', name: 'XLIII Specialty Coffee (原 43 Factory)', category: '☕ 網美咖啡 Cafes', area: '山茶/五行山', rating: '4.8', cost: '~HKD 55', desc: '水上純白玻璃屋建築美學，世界級單品手沖咖啡，緊鄰 Le Comptoir', liked: true },
-        { id: 'exp-25', name: 'Esco Beach Bar Lounge', category: '☕ 網美咖啡 Cafes', area: '美溪沙灘', rating: '4.6', cost: '~HKD 60', desc: '直面美溪沙灘的海景沙灘吧，懶人沙發吹海風喝特調超 Chill', liked: true },
-        { id: 'exp-26', name: 'WONDERLUST Danang', category: '☕ 網美咖啡 Cafes', area: '峴港市中心', rating: '4.7', cost: '~HKD 45', desc: '韓系純白咖啡廳結合文創選物店（96 Trần Phú），距 Ăn Thôi 步行2分鐘', liked: false },
-        { id: 'exp-27', name: 'Reply 1988 Cafe', category: '☕ 網美咖啡 Cafes', area: '峴港市中心', rating: '4.7', cost: '~HKD 40', desc: '超人氣韓系復古奶油風咖啡店，椰子咖啡、牛角包與多層拍照打卡位', liked: false },
-        { id: 'exp-28', name: 'Cộng Cà Phê (越共咖啡)', category: '☕ 網美咖啡 Cafes', area: '峴港市中心', rating: '4.6', cost: '~HKD 35', desc: '懷舊越式復古風格面對漢江，招牌「椰子咖啡冰沙」香濃必喝', liked: false },
-        { id: 'exp-29', name: 'indigo coffee', category: '☕ 網美咖啡 Cafes', area: '峴港市中心', rating: '4.7', cost: '~HKD 40', desc: '靜謐文青精品咖啡館，手沖與創意特調咖啡水準高', liked: false },
-        { id: 'exp-30', name: 'Faifo Coffee', category: '☕ 網美咖啡 Cafes', area: '會安古鎮', rating: '4.7', cost: '~HKD 45', desc: '會安古鎮三樓露天陽台，俯瞰整片黃牆瓦頂全景的經典打卡點', liked: true },
-        { id: 'exp-31', name: 'Reaching Out Teahouse', category: '☕ 網美咖啡 Cafes', area: '會安古鎮', rating: '4.8', cost: '~HKD 55', desc: '由聽障人士經營的無聲禪意古宅茶館，花茶與手工點心治癒滿分', liked: false },
+        // Cafes
+        { id: 'exp-22', name: 'XLIII Specialty Coffee (原 43 Factory)', cat: '咖啡 Cafe', area: '美溪/山茶', cost: 55, rating: '4.8', desc: '純白建築美學玻璃屋＋錦鯉水池，手沖精品咖啡體驗極具儀式感（近 Le Comptoir）。', mapQuery: 'XLIII Specialty Coffee Da Nang', fav: true },
+        { id: 'exp-23', name: 'NAM house Cafe (80年代復古老宅)', cat: '咖啡 Cafe', area: '峴港市區', cost: 40, rating: '4.7', desc: '兩層樓懷舊越南民居改建，必點招牌綿密蛋咖啡與香濃花生咖啡。', mapQuery: 'NAM house Cafe Da Nang', fav: true },
+        { id: 'exp-24', name: 'Trình cà phê (牛油果咖啡創始名店)', cat: '咖啡 Cafe', area: '峴港市區', cost: 40, rating: '4.8', desc: '紅磚文青庭院，招牌牛油果咖啡 (Cà phê bơ) 濃郁滑順，幾乎零負評。', mapQuery: 'Trinh Ca Phe Da Nang', fav: true },
+        { id: 'exp-25', name: 'Esco Beach Bar Lounge & Restaurant', cat: '咖啡 Cafe', area: '美溪/山茶', cost: 65, rating: '4.6', desc: '美溪沙灘第一排度假風海灘俱樂部，設有戶外懶人沙發與海景無邊際水池。', mapQuery: 'Esco Beach Bar Lounge Da Nang', fav: false },
+        { id: 'exp-26', name: 'Reply 1988 Cafe', cat: '咖啡 Cafe', area: '峴港市區', cost: 45, rating: '4.7', desc: '韓系奶油風三層樓建築，旋轉樓梯與木質窗景超適合閨蜜拍穿搭照。', mapQuery: 'Reply 1988 Cafe Da Nang', fav: false },
+        { id: 'exp-27', name: 'Cửa Ngõ Café (摩洛哥風咖啡)', cat: '咖啡 Cafe', area: '峴港市區', cost: 35, rating: '4.6', desc: '就在 Centre Point 酒店旁，沙色拱門設計好拍，早起買杯椰子咖啡超方便。', mapQuery: 'Cua Ngo Cafe Da Nang', fav: false },
+        { id: 'exp-28', name: 'Mê Hội An Rooftop Coffee', cat: '咖啡 Cafe', area: '會安古鎮', cost: 45, rating: '4.8', desc: '會安古鎮最受歡迎的天台咖啡店，黃昏時分俯瞰古鎮燈海與瓦屋頂。', mapQuery: 'Me Hoi An Rooftop Coffee', fav: true },
+        { id: 'exp-29', name: 'Faifo Coffee (會安百年天台)', cat: '咖啡 Cafe', area: '會安古鎮', cost: 45, rating: '4.6', desc: '位於古鎮中心 Trần Phú 街，三樓露台是拍攝會安古鎮全景的經典機位。', mapQuery: 'Faifo Coffee Hoi An', fav: false },
 
-        // [SHOPPING LOCATIONS 購物血拼] (32-41)
-        { id: 'exp-32', name: 'Anna Jhee', category: '🛍️ 購物血拼 Shopping', area: '峴港市中心', rating: '4.7', cost: '~HKD 250', desc: '質感韓風與法式度假女裝選物，剪裁優雅，緊鄰 Ăn Thôi 步行2分鐘', liked: true },
-        { id: 'exp-33', name: 'OLV Boutique (47C Lê Duẩn)', category: '🛍️ 購物血拼 Shopping', area: '峴港市中心', rating: '4.8', cost: '~HKD 280', desc: '越南知名本土設計師女裝，主打浪漫蕾絲、亞麻連身裙與優雅度假服', liked: true },
-        { id: 'exp-34', name: 'Rechic (292 Lê Duẩn)', category: '🛍️ 購物血拼 Shopping', area: '峴港市中心', rating: '4.7', cost: '~HKD 220', desc: '越南年輕女生最愛時尚品牌，修身剪裁洋裝與時髦套裝，性價比極高', liked: true },
-        { id: 'exp-35', name: 'Lolem Clothing & LOLEM Luxury (462 Lê Duẩn)', category: '🛍️ 購物血拼 Shopping', area: '峴港市中心', rating: '4.7', cost: '~HKD 250', desc: '峴港熱門設計女裝店，款式豐富多變，適合姐妹一起試穿掃貨', liked: true },
-        { id: 'exp-36', name: 'Dezus (24 Nguyễn Văn Linh)', category: '🛍️ 購物血拼 Shopping', area: '峴港市中心', rating: '4.7', cost: '~HKD 260', desc: '龍橋大道質感時裝店，設計感強、布料舒適，時裝街壓軸必逛', liked: true },
-        { id: 'exp-37', name: '韓市場 (Han Market / Chợ Hàn)', category: '🛍️ 購物血拼 Shopping', area: '峴港市中心', rating: '4.3', cost: '~HKD 150', desc: '一樓買帶皮腰果、芒果乾、咖啡粉；二樓訂做越南奧黛（Ao Dai）與藤編包（記得議價）', liked: false },
-        { id: 'exp-38', name: 'Lotte Mart Danang (樂天超市)', category: '🛍️ 購物血拼 Shopping', area: '峴港市中心', rating: '4.5', cost: '~HKD 150', desc: '大型冷氣超市明碼實價免殺價，一站買齊 G7/Trung Nguyên 咖啡、椰子餅與綠豆糕', liked: false },
-        { id: 'exp-39', name: 'Vincom Plaza Ngô Quyền', category: '🛍️ 購物血拼 Shopping', area: '山茶/五行山', rating: '4.4', cost: '~HKD 150', desc: '現代冷氣購物商場，內有超市、美妝、Highlands Coffee 與服飾品牌', liked: false },
-        { id: 'exp-40', name: 'Friendly Shoe Shop / Thu Thuy Silk', category: '🛍️ 購物血拼 Shopping', area: '會安古鎮', rating: '4.8', cost: '~HKD 220', desc: '會安特色「24小時內量腳訂製真皮涼鞋與絲綢服飾」，手工精緻可自選皮革顏色', liked: false },
-        { id: 'exp-41', name: '會安夜市 (Hoi An Night Market)', category: '🛍️ 購物血拼 Shopping', area: '會安古鎮', rating: '4.4', cost: '~HKD 100', desc: '滿街七彩手工絲綢燈籠、香薰蠟燭、藤編手袋與手工紀念品', liked: false }
+        // Shopping
+        { id: 'exp-30', name: 'Anna Jhee (極簡真絲亞麻設計師店)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.8', desc: '位於 Trần Phú 街（近 Ăn Thôi），主打質感真絲、亞麻度假服飾與設計感手袋。', mapQuery: 'Anna Jhee Da Nang', fav: true },
+        { id: 'exp-31', name: 'OLV Boutique (47C Lê Duẩn)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '越南知名法式浪漫女裝品牌，主打碎花度假長裙、蕾絲上衣，剪裁顯瘦溫柔。', mapQuery: 'OLV Boutique 47C Le Duan Da Nang', fav: true },
+        { id: 'exp-32', name: 'Rechic (292 Lê Duẩn)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '優雅名媛風本地女裝，西裝套裝與連身裙質感極佳，價格親民好入手。', mapQuery: 'Rechic 292 Le Duan Da Nang', fav: true },
+        { id: 'exp-33', name: 'Lolem Clothing & LOLEM Luxury (462 Lê Duẩn)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '峴港人氣女裝店，款式從日常氣質款到晚宴小禮服一應俱全。', mapQuery: 'Lolem Clothing 462 Le Duan Da Nang', fav: true },
+        { id: 'exp-34', name: 'Dezus (24 Nguyễn Văn Linh)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.6', desc: '位於龍橋大道上，主打時髦千金風流行女裝與派對戰衣，店內試衣間寬敞。', mapQuery: 'Dezus 24 Nguyen Van Linh Da Nang', fav: true },
+        { id: 'exp-35', name: 'WONDERLUST Danang (文創選物店)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '白色工業風複合式空間，集合越南本地香薰、藤編袋、手工飾物與咖啡吧。', mapQuery: 'Wonderlust Danang', fav: false },
+        { id: 'exp-36', name: '韓市場 (Han Market)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.4', desc: '峴港最熱鬧傳統市場，買手工藤編包、草帽、奧黛訂製及腰果伴手禮（記得議價）。', mapQuery: 'Han Market Da Nang', fav: false },
+        { id: 'exp-37', name: 'GO! Da Nang (大型冷氣超市)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.6', desc: '明碼實價大型超市，掃帶皮鹽焗腰果、G7/中原咖啡、芒果乾與河粉包最齊全。', mapQuery: 'GO! Da Nang', fav: false },
+
+        // Spas
+        { id: 'exp-38', name: 'Trees Spa Da Nang (越式護髮洗頭)', cat: '按摩 SPA', area: '美溪/山茶', cost: 125, rating: '4.9', desc: '森林系小清新 SPA，60 分鐘護髮洗頭含敷臉、肩頸按摩與熱湯茶點，性價比極高。', mapQuery: 'Trees Spa Da Nang', fav: true },
+        { id: 'exp-39', name: 'Herbal Spa (Luxury Herbal Spa)', cat: '按摩 SPA', area: '美溪/山茶', cost: 220, rating: '4.9', desc: '峴港頂級口碑草本水療，招牌草本熱石全身按摩手法專業，環境私密雅致。', mapQuery: 'Herbal Spa Da Nang', fav: true },
+        { id: 'exp-40', name: 'Maha Spa Da Nang', cat: '按摩 SPA', area: '峴港市區', cost: 225, rating: '4.8', desc: '設計感十足的精品 SPA，洗頭＋肩頸按摩套餐深獲旅客好評，離境前放鬆首選。', mapQuery: 'Maha Spa Da Nang', fav: false }
       ];
     }
 
-    // Phrasebook Data
-    const PHRASES = [
-      // 問候禮貌
-      { cat: '問候禮貌', zh: '你好', en: 'Hello', vi: 'Xin chào', pron: '辛 早 (Sin Jao)' },
-      { cat: '問候禮貌', zh: '多謝 / 謝謝', en: 'Thank you', vi: 'Cảm ơn', pron: '感 恩 (Gam Un)' },
-      { cat: '問候禮貌', zh: '唔好意思 / 請問', en: 'Excuse me', vi: 'Xin lỗi', pron: '辛 磊 (Sin Loi)' },
-      { cat: '問候禮貌', zh: '唔使客氣 / 沒問題', en: 'OK / No problem', vi: 'Không sao đâu', pron: '空 騷 兜' },
-      // 餐廳點餐
-      { cat: '餐廳點餐', zh: '唔要芫荽 (走芫荽)', en: 'No cilantro / coriander', vi: 'Không rau mùi / Không ngò', pron: '空 柔 梅 / 空 我' },
-      { cat: '餐廳點餐', zh: '少冰', en: 'Less ice', vi: 'Ít đá', pron: '一 打 (It Da)' },
-      { cat: '餐廳點餐', zh: '走冰', en: 'No ice', vi: 'Không đá', pron: '空 打 (Kong Da)' },
-      { cat: '餐廳點餐', zh: '唔要辣', en: 'Not spicy', vi: 'Không cay', pron: '空 佳 (Kong Gai)' },
-      { cat: '餐廳點餐', zh: '埋單 (結帳)', en: 'Check please', vi: 'Tính tiền', pron: '丁 甸 (Ding Dien)' },
-      { cat: '餐廳點餐', zh: '好好食！', en: 'Delicious!', vi: 'Ngon quá!', pron: '安 瓜 (Ngon Gwa)' },
-      // 按摩 Spa
-      { cat: '按摩 Spa', zh: '輕力啲 (輕一點)', en: 'Softer / Lighter please', vi: 'Nhẹ thôi', pron: '也 推 (Nye Toi)' },
-      { cat: '按摩 Spa', zh: '大力啲 (重一點)', en: 'Stronger please', vi: 'Mạnh hơn một chút', pron: '猛 恨 沒 卒' },
-      { cat: '按摩 Spa', zh: '好舒服！', en: 'Very comfortable', vi: 'Rất thoải mái', pron: '日 托 買' },
-      { cat: '按摩 Spa', zh: '唔好按呢度 (痛)', en: 'Not here / It hurts', vi: 'Đau quá', pron: '兜 瓜 (Dao Gwa)' },
-      // 購物殺價
-      { cat: '購物殺價', zh: '呢個幾多錢？', en: 'How much is this?', vi: 'Cái này bao nhiêu tiền?', pron: '改 乃 包 扭 甸？' },
-      { cat: '購物殺價', zh: '平啲得唔得？(便宜一點)', en: 'Can it be cheaper?', vi: 'Giảm giá được không?', pron: '減 呀 德 空？' },
-      { cat: '購物殺價', zh: '太貴啦', en: 'Too expensive', vi: 'Đắt quá', pron: '得 瓜 (Dat Gwa)' },
-      { cat: '購物殺價', zh: '可以刷卡嗎？', en: 'Can I pay by card?', vi: 'Có thể trả bằng thẻ không?', pron: '哥 體 炸 幫 體 空？' },
-      // 搭車交通
-      { cat: '搭車交通', zh: '請停喺呢度', en: 'Please stop here', vi: 'Dừng lại ở đây nhé', pron: '容 來 呃 帶 也' },
-      { cat: '搭車交通', zh: '去機場', en: 'Go to the airport', vi: 'Đi sân bay', pron: '啲 新 拜 (Di San Bay)' }
+    // Banknote Visual Guide Data
+    const BANKNOTES = [
+      { vnd: '500,000 ₫', hkd: '≈ $154', color: 'bg-cyan-100 border-cyan-400 text-cyan-900', note: '最大面額 · 藍綠色（易與 20k 混淆）' },
+      { vnd: '200,000 ₫', hkd: '≈ $62', color: 'bg-orange-100 border-orange-400 text-orange-900', note: '紅橘色（易與 10k 混淆）' },
+      { vnd: '100,000 ₫', hkd: '≈ $31', color: 'bg-emerald-100 border-emerald-400 text-emerald-900', note: '墨綠色 · 吃飯搭車最常用' },
+      { vnd: '50,000 ₫', hkd: '≈ $15.4', color: 'bg-pink-100 border-pink-400 text-pink-900', note: '粉紫紅色 · 買咖啡超好用' },
+      { vnd: '20,000 ₫', hkd: '≈ $6.2', color: 'bg-blue-100 border-blue-400 text-blue-900', note: '深藍色 · 注意別當成 500k！' },
+      { vnd: '10,000 ₫', hkd: '≈ $3.1', color: 'bg-amber-100 border-amber-400 text-amber-900', note: '金黃色 · 小費或零錢找贖' }
     ];
 
-    // Banknote Guide Data
-    const BANKNOTES = [
-      { vnd: 10000, color: 'bg-amber-100 border-amber-300 text-amber-900', label: '黃啡色', warn: false },
-      { vnd: 20000, color: 'bg-blue-100 border-blue-400 text-blue-900', label: '深藍色 ⚠️ 易與50萬混淆', warn: true },
-      { vnd: 50000, color: 'bg-rose-100 border-rose-300 text-rose-900', label: '粉紅色', warn: false },
-      { vnd: 100000, color: 'bg-emerald-100 border-emerald-300 text-emerald-900', label: '草綠色', warn: false },
-      { vnd: 200000, color: 'bg-orange-100 border-orange-300 text-orange-900', label: '橘紅色', warn: false },
-      { vnd: 500000, color: 'bg-cyan-100 border-cyan-500 text-cyan-900', label: '青藍色 ⚠️ 最大面額', warn: true }
+    // Vietnamese Phrasebook Data
+    const PHRASES = [
+      { cat: '問候禮貌', zh: '你好', vi: 'Xin chào', pron: '音：仙 找 (Sin chow)' },
+      { cat: '問候禮貌', zh: '謝謝', vi: 'Cảm ơn', pron: '音：感 恩 (Gam un)' },
+      { cat: '問候禮貌', zh: '不好意思 / 請問', vi: 'Xin lỗi / Cho tôi hỏi', pron: '音：仙 磊 (Sin loy)' },
+      { cat: '餐廳點餐', zh: '我們有 5 位', vi: 'Chúng tôi có 5 người', pron: '音：眾 堆 哥 喃 毅' },
+      { cat: '餐廳點餐', zh: '埋單 / 結帳', vi: 'Tính tiền', pron: '音：丁 錢 (Ting tien)' },
+      { cat: '餐廳點餐', zh: '不要香菜 / 不要辣', vi: 'Không rau mùi / Không cay', pron: '音：空 饒 梅 / 空 該' },
+      { cat: '餐廳點餐', zh: '很好吃！', vi: 'Ngon quá!', pron: '音：安 瓜 (Ngon qua)' },
+      { cat: '按摩SPA', zh: '輕力一點', vi: 'Nhẹ thôi', pron: '音：嘢 推 (Nyeh thoy)' },
+      { cat: '按摩SPA', zh: '大力一點', vi: 'Mạnh hơn một chút', pron: '音：猛 亨 沒 祝' },
+      { cat: '購物殺價', zh: '這個多少錢？', vi: 'Cái này bao nhiêu tiền?', pron: '音：該 乃 包 饒 錢' },
+      { cat: '購物殺價', zh: '可以便宜一點嗎？', vi: 'Bớt chút được không?', pron: '音：不 祝 得 空' },
+      { cat: '搭車交通', zh: '請在這裡停車', vi: 'Cho tôi xuống ở đây', pron: '音：焦 堆 雙 呃 呆' }
     ];
 
     // App State
     let appState = {
       itinerary: getDefaultItinerary(),
       exploreSpots: getDefaultExploreSpots(),
-      members: ['Pang Man', 'Momo', 'Chaney', 'Ceci', 'Jamie'],
+      members: [...DEFAULT_MEMBERS],
       expenses: [],
       rate: 3250,
       activeDay: 1,
@@ -982,39 +896,139 @@
     };
 
     let currentExpenseCurrency = 'VND';
+    let selectedPayer = DEFAULT_MEMBERS[0];
+    let selectedSplitMembers = [...DEFAULT_MEMBERS];
     let expandedCards = {};
     let selectedExploreSpotId = null;
 
-    // Load from LocalStorage
+    // Safe Storage Helpers (prevents crashes in private browsing or restricted iframes)
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        // Ignore storage quota / security errors gracefully
+      }
+    }
+
+    // Load from LocalStorage with defensive hydration
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = safeGetStorage(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.itinerary)) {
+          if (parsed && typeof parsed === 'object') {
             appState = { ...appState, ...parsed };
+            if (!Array.isArray(appState.itinerary) || appState.itinerary.length === 0) {
+              appState.itinerary = getDefaultItinerary();
+            }
             if (!Array.isArray(appState.exploreSpots) || appState.exploreSpots.length === 0) {
               appState.exploreSpots = getDefaultExploreSpots();
+            }
+            if (!Array.isArray(appState.members) || appState.members.length < 2) {
+              appState.members = [...DEFAULT_MEMBERS];
+            } else {
+              appState.members = appState.members.map(m => String(m || '').trim()).filter(Boolean);
+              if (appState.members.length < 2) {
+                appState.members = [...DEFAULT_MEMBERS];
+              }
+            }
+            if (!Array.isArray(appState.expenses)) {
+              appState.expenses = [];
+            }
+            if (!appState.rate || isNaN(appState.rate) || appState.rate <= 0) {
+              appState.rate = 3250;
             }
           }
         }
       } catch (e) {
-        console.error('Failed to load state:', e);
+        appState.members = [...DEFAULT_MEMBERS];
       }
+      selectedPayer = appState.members[0];
+      selectedSplitMembers = [...appState.members];
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.error('Failed to save state:', e);
+      safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    // Utility: HTML Escaping
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // Toast Notification
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // Clipboard Copy with Fallback
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || '已複製到剪貼簿！');
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
       }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '已複製到剪貼簿！');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Modal Helpers
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
     }
 
     // ==================== TAB NAVIGATION ====================
     function switchTab(tabName) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
@@ -1026,106 +1040,22 @@
         }
       });
 
+      if (tabName === 'itinerary') renderItinerary();
+      if (tabName === 'explore') renderExplore();
+      if (tabName === 'expenses') renderExpensesUI();
+      if (tabName === 'converter') renderConverter();
+      if (tabName === 'phrases') renderPhrases();
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== ITINERARY RENDERING ====================
-    function renderItinerary() {
-      // Day Pills
-      const pillsEl = document.getElementById('day-pills');
-      pillsEl.innerHTML = appState.itinerary.map(d => {
-        const active = d.day === appState.activeDay;
-        return `
-          <button onclick="selectDay(${d.day})" class="shrink-0 px-4 py-2 rounded-2xl text-xs font-semibold transition border ${
-            active
-              ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-sm'
-              : 'bg-white text-muted border-sand hover:bg-sand/50'
-          }">
-            <div>${d.label}</div>
-            <div class="text-[10px] ${active ? 'text-sand/90' : 'text-muted/80'} font-normal">${d.date}</div>
-          </button>
-        `;
-      }).join('');
-
-      const dayObj = appState.itinerary.find(d => d.day === appState.activeDay) || appState.itinerary[0];
-      document.getElementById('day-title').textContent = `${dayObj.label} · ${dayObj.date}`;
-      document.getElementById('day-subtitle').textContent = dayObj.title;
-      document.getElementById('day-budget-badge').textContent = dayObj.budget;
-
-      const listEl = document.getElementById('itinerary-list');
-      if (!dayObj.items.length) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-muted border border-sand">這一天還沒有行程，點擊下方「新增行程」加入吧！</div>`;
-        return;
-      }
-
-      listEl.innerHTML = dayObj.items.map(item => {
-        const isExpanded = expandedCards[item.id] !== false; // default expanded for easy reading
-        const isRain = item.category.includes('雨天');
-        const badgeStyle = isRain
-          ? 'bg-sky-100 text-sky-800'
-          : item.category.includes('美食')
-          ? 'bg-orange-100 text-orange-800'
-          : item.category.includes('購物')
-          ? 'bg-pink-100 text-pink-800'
-          : item.category.includes('按摩')
-          ? 'bg-purple-100 text-purple-800'
-          : 'bg-sage text-emeraldDeep';
-
-        return `
-          <div class="bg-white rounded-2xl shadow-card border ${isRain ? 'border-sky-200 bg-sky-50/30' : 'border-sand'} overflow-hidden transition ${item.done ? 'opacity-65' : ''}">
-            <div class="p-3.5 flex items-start gap-3">
-              <!-- Checkbox -->
-              <button onclick="toggleItemDone('${item.id}')" class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
-                item.done ? 'bg-emeraldDeep border-emeraldDeep text-white' : 'border-muted/40 bg-cream'
-              }">
-                ${item.done ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
-              </button>
-
-              <!-- Main Header -->
-              <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleCardExpand('${item.id}')">
-                <div class="flex items-center flex-wrap gap-1.5 mb-1">
-                  <span class="text-xs font-bold text-terracottaDark bg-terracotta/10 px-2 py-0.5 rounded-lg">${escapeHTML(item.time)}</span>
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-lg ${badgeStyle}">${escapeHTML(item.category)}</span>
-                  ${item.cost ? `<span class="text-[11px] font-semibold text-muted ml-auto">${escapeHTML(item.cost)}</span>` : ''}
-                </div>
-                <h3 class="text-sm font-bold text-ink leading-snug ${item.done ? 'line-through' : ''}">${escapeHTML(item.title)}</h3>
-              </div>
-
-              <!-- Expand chevron -->
-              <button onclick="toggleCardExpand('${item.id}')" class="text-muted/60 p-1">
-                <i class="fa-solid fa-chevron-${isExpanded ? 'up' : 'down'} text-xs"></i>
-              </button>
-            </div>
-
-            <!-- Collapsible Details -->
-            <div class="card-details ${isExpanded ? 'block' : 'hidden'} px-3.5 pb-3.5 pt-0 pl-11 space-y-2.5">
-              ${item.notes ? `<p class="text-xs text-ink/85 leading-relaxed bg-cream/70 p-2.5 rounded-xl border border-sand/60">${escapeHTML(item.notes)}</p>` : ''}
-              ${item.transport ? `
-                <div class="flex items-start gap-1.5 text-[11px] text-emeraldDeep font-medium">
-                  <i class="fa-solid fa-car-side mt-0.5 text-terracotta"></i>
-                  <span>${escapeHTML(item.transport)}</span>
-                </div>
-              ` : ''}
-
-              <!-- Action Row -->
-              <div class="flex items-center justify-between pt-1">
-                <button onclick="openMaps('${escapeAttr(item.mapQuery || item.title)}')" class="inline-flex items-center gap-1.5 bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-[11px] font-semibold px-3 py-1.5 rounded-xl transition">
-                  <i class="fa-solid fa-location-arrow"></i> Google Maps
-                </button>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="openItemModal('${item.id}')" class="text-xs text-muted hover:text-emeraldDeep px-2 py-1 rounded-lg bg-cream">
-                    <i class="fa-solid fa-pen"></i>
-                  </button>
-                  <button onclick="confirmDeleteItem('${item.id}')" class="text-xs text-muted hover:text-red-600 px-2 py-1 rounded-lg bg-cream">
-                    <i class="fa-solid fa-trash"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+    // ==================== TAB 1: ITINERARY RENDER & ACTIONS ====================
+    const DAY_META = {
+      1: { label: 'Day 1', date: '12/19 六', full: 'Day 1 (12/19 六) · 抵達與設計潮牌' },
+      2: { label: 'Day 2', date: '12/20 日', full: 'Day 2 (12/20 日) · 會安古鎮慢活' },
+      3: { label: 'Day 3', date: '12/21 一', full: 'Day 3 (12/21 一) · 按摩與法式晚餐' },
+      4: { label: 'Day 4', date: '12/22 二', full: 'Day 4 (12/22 二) · 離境海鮮饗宴' }
+    };
 
     function selectDay(dayNum) {
       appState.activeDay = dayNum;
@@ -1133,14 +1063,112 @@
       renderItinerary();
     }
 
-    function toggleCardExpand(id) {
-      expandedCards[id] = expandedCards[id] === false ? true : false;
-      renderItinerary();
+    function getCatBadgeStyle(cat) {
+      const map = {
+        '餐廳': 'bg-amber-50 text-amber-800 border-amber-200',
+        '咖啡': 'bg-orange-50 text-orange-800 border-orange-200',
+        '按摩SPA': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        '購物': 'bg-rose-50 text-rose-800 border-rose-200',
+        '景點': 'bg-sky-50 text-sky-800 border-sky-200',
+        '交通': 'bg-slate-100 text-slate-700 border-slate-200',
+        '住宿': 'bg-purple-50 text-purple-800 border-purple-200'
+      };
+      return map[cat] || 'bg-cream text-emeraldDeep border-sand';
+    }
+
+    function renderItinerary() {
+      const dayPillsEl = document.getElementById('day-pills');
+      dayPillsEl.innerHTML = [1, 2, 3, 4].map(d => {
+        const active = appState.activeDay === d;
+        return `
+          <button type="button" onclick="selectDay(${d})" class="py-2 px-1.5 rounded-2xl border text-center transition ${
+            active
+              ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-card'
+              : 'bg-white text-ink border-sand hover:bg-sand/50'
+          }">
+            <div class="text-xs font-extrabold ${active ? 'text-terracotta' : 'text-emeraldDeep'}">${DAY_META[d].label}</div>
+            <div class="text-[10px] ${active ? 'text-sand/90' : 'text-muted'}">${DAY_META[d].date}</div>
+          </button>
+        `;
+      }).join('');
+
+      const items = appState.itinerary.filter(i => i.day === appState.activeDay);
+      const doneCount = items.filter(i => i.done).length;
+      const totalEst = items.reduce((sum, i) => sum + (Number(i.costHKD) || 0), 0);
+
+      document.getElementById('day-heading-label').textContent = DAY_META[appState.activeDay].full;
+      document.getElementById('day-progress-text').textContent = `${doneCount}/${items.length} 完成`;
+      document.getElementById('day-est-cost').textContent = `~HKD ${totalEst}`;
+
+      const listEl = document.getElementById('itinerary-list');
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-xs text-muted border border-sand">這一天還沒有行程，點擊右上角「+ 新增」加入吧！</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const isExpanded = expandedCards[item.id] !== false; // default expanded so details are immediately readable
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery || item.title)}`;
+        return `
+          <div class="bg-white rounded-3xl p-4 shadow-card border ${item.done ? 'border-emerald-200 bg-emerald-50/20' : 'border-sand'} transition">
+            <div class="flex items-start gap-3">
+              <button type="button" onclick="toggleItemDone('${item.id}')" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
+                item.done ? 'bg-emeraldDeep border-emeraldDeep text-white' : 'border-terracotta/60 text-transparent hover:border-terracotta'
+              }">
+                <i class="fa-solid fa-check text-[11px]"></i>
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="text-xs font-extrabold text-terracottaDark bg-cream px-2 py-0.5 rounded-lg border border-sand">${escapeHTML(item.time)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${getCatBadgeStyle(item.category)}">${escapeHTML(item.category)}</span>
+                  ${item.costHKD > 0 ? `<span class="text-[11px] font-bold text-emeraldDeep ml-auto">~$${item.costHKD}</span>` : `<span class="text-[10px] text-muted ml-auto">免費/另計</span>`}
+                </div>
+
+                <h3 onclick="toggleCardExpand('${item.id}')" class="text-sm font-bold mt-1.5 leading-snug cursor-pointer ${item.done ? 'line-through text-muted' : 'text-emeraldDeep'}">
+                  ${escapeHTML(item.title)}
+                </h3>
+
+                ${isExpanded ? `
+                  <div class="mt-2.5 space-y-2 text-xs text-ink/90 leading-relaxed">
+                    ${item.notes ? `<div class="bg-cream/80 rounded-2xl p-2.5 border border-sand/80">${escapeHTML(item.notes)}</div>` : ''}
+                    ${item.transport ? `
+                      <div class="flex items-start gap-1.5 text-[11px] text-muted px-1">
+                        <i class="fa-solid fa-route text-terracotta mt-0.5 shrink-0"></i>
+                        <span>${escapeHTML(item.transport)}</span>
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+
+                <div class="flex items-center justify-between pt-2.5 mt-2.5 border-t border-sand/70">
+                  <div class="flex items-center gap-1.5">
+                    <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="bg-sage hover:bg-sage/80 text-emeraldDeep text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">
+                      <i class="fa-solid fa-location-dot text-terracottaDark"></i> 地圖導航
+                    </a>
+                    <button type="button" onclick="quickLogExpense('${item.id}')" class="bg-cream hover:bg-sand text-emeraldDeep text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border border-sand transition flex items-center gap-1">
+                      <i class="fa-solid fa-wallet text-terracotta"></i> 記帳
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="openItemModal('${item.id}')" class="text-muted hover:text-emeraldDeep p-1.5" title="編輯">
+                      <i class="fa-solid fa-pen text-xs"></i>
+                    </button>
+                    <button type="button" onclick="deleteItineraryItem('${item.id}')" class="text-muted hover:text-red-500 p-1.5" title="刪除">
+                      <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function toggleItemDone(id) {
-      const dayObj = appState.itinerary.find(d => d.day === appState.activeDay);
-      const item = dayObj.items.find(i => i.id === id);
+      const item = appState.itinerary.find(i => i.id === id);
       if (item) {
         item.done = !item.done;
         saveState();
@@ -1148,214 +1176,99 @@
       }
     }
 
-    function openItemModal(editId = null) {
-      document.getElementById('edit-item-id').value = editId || '';
-      if (editId) {
-        const dayObj = appState.itinerary.find(d => d.day === appState.activeDay);
-        const item = dayObj.items.find(i => i.id === editId);
-        document.getElementById('item-modal-title').textContent = '編輯行程 Edit Stop';
-        document.getElementById('modal-time').value = item.time || '';
-        document.getElementById('modal-category').value = item.category || '🍽️ 美食';
-        document.getElementById('modal-title').value = item.title || '';
-        document.getElementById('modal-notes').value = item.notes || '';
-        document.getElementById('modal-transport').value = item.transport || '';
-        document.getElementById('modal-cost').value = item.cost || '';
-        document.getElementById('modal-map').value = item.mapQuery || '';
-      } else {
-        document.getElementById('item-modal-title').textContent = '新增行程 Add Stop';
-        document.getElementById('modal-time').value = '';
-        document.getElementById('modal-category').value = '🍽️ 美食';
-        document.getElementById('modal-title').value = '';
-        document.getElementById('modal-notes').value = '';
-        document.getElementById('modal-transport').value = '';
-        document.getElementById('modal-cost').value = '';
-        document.getElementById('modal-map').value = '';
+    function toggleCardExpand(id) {
+      expandedCards[id] = expandedCards[id] === false ? true : false;
+      renderItinerary();
+    }
+
+    function quickLogExpense(id) {
+      const item = appState.itinerary.find(i => i.id === id);
+      if (!item) return;
+      switchTab('expenses');
+      document.getElementById('exp-desc').value = item.title;
+      document.getElementById('exp-day').value = `Day ${item.day}`;
+      if (item.costHKD > 0) {
+        setExpenseCurrency('HKD');
+        document.getElementById('exp-amount').value = item.costHKD * appState.members.length;
       }
-      document.getElementById('item-modal').classList.remove('hidden');
+      showToast('已自動帶入項目名稱與5人預估總額 ✨');
+    }
+
+    function openItemModal(editId) {
+      const modal = document.getElementById('item-modal');
+      if (editId) {
+        const item = appState.itinerary.find(i => i.id === editId);
+        if (!item) return;
+        document.getElementById('item-modal-title').textContent = '編輯行程項目';
+        document.getElementById('edit-item-id').value = item.id;
+        document.getElementById('item-time').value = item.time;
+        document.getElementById('item-cat').value = item.category;
+        document.getElementById('item-title').value = item.title;
+        document.getElementById('item-notes').value = item.notes || '';
+        document.getElementById('item-transport').value = item.transport || '';
+        document.getElementById('item-cost').value = item.costHKD || 0;
+      } else {
+        document.getElementById('item-modal-title').textContent = `新增 Day ${appState.activeDay} 行程`;
+        document.getElementById('edit-item-id').value = '';
+        document.getElementById('item-time').value = '15:00';
+        document.getElementById('item-cat').value = '餐廳';
+        document.getElementById('item-title').value = '';
+        document.getElementById('item-notes').value = '';
+        document.getElementById('item-transport').value = '';
+        document.getElementById('item-cost').value = '';
+      }
+      modal.classList.remove('hidden');
     }
 
     function saveItineraryItem() {
       const editId = document.getElementById('edit-item-id').value;
-      const title = document.getElementById('modal-title').value.trim();
-      if (!title) {
-        showToast('請輸入地點或活動名稱');
-        return;
-      }
+      const time = document.getElementById('item-time').value.trim() || '12:00';
+      const category = document.getElementById('item-cat').value;
+      const title = document.getElementById('item-title').value.trim();
+      const notes = document.getElementById('item-notes').value.trim();
+      const transport = document.getElementById('item-transport').value.trim();
+      const costHKD = parseFloat(document.getElementById('item-cost').value) || 0;
 
-      const dayObj = appState.itinerary.find(d => d.day === appState.activeDay);
-      const data = {
-        time: document.getElementById('modal-time').value.trim() || '彈性',
-        category: document.getElementById('modal-category').value,
-        title,
-        notes: document.getElementById('modal-notes').value.trim(),
-        transport: document.getElementById('modal-transport').value.trim(),
-        cost: document.getElementById('modal-cost').value.trim(),
-        mapQuery: document.getElementById('modal-map').value.trim() || title
-      };
+      if (!title) return showToast('請輸入地點或活動名稱');
 
       if (editId) {
-        const idx = dayObj.items.findIndex(i => i.id === editId);
+        const idx = appState.itinerary.findIndex(i => i.id === editId);
         if (idx !== -1) {
-          dayObj.items[idx] = { ...dayObj.items[idx], ...data };
+          appState.itinerary[idx] = { ...appState.itinerary[idx], time, category, title, notes, transport, costHKD, mapQuery: title };
         }
-        showToast('已更新行程');
+        showToast('已更新行程項目');
       } else {
-        dayObj.items.push({ id: 'custom-' + Date.now(), ...data, done: false });
-        showToast('已新增行程');
+        appState.itinerary.push({
+          id: 'custom-' + Date.now(),
+          day: appState.activeDay,
+          time,
+          category,
+          title,
+          notes,
+          transport,
+          costHKD,
+          mapQuery: title,
+          done: false
+        });
+        showToast('已新增至行程表');
       }
 
+      appState.itinerary.sort((a, b) => a.time.localeCompare(b.time));
+      saveState();
+      closeModal('item-modal');
+      renderItinerary();
+    }
+
+    function deleteItineraryItem(id) {
+      appState.itinerary = appState.itinerary.filter(i => i.id !== id);
       saveState();
       renderItinerary();
-      closeModal('item-modal');
+      showToast('已移除該行程項目');
     }
 
-    function confirmDeleteItem(id) {
-      showConfirm('刪除行程', '確定要刪除這個行程項目嗎？', () => {
-        const dayObj = appState.itinerary.find(d => d.day === appState.activeDay);
-        dayObj.items = dayObj.items.filter(i => i.id !== id);
-        saveState();
-        renderItinerary();
-        showToast('已刪除行程');
-      });
-    }
-
-    function confirmResetItinerary() {
-      showConfirm('重設預設行程', '這將會恢復為最新版的 4 天預設行程（不會影響你的記帳紀錄與收藏），確定嗎？', () => {
-        appState.itinerary = getDefaultItinerary();
-        saveState();
-        renderItinerary();
-        showToast('已恢復最新預設行程');
-      });
-    }
-
-    // ==================== EXPLORE & POCKET LIST (探索清單) ====================
-    function renderExplore() {
-      const catOptions = [
-        '全部 All',
-        '📸 景點 Attractions',
-        '🍽️ 高分餐廳 Restaurants',
-        '☕ 網美咖啡 Cafes',
-        '🛍️ 購物血拼 Shopping',
-        '❤️ 已收藏 Saved'
-      ];
-      const areaOptions = ['全部區域', '峴港市中心', '美溪沙灘', '山茶/五行山', '會安古鎮'];
-
-      // Render Category Pills
-      document.getElementById('explore-cat-pills').innerHTML = catOptions.map(c => {
-        const active = appState.exploreCat === c;
-        return `
-          <button onclick="setExploreCat('${escapeAttr(c)}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition border ${
-            active
-              ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-xs'
-              : 'bg-white text-muted border-sand hover:bg-sand/50'
-          }">${escapeHTML(c)}</button>
-        `;
-      }).join('');
-
-      // Render Area Pills
-      document.getElementById('explore-area-pills').innerHTML = areaOptions.map(a => {
-        const active = appState.exploreArea === a;
-        return `
-          <button onclick="setExploreArea('${escapeAttr(a)}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition border ${
-            active
-              ? 'bg-terracotta text-white border-terracotta'
-              : 'bg-cream text-muted border-sand hover:bg-sand/50'
-          }">${escapeHTML(a)}</button>
-        `;
-      }).join('');
-
-      const query = (document.getElementById('explore-search').value || '').trim().toLowerCase();
-      const clearBtn = document.getElementById('explore-clear-search');
-      if (query) clearBtn.classList.remove('hidden');
-      else clearBtn.classList.add('hidden');
-
-      const totalCount = appState.exploreSpots.length;
-      const likedCount = appState.exploreSpots.filter(s => s.liked).length;
-      document.getElementById('explore-summary-stats').textContent = `共收錄 ${totalCount} 個精選地點 · 已收藏 ${likedCount} 個`;
-
-      const filtered = appState.exploreSpots.filter(spot => {
-        if (appState.exploreCat === '❤️ 已收藏 Saved') {
-          if (!spot.liked) return false;
-        } else if (appState.exploreCat !== '全部 All') {
-          if (spot.category !== appState.exploreCat) return false;
-        }
-
-        if (appState.exploreArea !== '全部區域' && spot.area !== appState.exploreArea) {
-          return false;
-        }
-
-        if (query) {
-          const hay = `${spot.name} ${spot.category} ${spot.area} ${spot.desc}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById('explore-result-count').textContent = `顯示 ${filtered.length} 個地點`;
-
-      const listEl = document.getElementById('explore-list');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-white rounded-2xl p-8 text-center border border-sand space-y-2">
-            <div class="text-2xl">🔍</div>
-            <div class="text-sm font-bold text-emeraldDeep">找不到符合條件的地點</div>
-            <p class="text-xs text-muted">試試清除搜尋關鍵字或切換其他分類／區域</p>
-            <button onclick="resetExploreFilters()" class="mt-2 inline-block bg-sage text-emeraldDeep text-xs font-semibold px-4 py-2 rounded-xl">顯示全部地點</button>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(spot => {
-        const catBadgeColor = spot.category.includes('景點')
-          ? 'bg-emerald-50 text-emerald-800 border-emerald-200/70'
-          : spot.category.includes('餐廳')
-          ? 'bg-orange-50 text-orange-800 border-orange-200/70'
-          : spot.category.includes('咖啡')
-          ? 'bg-amber-50 text-amber-800 border-amber-200/70'
-          : 'bg-pink-50 text-pink-800 border-pink-200/70';
-
-        return `
-          <div class="bg-white rounded-2xl p-4 shadow-card border border-sand space-y-2.5 transition">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-1.5 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-lg border ${catBadgeColor}">${escapeHTML(spot.category)}</span>
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-lg bg-cream text-muted border border-sand">
-                    <i class="fa-solid fa-location-dot text-terracotta mr-0.5"></i>${escapeHTML(spot.area)}
-                  </span>
-                  <span class="text-[11px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-md">★${escapeHTML(spot.rating)}</span>
-                  <span class="text-[11px] font-semibold text-emeraldDeep">${escapeHTML(spot.cost)}</span>
-                </div>
-                <h3 class="text-sm font-bold text-ink leading-snug">${escapeHTML(spot.name)}</h3>
-              </div>
-
-              <!-- Heart Bookmark Toggle -->
-              <button onclick="toggleExploreLike('${spot.id}')" class="shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition ${
-                spot.liked
-                  ? 'bg-rose-50 border-rose-200 text-rose-500'
-                  : 'bg-cream border-sand text-muted hover:text-rose-400'
-              }" title="收藏">
-                <i class="fa-${spot.liked ? 'solid' : 'regular'} fa-heart text-sm"></i>
-              </button>
-            </div>
-
-            <p class="text-xs text-ink/85 leading-relaxed bg-cream/70 p-2.5 rounded-xl border border-sand/60">
-              ${escapeHTML(spot.desc)}
-            </p>
-
-            <div class="flex items-center gap-2 pt-0.5">
-              <button onclick="openMaps('${escapeAttr(spot.name)}')" class="flex-1 bg-cream hover:bg-sand text-emeraldDeep border border-sand text-xs font-semibold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-map-location-dot text-terracotta"></i> Google Maps
-              </button>
-              <button onclick="openAddToDayModal('${spot.id}')" class="flex-1 bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-xs font-semibold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-calendar-plus text-terracotta"></i> + 加入行程
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+    // ==================== TAB 2: EXPLORE DIRECTORY ====================
+    const EXPLORE_CATS = ['全部 All', '景點 Attraction', '餐廳 Dining', '咖啡 Cafe', '購物 Shopping', '按摩 SPA', '❤️ 已收藏'];
+    const EXPLORE_AREAS = ['全部區域', '峴港市區', '美溪/山茶', '會安古鎮', '巴拿山/郊區'];
 
     function setExploreCat(cat) {
       appState.exploreCat = cat;
@@ -1367,25 +1280,90 @@
       renderExplore();
     }
 
-    function clearExploreSearch() {
-      document.getElementById('explore-search').value = '';
-      renderExplore();
+    function renderExplore() {
+      document.getElementById('explore-cat-pills').innerHTML = EXPLORE_CATS.map(c => {
+        const active = appState.exploreCat === c;
+        return `<button type="button" onclick="setExploreCat('${escapeAttr(c)}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border transition ${
+          active ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-white text-muted border-sand hover:bg-sand/50'
+        }">${escapeHTML(c)}</button>`;
+      }).join('');
+
+      document.getElementById('explore-area-pills').innerHTML = EXPLORE_AREAS.map(a => {
+        const active = appState.exploreArea === a;
+        return `<button type="button" onclick="setExploreArea('${escapeAttr(a)}')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold shrink-0 border transition ${
+          active ? 'bg-terracotta text-white border-terracotta' : 'bg-cream text-emeraldDeep border-sand'
+        }">${escapeHTML(a)}</button>`;
+      }).join('');
+
+      const q = (document.getElementById('explore-search').value || '').trim().toLowerCase();
+      const filtered = appState.exploreSpots.filter(s => {
+        if (appState.exploreCat === '❤️ 已收藏') {
+          if (!s.fav) return false;
+        } else if (appState.exploreCat !== '全部 All') {
+          if (s.cat !== appState.exploreCat) return false;
+        }
+        if (appState.exploreArea !== '全部區域' && s.area !== appState.exploreArea) {
+          return false;
+        }
+        if (q) {
+          const hay = `${s.name} ${s.desc} ${s.area} ${s.cat}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('explore-count').textContent = `顯示 ${filtered.length} 個精選地點`;
+
+      const listEl = document.getElementById('explore-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-xs text-muted border border-sand">找不到符合條件的地點，試試切換分類或清除搜尋關鍵字！</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(s => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQuery || s.name)}`;
+        return `
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-sand space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="text-[10px] font-bold bg-sage text-emeraldDeep px-2 py-0.5 rounded-md">${escapeHTML(s.cat)}</span>
+                  <span class="text-[10px] font-semibold bg-cream text-muted px-2 py-0.5 rounded-md border border-sand">${escapeHTML(s.area)}</span>
+                  ${s.rating ? `<span class="text-[10px] font-bold text-amber-600"><i class="fa-solid fa-star text-[9px]"></i> ${escapeHTML(s.rating)}</span>` : ''}
+                </div>
+                <h3 class="text-sm font-bold text-emeraldDeep mt-1.5">${escapeHTML(s.name)}</h3>
+              </div>
+              <button type="button" onclick="toggleExploreFav('${s.id}')" class="p-1.5 text-base transition ${s.fav ? 'text-rose-500' : 'text-muted/40 hover:text-rose-400'}">
+                <i class="${s.fav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+            </div>
+
+            <p class="text-xs text-ink/85 leading-relaxed">${escapeHTML(s.desc)}</p>
+
+            <div class="flex items-center justify-between pt-2 border-t border-sand/70">
+              <span class="text-[11px] font-bold text-terracottaDark">
+                ${s.cost > 0 ? `預估 ~HKD ${s.cost}/人` : '免費參觀 / 購物另計'}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="bg-cream hover:bg-sand text-emeraldDeep text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border border-sand transition">
+                  <i class="fa-solid fa-map-pin text-terracotta"></i> 地圖
+                </a>
+                <button type="button" onclick="openAddToDayModal('${s.id}')" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-[11px] font-semibold px-3 py-1.5 rounded-xl transition">
+                  + 加入行程
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    function resetExploreFilters() {
-      appState.exploreCat = '全部 All';
-      appState.exploreArea = '全部區域';
-      document.getElementById('explore-search').value = '';
-      renderExplore();
-    }
-
-    function toggleExploreLike(id) {
+    function toggleExploreFav(id) {
       const spot = appState.exploreSpots.find(s => s.id === id);
       if (spot) {
-        spot.liked = !spot.liked;
+        spot.fav = !spot.fav;
         saveState();
         renderExplore();
-        showToast(spot.liked ? '❤️ 已加入收藏清單' : '已取消收藏');
       }
     }
 
@@ -1394,123 +1372,191 @@
       if (!spot) return;
       selectedExploreSpotId = spotId;
       document.getElementById('add-to-day-spot-name').textContent = spot.name;
-      document.getElementById('add-to-day-spot-meta').textContent = `${spot.category} · ${spot.area} · ${spot.cost}`;
-      document.getElementById('add-to-day-time').value = '';
       document.getElementById('add-to-day-modal').classList.remove('hidden');
     }
 
-    function confirmAddSpotToDay(dayNum) {
+    function confirmAddExploreToDay() {
       const spot = appState.exploreSpots.find(s => s.id === selectedExploreSpotId);
       if (!spot) return;
+      const day = parseInt(document.getElementById('target-day-select').value, 10) || 1;
+      const time = document.getElementById('target-time-input').value.trim() || '15:00';
+      const shortCat = spot.cat.includes('餐廳') ? '餐廳' :
+                       spot.cat.includes('咖啡') ? '咖啡' :
+                       spot.cat.includes('購物') ? '購物' :
+                       spot.cat.includes('按摩') ? '按摩SPA' : '景點';
 
-      const dayObj = appState.itinerary.find(d => d.day === dayNum);
-      if (!dayObj) return;
-
-      const customTime = document.getElementById('add-to-day-time').value.trim() || '彈性安排';
-      let mappedCategory = '🏖️ 景點';
-      if (spot.category.includes('餐廳') || spot.category.includes('咖啡')) mappedCategory = '🍽️ 美食';
-      else if (spot.category.includes('購物')) mappedCategory = '🛍️ 購物';
-
-      dayObj.items.push({
-        id: 'from-exp-' + Date.now(),
-        time: customTime,
-        category: mappedCategory,
+      appState.itinerary.push({
+        id: 'exp-added-' + Date.now(),
+        day,
+        time,
+        category: shortCat,
         title: spot.name,
         notes: spot.desc,
-        transport: `${spot.area}（從探索清單加入）`,
-        cost: spot.cost,
-        mapQuery: spot.name,
+        transport: '建議搭 7 人座 Grab 前往',
+        costHKD: spot.cost || 0,
+        mapQuery: spot.mapQuery || spot.name,
         done: false
       });
 
-      appState.activeDay = dayNum;
+      appState.itinerary.sort((a, b) => a.time.localeCompare(b.time));
+      appState.activeDay = day;
       saveState();
-      renderItinerary();
       closeModal('add-to-day-modal');
-      showToast(`✅ 已加入 Day ${dayNum} 行程！`);
+      showToast(`已將「${spot.name}」加入 Day ${day}！`);
     }
 
-    function openExploreAddModal() {
-      document.getElementById('exp-spot-name').value = '';
-      document.getElementById('exp-spot-cat').value = '📸 景點 Attractions';
-      document.getElementById('exp-spot-area').value = '峴港市中心';
-      document.getElementById('exp-spot-rating').value = '4.8';
-      document.getElementById('exp-spot-cost').value = '';
-      document.getElementById('exp-spot-desc').value = '';
-      document.getElementById('explore-add-modal').classList.remove('hidden');
+    function openNewExploreModal() {
+      document.getElementById('new-exp-name').value = '';
+      document.getElementById('new-exp-desc').value = '';
+      document.getElementById('new-exp-cost').value = '100';
+      document.getElementById('new-explore-modal').classList.remove('hidden');
     }
 
-    function saveCustomExploreSpot() {
-      const name = document.getElementById('exp-spot-name').value.trim();
+    function saveNewExploreSpot() {
+      const name = document.getElementById('new-exp-name').value.trim();
+      const cat = document.getElementById('new-exp-cat').value;
+      const area = document.getElementById('new-exp-area').value;
+      const desc = document.getElementById('new-exp-desc').value.trim();
+      const cost = parseFloat(document.getElementById('new-exp-cost').value) || 0;
+
       if (!name) return showToast('請輸入地點名稱');
 
-      const newSpot = {
-        id: 'exp-custom-' + Date.now(),
+      appState.exploreSpots.unshift({
+        id: 'custom-spot-' + Date.now(),
         name,
-        category: document.getElementById('exp-spot-cat').value,
-        area: document.getElementById('exp-spot-area').value,
-        rating: document.getElementById('exp-spot-rating').value.trim() || '4.7',
-        cost: document.getElementById('exp-spot-cost').value.trim() || '~HKD 50',
-        desc: document.getElementById('exp-spot-desc').value.trim() || '姐妹自訂口袋推介地點',
-        liked: true
-      };
+        cat,
+        area,
+        cost,
+        rating: '5.0',
+        desc: desc || '姐妹私藏推薦地點',
+        mapQuery: name,
+        fav: true
+      });
 
-      appState.exploreSpots.unshift(newSpot);
       saveState();
+      closeModal('new-explore-modal');
       renderExplore();
-      closeModal('explore-add-modal');
-      showToast('✨ 已新增並收藏至探索清單！');
+      showToast('已加入口袋名單 ❤️');
     }
 
-    // ==================== EXPENSE SPLITTER (記帳) ====================
+    // ==================== TAB 3: EXPENSE SPLITTER (記帳) ====================
     function setExpenseCurrency(curr) {
       currentExpenseCurrency = curr;
       const vndBtn = document.getElementById('curr-vnd-btn');
       const hkdBtn = document.getElementById('curr-hkd-btn');
       if (curr === 'VND') {
-        vndBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldDeep text-white transition';
-        hkdBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-muted transition';
+        vndBtn.className = 'px-3 rounded-lg text-xs font-semibold bg-emeraldDeep text-white transition';
+        hkdBtn.className = 'px-3 rounded-lg text-xs font-semibold text-muted transition';
       } else {
-        hkdBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldDeep text-white transition';
-        vndBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-muted transition';
+        hkdBtn.className = 'px-3 rounded-lg text-xs font-semibold bg-emeraldDeep text-white transition';
+        vndBtn.className = 'px-3 rounded-lg text-xs font-semibold text-muted transition';
+      }
+    }
+
+    function selectPayer(name) {
+      if (!appState.members.includes(name)) return;
+      selectedPayer = name;
+      renderExpenseMemberSelectors();
+    }
+
+    function toggleSplitMember(name) {
+      if (selectedSplitMembers.includes(name)) {
+        if (selectedSplitMembers.length === 1) {
+          showToast('⚠️ 至少需要選擇 1 位分攤成員');
+          return;
+        }
+        selectedSplitMembers = selectedSplitMembers.filter(m => m !== name);
+      } else {
+        selectedSplitMembers = [...selectedSplitMembers, name];
+      }
+      renderExpenseMemberSelectors();
+    }
+
+    function toggleAllSplit() {
+      if (selectedSplitMembers.length === appState.members.length) {
+        selectedSplitMembers = [selectedPayer || appState.members[0]];
+      } else {
+        selectedSplitMembers = [...appState.members];
+      }
+      renderExpenseMemberSelectors();
+    }
+
+    function renderExpenseMemberSelectors() {
+      if (!appState.members.includes(selectedPayer)) {
+        selectedPayer = appState.members[0];
+      }
+      selectedSplitMembers = selectedSplitMembers.filter(m => appState.members.includes(m));
+      if (selectedSplitMembers.length === 0) {
+        selectedSplitMembers = [...appState.members];
+      }
+
+      const paidByEl = document.getElementById('exp-paidby');
+      if (paidByEl) {
+        paidByEl.innerHTML = appState.members.map(m =>
+          `<option value="${escapeAttr(m)}" ${m === selectedPayer ? 'selected' : ''}>${escapeHTML(m)}</option>`
+        ).join('');
+        paidByEl.value = selectedPayer;
+      }
+
+      const payerPillsEl = document.getElementById('exp-payer-pills');
+      if (payerPillsEl) {
+        payerPillsEl.innerHTML = appState.members.map(m => {
+          const isSelected = m === selectedPayer;
+          return `
+            <button type="button" onclick="selectPayer('${escapeAttr(m)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${
+              isSelected
+                ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-xs'
+                : 'bg-white text-ink border-sand hover:bg-sand/50'
+            }">
+              ${isSelected ? '<i class="fa-solid fa-circle-check text-terracotta text-[11px]"></i>' : '<i class="fa-regular fa-circle text-muted/50 text-[11px]"></i>'}
+              <span>${escapeHTML(m)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const countLabelEl = document.getElementById('split-count-label');
+      if (countLabelEl) {
+        countLabelEl.textContent = `${selectedSplitMembers.length}/${appState.members.length}`;
+      }
+
+      const splitPillsEl = document.getElementById('exp-split-pills');
+      if (splitPillsEl) {
+        splitPillsEl.innerHTML = appState.members.map(m => {
+          const isChecked = selectedSplitMembers.includes(m);
+          return `
+            <button type="button" onclick="toggleSplitMember('${escapeAttr(m)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${
+              isChecked
+                ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-xs'
+                : 'bg-white text-muted border-sand hover:bg-sand/50'
+            }">
+              ${isChecked ? '<i class="fa-solid fa-check text-terracotta text-[11px]"></i>' : '<i class="fa-solid fa-plus text-muted/40 text-[10px]"></i>'}
+              <span>${escapeHTML(m)}</span>
+            </button>
+          `;
+        }).join('');
       }
     }
 
     function renderExpensesUI() {
-      // Members chips
-      document.getElementById('members-chips').innerHTML = appState.members.map(m =>
-        `<span class="bg-sage text-emeraldDeep text-xs font-medium px-2.5 py-1 rounded-full">${escapeHTML(m)}</span>`
-      ).join('');
+      const chipsEl = document.getElementById('members-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = appState.members.map(m =>
+          `<span class="bg-sage text-emeraldDeep text-xs font-semibold px-2.5 py-1 rounded-full">${escapeHTML(m)}</span>`
+        ).join('');
+      }
 
-      // Paid by dropdown
-      const paidByEl = document.getElementById('exp-paidby');
-      const prevPaid = paidByEl.value;
-      paidByEl.innerHTML = appState.members.map(m => `<option value="${escapeAttr(m)}">${escapeHTML(m)}</option>`).join('');
-      if (appState.members.includes(prevPaid)) paidByEl.value = prevPaid;
-
-      // Split checkboxes
-      document.getElementById('exp-split-checkboxes').innerHTML = appState.members.map((m, idx) => `
-        <label class="inline-flex items-center gap-1.5 bg-cream border border-sand px-2.5 py-1.5 rounded-xl text-xs cursor-pointer">
-          <input type="checkbox" class="split-cb accent-emeraldDeep" value="${escapeAttr(m)}" checked />
-          <span>${escapeHTML(m)}</span>
-        </label>
-      `).join('');
-
+      renderExpenseMemberSelectors();
       calculateAndRenderSettlement();
-    }
-
-    function toggleAllSplit() {
-      const cbs = Array.from(document.querySelectorAll('.split-cb'));
-      const allChecked = cbs.every(c => c.checked);
-      cbs.forEach(c => c.checked = !allChecked);
     }
 
     function addExpense() {
       const desc = document.getElementById('exp-desc').value.trim();
       const rawAmt = parseFloat(document.getElementById('exp-amount').value);
-      const paidBy = document.getElementById('exp-paidby').value;
+      const paidBy = selectedPayer || appState.members[0];
       const day = document.getElementById('exp-day').value;
-      const splitBetween = Array.from(document.querySelectorAll('.split-cb:checked')).map(c => c.value);
+      const category = document.getElementById('exp-category').value;
+      const splitBetween = [...selectedSplitMembers];
 
       if (!desc) return showToast('請輸入項目名稱');
       if (isNaN(rawAmt) || rawAmt <= 0) return showToast('請輸入正確金額');
@@ -1522,6 +1568,7 @@
       appState.expenses.unshift({
         id: 'exp-' + Date.now(),
         desc,
+        category,
         originalAmount: rawAmt,
         currency: currentExpenseCurrency,
         amountHKD,
@@ -1536,7 +1583,7 @@
       document.getElementById('exp-amount').value = '';
       saveState();
       calculateAndRenderSettlement();
-      showToast('已新增公數紀錄');
+      showToast(`✅ 已記錄：${paidBy} 墊付 ${desc}`);
     }
 
     function deleteExpense(id) {
@@ -1555,10 +1602,11 @@
       appState.expenses.forEach(e => {
         totalHKD += e.amountHKD;
         if (paidMap[e.paidBy] !== undefined) paidMap[e.paidBy] += e.amountHKD;
-        const share = e.amountHKD / e.splitBetween.length;
-        e.splitBetween.forEach(m => {
-          if (shareMap[m] !== undefined) shareMap[m] += share;
-        });
+        const validSplit = (e.splitBetween || []).filter(m => shareMap[m] !== undefined);
+        if (validSplit.length > 0) {
+          const share = e.amountHKD / validSplit.length;
+          validSplit.forEach(m => { shareMap[m] += share; });
+        }
       });
 
       const totalVND = totalHKD * appState.rate;
@@ -1573,7 +1621,6 @@
         ? `進度 ${pct}% (預算內)`
         : `超出目標 HKD ${(avgHKD - TARGET_BUDGET_HKD).toFixed(0)}`;
 
-      // Breakdown per member
       const breakdownEl = document.getElementById('member-breakdown');
       breakdownEl.innerHTML = appState.members.map(m => {
         const net = paidMap[m] - shareMap[m];
@@ -1589,7 +1636,6 @@
         `;
       }).join('');
 
-      // Minimum Transfers Settlement Algorithm
       const debtors = [];
       const creditors = [];
       appState.members.forEach(m => {
@@ -1628,7 +1674,6 @@
         `).join('');
       }
 
-      // Expense History List
       document.getElementById('exp-count-badge').textContent = `${appState.expenses.length} 筆`;
       const listEl = document.getElementById('expense-list');
       if (appState.expenses.length === 0) {
@@ -1637,12 +1682,13 @@
         listEl.innerHTML = appState.expenses.map(e => `
           <div class="flex items-start justify-between gap-2 bg-cream p-3 rounded-2xl border border-sand">
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center flex-wrap gap-1.5">
                 <span class="text-[10px] font-semibold bg-white px-2 py-0.5 rounded-md text-emeraldDeep border border-sand">${escapeHTML(e.day)}</span>
+                ${e.category ? `<span class="text-[10px] font-medium bg-sage/70 px-2 py-0.5 rounded-md text-emeraldDeep">${escapeHTML(e.category)}</span>` : ''}
                 <span class="text-xs font-bold text-ink truncate">${escapeHTML(e.desc)}</span>
               </div>
               <div class="text-[11px] text-muted mt-1">
-                ${escapeHTML(e.paidBy)} 先付 · 分攤: ${e.splitBetween.map(escapeHTML).join(', ')}
+                <strong class="text-emeraldDeep">${escapeHTML(e.paidBy)}</strong> 先付 · 分攤: ${(e.splitBetween || []).map(escapeHTML).join(', ')}
               </div>
             </div>
             <div class="text-right shrink-0 flex items-center gap-2">
@@ -1650,7 +1696,7 @@
                 <div class="text-xs font-bold text-emeraldDeep">HKD ${e.amountHKD.toFixed(1)}</div>
                 <div class="text-[10px] text-muted">${Math.round(e.amountVND).toLocaleString()} ₫</div>
               </div>
-              <button onclick="deleteExpense('${e.id}')" class="text-muted/60 hover:text-red-500 p-1">
+              <button type="button" onclick="deleteExpense('${e.id}')" class="text-muted/60 hover:text-red-500 p-1">
                 <i class="fa-solid fa-trash text-xs"></i>
               </button>
             </div>
@@ -1674,236 +1720,172 @@
       const inputs = Array.from(document.querySelectorAll('.member-name-input')).map(i => i.value.trim()).filter(Boolean);
       if (inputs.length < 2) return showToast('請至少保留 2 位成員');
       appState.members = inputs;
+      selectedPayer = inputs[0];
+      selectedSplitMembers = [...inputs];
       saveState();
       renderExpensesUI();
       closeModal('members-modal');
       showToast('已更新成員名單');
     }
 
-    // ==================== CURRENCY CONVERTER (匯率) ====================
-    function updateRate() {
-      const val = parseFloat(document.getElementById('rate-input').value);
-      if (val > 0) {
-        appState.rate = val;
-        saveState();
-        convertFromVND();
-        renderBanknotes();
-        calculateAndRenderSettlement();
-        showToast(`匯率已更新為 1 HKD = ${val} VND`);
-      }
-    }
-
-    function convertFromVND() {
-      const vnd = parseFloat(document.getElementById('conv-vnd').value);
-      if (isNaN(vnd)) {
-        document.getElementById('conv-hkd').value = '';
-        return;
-      }
-      document.getElementById('conv-hkd').value = (vnd / appState.rate).toFixed(2);
-    }
-
-    function convertFromHKD() {
-      const hkd = parseFloat(document.getElementById('conv-hkd').value);
-      if (isNaN(hkd)) {
-        document.getElementById('conv-vnd').value = '';
-        return;
-      }
-      document.getElementById('conv-vnd').value = Math.round(hkd * appState.rate);
-    }
-
-    function setQuickVND(amount) {
-      document.getElementById('conv-vnd').value = amount;
-      convertFromVND();
-    }
-
-    function renderBanknotes() {
-      document.getElementById('banknote-guide').innerHTML = BANKNOTES.map(b => {
-        const hkd = (b.vnd / appState.rate).toFixed(1);
-        return `
-          <button onclick="setQuickVND(${b.vnd})" class="text-left p-3 rounded-2xl border ${b.color} transition active:scale-95">
-            <div class="text-sm font-bold">${b.vnd.toLocaleString()} ₫</div>
-            <div class="text-xs font-semibold opacity-90 mt-0.5">≈ HKD ${hkd}</div>
-            <div class="text-[10px] opacity-80 mt-1">${b.label}</div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    // ==================== PHRASEBOOK (越語) ====================
-    function renderPhrases() {
-      const cats = ['全部', '問候禮貌', '餐廳點餐', '按摩 Spa', '購物殺價', '搭車交通'];
-      document.getElementById('phrase-category-pills').innerHTML = cats.map(c => {
-        const active = c === appState.activePhraseCat;
-        return `
-          <button onclick="selectPhraseCat('${c}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
-            active ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-white text-muted border-sand'
-          }">${c}</button>
-        `;
-      }).join('');
-
-      const filtered = appState.activePhraseCat === '全部'
-        ? PHRASES
-        : PHRASES.filter(p => p.cat === appState.activePhraseCat);
-
-      document.getElementById('phrase-list').innerHTML = filtered.map(p => `
-        <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sand flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="text-sm font-bold text-ink">${escapeHTML(p.zh)}</span>
-              <span class="text-[11px] text-muted">${escapeHTML(p.en)}</span>
-            </div>
-            <div class="text-base font-bold text-emeraldDeep mt-1">${escapeHTML(p.vi)}</div>
-            <div class="text-[11px] text-terracottaDark mt-0.5"><i class="fa-solid fa-volume-low mr-1"></i>諧音：${escapeHTML(p.pron)}</div>
+    // ==================== TAB 4: CONVERTER (匯率) ====================
+    function renderConverter() {
+      document.getElementById('rate-input').value = appState.rate;
+      document.getElementById('banknote-guide').innerHTML = BANKNOTES.map(b => `
+        <div class="rounded-2xl p-3 border ${b.color}">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold">${b.vnd}</span>
+            <span class="text-[11px] font-bold">${b.hkd}</span>
           </div>
-          <button onclick="speakVietnamese('${escapeAttr(p.vi)}')" class="w-10 h-10 rounded-2xl bg-sage text-emeraldDeep hover:bg-emeraldDeep hover:text-white flex items-center justify-center shrink-0 transition" title="朗讀越語">
-            <i class="fa-solid fa-volume-high"></i>
+          <div class="text-[10px] mt-1 opacity-90">${b.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateExchangeRate(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        appState.rate = num;
+        saveState();
+        const vndVal = parseFloat(document.getElementById('conv-vnd').value);
+        if (!isNaN(vndVal)) convertFromVND(vndVal);
+      }
+    }
+
+    function convertFromVND(val) {
+      const num = parseFloat(val);
+      const hkdEl = document.getElementById('conv-hkd');
+      if (isNaN(num)) {
+        hkdEl.value = '';
+        return;
+      }
+      hkdEl.value = (num / appState.rate).toFixed(1);
+    }
+
+    function convertFromHKD(val) {
+      const num = parseFloat(val);
+      const vndEl = document.getElementById('conv-vnd');
+      if (isNaN(num)) {
+        vndEl.value = '';
+        return;
+      }
+      vndEl.value = Math.round(num * appState.rate);
+    }
+
+    function setQuickVND(amt) {
+      document.getElementById('conv-vnd').value = amt;
+      convertFromVND(amt);
+    }
+
+    // ==================== TAB 5: PHRASEBOOK (越語) ====================
+    function setPhraseCat(cat) {
+      appState.activePhraseCat = cat;
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      const cats = ['全部', '問候禮貌', '餐廳點餐', '按摩SPA', '購物殺價', '搭車交通'];
+      document.getElementById('phrase-category-pills').innerHTML = cats.map(c => {
+        const active = appState.activePhraseCat === c;
+        return `<button type="button" onclick="setPhraseCat('${c}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border transition ${
+          active ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-white text-muted border-sand'
+        }">${c}</button>`;
+      }).join('');
+
+      const list = PHRASES.filter(p => appState.activePhraseCat === '全部' || p.cat === appState.activePhraseCat);
+      document.getElementById('phrase-list').innerHTML = list.map(p => `
+        <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sand flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold text-terracottaDark bg-cream px-2 py-0.5 rounded-md border border-sand">${escapeHTML(p.cat)}</span>
+            <div class="text-xs font-bold text-muted mt-1">${escapeHTML(p.zh)}</div>
+            <div class="text-base font-extrabold text-emeraldDeep mt-0.5">${escapeHTML(p.vi)}</div>
+            <div class="text-[11px] text-terracottaDark font-medium mt-0.5">${escapeHTML(p.pron)}</div>
+          </div>
+          <button type="button" onclick="copyText('${escapeAttr(p.vi)}', '已複製越語：${escapeAttr(p.vi)}')" class="bg-cream hover:bg-sand text-emeraldDeep p-2.5 rounded-xl border border-sand shrink-0">
+            <i class="fa-regular fa-copy"></i>
           </button>
         </div>
       `).join('');
     }
 
-    function selectPhraseCat(cat) {
-      appState.activePhraseCat = cat;
-      renderPhrases();
+    // ==================== TAB 6: BACKUP & SYNC ====================
+    function copyBackupJSON() {
+      const jsonStr = JSON.stringify({
+        members: appState.members,
+        expenses: appState.expenses,
+        itinerary: appState.itinerary,
+        rate: appState.rate
+      });
+      copyText(jsonStr, '已複製同步碼，快貼到 WhatsApp 群組吧！');
     }
 
-    function speakVietnamese(text) {
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'vi-VN';
-          utter.rate = 0.9;
-          window.speechSynthesis.speak(utter);
-          showToast('正在播放越語發音...');
-        } catch (e) {
-          showToast('此瀏覽器不支援語音播放');
-        }
-      } else {
-        showToast('此裝置不支援語音播放');
-      }
-    }
-
-    // ==================== BACKUP & SYNC (備份同步) ====================
     function exportJSONFile() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `danang-trip-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = 'danang_trip_backup.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('已下載 JSON 備份檔');
-    }
-
-    function copyBackupJSON() {
-      const dataStr = JSON.stringify(appState);
-      copyText(dataStr, '已複製備份碼！可直接貼到 WhatsApp 群組');
-    }
-
-    function importJSONFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => applyImportedJSON(e.target.result);
-      reader.readAsText(file);
-      event.target.value = '';
+      showToast('已下載備份檔案');
     }
 
     function importJSONText() {
-      const txt = document.getElementById('import-json-text').value.trim();
-      if (!txt) return showToast('請先貼上 JSON 備份碼');
-      applyImportedJSON(txt);
-    }
-
-    function applyImportedJSON(jsonStr) {
+      const raw = document.getElementById('import-json-text').value.trim();
+      if (!raw) return showToast('請先貼上同步碼');
       try {
-        const parsed = JSON.parse(jsonStr);
-        if (!parsed || !Array.isArray(parsed.itinerary)) {
-          return showToast('備份格式不正確，請確認內容');
-        }
-        appState = { ...appState, ...parsed };
+        const parsed = JSON.parse(raw);
+        if (parsed.members && Array.isArray(parsed.members)) appState.members = parsed.members;
+        if (parsed.expenses && Array.isArray(parsed.expenses)) appState.expenses = parsed.expenses;
+        if (parsed.itinerary && Array.isArray(parsed.itinerary)) appState.itinerary = parsed.itinerary;
+        if (parsed.rate) appState.rate = parsed.rate;
+        selectedPayer = appState.members[0];
+        selectedSplitMembers = [...appState.members];
         saveState();
-        initUI();
+        renderItinerary();
+        renderExpensesUI();
         document.getElementById('import-json-text').value = '';
-        showToast('✅ 已成功同步最新行程與記帳！');
+        showToast('✅ 已成功匯入並同步姐妹資料！');
       } catch (e) {
-        showToast('無法解析 JSON，請確認貼上完整內容');
+        showToast('❌ 同步碼格式不正確，請確認有完整複製');
       }
     }
 
-    // ==================== UTILITIES ====================
-    function openMaps(query) {
-      const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+    function importJSONFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById('import-json-text').value = e.target.result;
+        importJSONText();
+      };
+      reader.readAsText(file);
     }
 
-    function copyText(text, successMsg = '已複製！') {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (e) {
-        showToast('複製失敗，請手動選取複製');
-      }
-      document.body.removeChild(textarea);
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-
-    function showConfirm(title, msg, onOk) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-msg').textContent = msg;
-      const okBtn = document.getElementById('confirm-ok-btn');
-      const newBtn = okBtn.cloneNode(true);
-      okBtn.parentNode.replaceChild(newBtn, okBtn);
-      newBtn.addEventListener('click', () => {
-        closeModal('confirm-modal');
-        onOk();
-      });
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
-
-    function showToast(msg) {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = 'toast-animate bg-emeraldDeep text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap';
-      el.textContent = msg;
-      container.innerHTML = '';
-      container.appendChild(el);
-    }
-
-    function escapeHTML(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-    }
-
-    function escapeAttr(str) {
-      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    function executeResetItinerary() {
+      appState.itinerary = getDefaultItinerary();
+      appState.activeDay = 1;
+      saveState();
+      closeModal('reset-modal');
+      switchTab('itinerary');
+      showToast('已重設為最新定案行程');
     }
 
     // ==================== INITIALIZATION ====================
-    function initUI() {
-      document.getElementById('rate-input').value = appState.rate;
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
       renderItinerary();
       renderExplore();
       renderExpensesUI();
-      renderBanknotes();
+      renderConverter();
       renderPhrases();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      initUI();
     });
   </script>
 </body>
