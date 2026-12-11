@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="峴港貴婦遊" />
+  <meta name="theme-color" content="#1E3A3A" />
   <title>5人成團 峴港貴婦遊 · 2026 慢活行程管家</title>
+
+  <!-- Inline SVG App Icon (Emerald & Champagne Gold Lotus) for Modern Browsers -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231E3A3A'/%3E%3Crect x='26' y='26' width='460' height='460' rx='92' fill='none' stroke='%23C89B6E' stroke-width='8' stroke-opacity='0.55'/%3E%3Cg transform='translate(256,195)' fill='none' stroke='%23C89B6E' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0,-68 C22,-40 22,-8 0,16 C-22,-8 -22,-40 0,-68 Z' fill='%23C89B6E' fill-opacity='0.22'/%3E%3Cpath d='M-12,-48 C-48,-42 -66,-12 -46,16 C-28,16 -14,2 -12,-48 Z'/%3E%3Cpath d='M12,-48 C48,-42 66,-12 46,16 C28,16 14,2 12,-48 Z'/%3E%3Cpath d='M-46,-14 C-82,-4 -92,28 -64,42 C-42,42 -26,28 -46,-14 Z'/%3E%3Cpath d='M46,-14 C82,-4 92,28 64,42 C42,42 26,28 46,-14 Z'/%3E%3C/g%3E%3Ctext x='256' y='342' text-anchor='middle' fill='%23FAF8F5' font-family='sans-serif' font-weight='800' font-size='52' letter-spacing='3'%3E%E5%B3%B4%E6%B8%AF%E9%81%8A%3C/text%3E%3Ctext x='256' y='392' text-anchor='middle' fill='%23C89B6E' font-family='sans-serif' font-weight='700' font-size='22' letter-spacing='5'%3EDA NANG%3C/text%3E%3C/svg%3E" />
+  <!-- Apple Touch Icon (Auto-upgraded to crisp 512x512 PNG on load for iOS Home Screen) -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="" />
+  <!-- Dynamic Web App Manifest -->
+  <link id="manifest-link" rel="manifest" href="" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -74,7 +85,7 @@
   <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-sand">
     <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-2xl bg-emeraldDeep text-terracotta flex items-center justify-center shadow-sm">
+        <div class="w-9 h-9 rounded-2xl bg-emeraldDeep text-terracotta flex items-center justify-center shadow-sm border border-terracotta/30">
           <i class="fa-solid fa-spa text-sm"></i>
         </div>
         <div>
@@ -82,7 +93,7 @@
           <p class="text-[11px] text-muted font-medium">2026/12/19 – 12/22 · Da Nang &amp; Hoi An</p>
         </div>
       </div>
-      <button onclick="switchTab('phrases')" class="bg-sage hover:bg-sage/80 text-emeraldDeep text-[11px] font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 border border-emeraldDeep/10">
+      <button type="button" onclick="switchTab('phrases')" class="bg-sage hover:bg-sage/80 text-emeraldDeep text-[11px] font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 border border-emeraldDeep/10">
         <i class="fa-solid fa-taxi text-terracottaDark"></i> 酒店地址卡
       </button>
     </div>
@@ -104,7 +115,7 @@
             <h2 class="text-base font-bold text-white mt-1.5">Centre Point Danang Hotel</h2>
             <p class="text-[11px] text-sand/85 mt-0.5">02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng</p>
           </div>
-          <button onclick="copyText('Centre Point Danang Hotel & Residence - 02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng', '已複製酒店地址！')" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/10 shrink-0 transition">
+          <button type="button" onclick="copyText('Centre Point Danang Hotel & Residence - 02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng', '已複製酒店地址！')" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/10 shrink-0 transition">
             <i class="fa-regular fa-copy text-terracotta"></i>
           </button>
         </div>
@@ -116,13 +127,13 @@
           </div>
           <div class="bg-white/10 rounded-2xl px-3 py-2 border border-white/10">
             <span class="text-sand/75 block text-[10px]">回程起飛 Departure</span>
-            <strong class="text-white font-semibold">12/22 (二) 16:30</strong>
+            <strong class="text-white font-semibold">12/22 (二) 18:30</strong>
           </div>
         </div>
 
         <div class="flex items-center justify-between text-[11px] pt-1 border-t border-white/10 relative z-10">
           <span class="text-sand/90">成員：Penny · Momo · Chaney · Ceci · Jamie</span>
-          <span class="text-terracotta font-bold">預算 ~HKD 2,230/人</span>
+          <span class="text-terracotta font-bold">預算 ~HKD 2,085/人</span>
         </div>
       </div>
 
@@ -137,7 +148,7 @@
         </div>
         <div class="flex items-center gap-2">
           <span id="day-est-cost" class="text-xs font-bold text-terracottaDark bg-cream px-2.5 py-1 rounded-lg border border-sand">~$0</span>
-          <button onclick="openItemModal()" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+          <button type="button" onclick="openItemModal()" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
             <i class="fa-solid fa-plus text-[10px] text-terracotta"></i> 新增
           </button>
         </div>
@@ -155,7 +166,7 @@
           <h2 class="text-base font-bold mt-0.5">峴港 &amp; 會安精選口袋名單</h2>
           <p class="text-[11px] text-sand/80 mt-0.5">高評價餐廳、美學咖啡、設計師小店與必去景點</p>
         </div>
-        <button onclick="openNewExploreModal()" class="bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition shrink-0 flex items-center gap-1">
+        <button type="button" onclick="openNewExploreModal()" class="bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition shrink-0 flex items-center gap-1">
           <i class="fa-solid fa-plus"></i> 新增地點
         </button>
       </div>
@@ -229,7 +240,7 @@
         <div class="space-y-3">
           <div>
             <label class="block text-[11px] font-medium text-muted mb-1">項目名稱 Item Description</label>
-            <input id="exp-desc" type="text" placeholder="例：Ăn Thôi 午餐 / Grab 7人車 / Trees Spa" class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+            <input id="exp-desc" type="text" placeholder="例：Bếp Cuốn 晚餐 / Grab 7人車 / Herbal Spa" class="w-full bg-cream border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
           </div>
 
           <div class="flex gap-2">
@@ -385,11 +396,16 @@
       <!-- Big Driver Card -->
       <div class="bg-emeraldDeep text-white rounded-3xl p-5 shadow-soft space-y-3 relative overflow-hidden">
         <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-terracotta/15 pointer-events-none"></div>
-        <div class="flex items-center justify-between relative z-10">
+        <div class="flex items-center justify-between gap-2 relative z-10">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">Taxi &amp; Grab Driver Card</span>
-          <button type="button" onclick="copyText('Centre Point Danang Hotel & Residence - 02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng', '已複製酒店越南文地址！')" class="bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
-            <i class="fa-regular fa-copy"></i> 複製地址
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="speakVietnamese('Xin đưa tôi về khách sạn Centre Point Danang')" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-xl border border-white/15 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-volume-high text-terracotta"></i> 讀出
+            </button>
+            <button type="button" onclick="copyText('Centre Point Danang Hotel & Residence - 02 Nguyễn Thị Minh Khai, Hải Châu, Đà Nẵng', '已複製酒店越南文地址！')" class="bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> 複製
+            </button>
+          </div>
         </div>
         <div class="bg-white text-ink rounded-2xl p-4 space-y-1.5 relative z-10">
           <div class="text-xs font-semibold text-muted">請載我們回這間酒店（給司機看）：</div>
@@ -442,6 +458,20 @@
               <input type="file" accept=".json" onchange="importJSONFile(event)" class="hidden" />
             </label>
           </div>
+        </div>
+      </div>
+
+      <!-- Home Screen App Icon Preview Card (Emerald & Gold Lotus) -->
+      <div class="bg-white rounded-3xl p-5 shadow-card border border-sand flex items-center gap-4">
+        <img id="home-icon-preview" alt="峴港貴婦遊 App 圖示" class="w-16 h-16 rounded-2xl shadow-soft border border-sand shrink-0 bg-emeraldDeep" />
+        <div class="space-y-1 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-terracottaDark bg-cream px-2 py-0.5 rounded-md border border-sand">Home Screen Icon</span>
+          </div>
+          <h3 class="text-xs font-bold text-emeraldDeep">翡翠金蓮花主畫面圖示已就緒</h3>
+          <p class="text-[11px] text-muted leading-relaxed">
+            在手機 Safari 點擊下方「<strong>分享 <i class="fa-solid fa-arrow-up-from-bracket text-[10px]"></i> → 加入主畫面</strong>」（Chrome 點「<strong>⋮ → 加到主畫面</strong>」），即可在桌面建立專屬度假 App 圖示！
+          </p>
         </div>
       </div>
     </section>
@@ -582,7 +612,7 @@
       </div>
       <div>
         <label class="block text-[11px] font-medium text-muted mb-1">地點名稱 Name</label>
-        <input id="new-exp-name" type="text" placeholder="例：Bếp Cuốn Đà Nẵng" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
+        <input id="new-exp-name" type="text" placeholder="例：Mì Quảng 1A" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
       </div>
       <div class="grid grid-cols-2 gap-2">
         <div>
@@ -636,12 +666,156 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Fresh LocalStorage key (v5) with full self-contained data & defensive hydration
-    const STORAGE_KEY = 'danang_luxury_trip_v5';
+    // Fresh LocalStorage key (v9) with Herbal Spa ~$300, Emerald Lotus icon, Vietnamese TTS, and Day 4 14:30 Bliss Spa / Clover Spa
+    const STORAGE_KEY = 'danang_luxury_trip_v9';
     const DEFAULT_MEMBERS = ['Penny', 'Momo', 'Chaney', 'Ceci', 'Jamie'];
-    const TARGET_BUDGET_HKD = 2230;
+    const TARGET_BUDGET_HKD = 2100;
 
-    // Default 4-Day Itinerary (Synced with finalized danang_agenda.md)
+    // Generate High-Res 512x512 PNG "Emerald & Champagne Gold Lotus" Home Screen App Icon
+    function initHomeScreenIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Deep Emerald Resort Background
+        ctx.fillStyle = '#1E3A3A';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Soft Warm Champagne Glow
+        const grad = ctx.createRadialGradient(256, 200, 20, 256, 230, 250);
+        grad.addColorStop(0, 'rgba(200, 155, 110, 0.25)');
+        grad.addColorStop(1, 'rgba(30, 58, 58, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Champagne Gold Inner Frame
+        ctx.strokeStyle = 'rgba(200, 155, 110, 0.55)';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(28, 28, 456, 456, 86);
+        } else {
+          ctx.rect(28, 28, 456, 456);
+        }
+        ctx.stroke();
+
+        // Draw Lotus Emblem in Champagne Gold
+        ctx.save();
+        ctx.translate(256, 198);
+        ctx.strokeStyle = '#C89B6E';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Center Petal
+        ctx.beginPath();
+        ctx.moveTo(0, -72);
+        ctx.bezierCurveTo(24, -42, 24, -6, 0, 20);
+        ctx.bezierCurveTo(-24, -6, -24, -42, 0, -72);
+        ctx.fillStyle = 'rgba(200, 155, 110, 0.24)';
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner Left & Right Petals
+        [-1, 1].forEach((dir) => {
+          ctx.beginPath();
+          ctx.moveTo(dir * 12, -50);
+          ctx.bezierCurveTo(dir * 52, -44, dir * 70, -10, dir * 48, 20);
+          ctx.bezierCurveTo(dir * 28, 20, dir * 14, 4, dir * 12, -50);
+          ctx.fillStyle = 'rgba(200, 155, 110, 0.14)';
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Outer Left & Right Petals
+        [-1, 1].forEach((dir) => {
+          ctx.beginPath();
+          ctx.moveTo(dir * 48, -14);
+          ctx.bezierCurveTo(dir * 86, -4, dir * 96, 30, dir * 66, 46);
+          ctx.bezierCurveTo(dir * 42, 46, dir * 26, 30, dir * 48, -14);
+          ctx.stroke();
+        });
+
+        // Base Water Ripples
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(200, 155, 110, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(-64, 62);
+        ctx.lineTo(64, 62);
+        ctx.moveTo(-36, 74);
+        ctx.lineTo(36, 74);
+        ctx.stroke();
+        ctx.restore();
+
+        // Title Typography
+        ctx.fillStyle = '#FAF8F5';
+        ctx.textAlign = 'center';
+        ctx.font = '800 52px "Noto Sans TC", "PingFang HK", sans-serif';
+        ctx.fillText('峴港貴婦遊', 256, 344);
+
+        ctx.fillStyle = '#C89B6E';
+        ctx.font = '700 22px "Inter", sans-serif';
+        ctx.fillText('DA NANG · 2026', 256, 392);
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+
+        // Inject into apple-touch-icon for iOS "Add to Home Screen"
+        const appleIcon = document.getElementById('apple-touch-icon-link');
+        if (appleIcon) appleIcon.href = pngDataUrl;
+
+        // Preview in Backup/Sync Tab
+        const previewImg = document.getElementById('home-icon-preview');
+        if (previewImg) previewImg.src = pngDataUrl;
+
+        // Inject Dynamic Web App Manifest for Android / PWA
+        const manifest = {
+          name: '5人成團 峴港貴婦遊',
+          short_name: '峴港貴婦遊',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FAF8F5',
+          theme_color: '#1E3A3A',
+          icons: [
+            {
+              src: pngDataUrl,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('manifest-link');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (e) {
+        // Fallback silently if canvas blocked
+      }
+    }
+
+    // Default Group Expenses
+    function getDefaultExpenses() {
+      return [
+        {
+          id: 'exp-1796800788324',
+          desc: 'Hotel',
+          category: '🎫 門票/其他',
+          originalAmount: 4057,
+          currency: 'HKD',
+          amountHKD: 4057,
+          amountVND: 13185250,
+          paidBy: 'Penny',
+          splitBetween: ['Penny', 'Momo', 'Chaney', 'Ceci', 'Jamie'],
+          day: '共用',
+          createdAt: '下午03:19'
+        }
+      ];
+    }
+
+    // Default 4-Day Itinerary
     function getDefaultItinerary() {
       return [
         // DAY 1: 12/19 (六)
@@ -661,31 +835,31 @@
         },
         {
           id: 'd1-3', day: 1, time: '11:30', category: '餐廳',
-          title: 'Ăn Thôi 越菜午餐',
-          notes: '米芝蓮入選名店！⚠️ 高峰時段可能需排隊約 1 小時（建議 11:30 提早到或先取號）。取號後步行 1–4 分鐘可先逛：① WONDERLUST 設計選物店、② 粉紅教堂打卡、③ 韓市場、④ 漢江河畔步道。必點越式煎餅、香茅烤肉串、菠蘿炒飯。',
-          transport: '從酒店正門往漢江方向步行約 12–15 分鐘（或搭 Grab 約 4 分鐘）',
-          costHKD: 110, mapQuery: 'An Thoi Restaurant Da Nang', done: false
+          title: 'Mì Quảng 1A 廣南麵午餐 (1A Hải Phòng)',
+          notes: '米芝蓮入選老字號！免排隊、上菜快，必試峴港最具代表性的鮮蝦豬肉廣南麵 (Mì Quảng Tôm Thịt) 或嫩雞廣南麵，配香脆芝麻米餅；飯後可順路逛韓市場或粉紅教堂。',
+          transport: '從 Centre Point 酒店正門步行僅需 5 分鐘即達 (1A Hải Phòng, Hải Châu)',
+          costHKD: 35, mapQuery: 'Mi Quang 1A 1A Hai Phong Da Nang', done: false
         },
         {
           id: 'd1-4', day: 1, time: '13:30', category: '購物',
           title: '本地設計女裝巡禮 (5間順路掃貨)',
-          notes: '① Anna Jhee（Trần Phú 街：極簡真絲亞麻單品、手袋）；② OLV Boutique（47C Lê Duẩn：法式溫柔度假長裙）；③ Rechic（292 Lê Duẩn：優雅名媛風套裝）；④ Lolem Clothing & LOLEM Luxury（462 Lê Duẩn：修身氣質女裝）；⑤ Dezus（24 Nguyễn Văn Linh：時髦千金風女裝）。',
-          transport: '午餐後步行 2 分鐘先逛 Anna Jhee → 搭 Grab 沿 Lê Duẩn 依序逛 OLV → Rechic → Lolem → 轉往龍橋大道 Dezus',
+          notes: '時間充裕可悠閒逛到 16:10：① OLV Boutique（47C Lê Duẩn：法式溫柔度假長裙）；② Rechic（292 Lê Duẩn：優雅名媛風套裝）；③ Lolem Clothing & LOLEM Luxury（462 Lê Duẩn：修身氣質女裝）；④ Anna Jhee（Trần Phú 街：極簡真絲亞麻單品）；⑤ Dezus（24 Nguyễn Văn Linh：時髦千金風女裝）。',
+          transport: '1A Hải Phòng 旁即為 Lê Duẩn 時裝街，依序逛 OLV → Rechic → Lolem → 轉往 Anna Jhee 及龍橋大道 Dezus',
           costHKD: 0, mapQuery: 'OLV Boutique 47C Le Duan Da Nang', done: false
         },
         {
-          id: 'd1-5', day: 1, time: '15:30', category: '按摩SPA',
-          title: 'Trees Spa Da Nang 越式護髮洗頭 (60分鐘)',
-          notes: '小清新風格人氣 SPA！護髮洗頭含頭皮按摩、肩頸舒壓、臉部清潔敷臉及吹乾頭髮，療程後附熱湯茶點（約 350k VND，建議提前官網/Klook 預約 5 人時段）。',
-          transport: '從 Dezus 搭 7 人座 Grab 過龍橋往漢江東岸約 6–8 分鐘 (301 Dương Đình Nghệ)',
-          costHKD: 125, mapQuery: 'Trees Spa Da Nang', done: false
+          id: 'd1-5', day: 1, time: '16:30', category: '按摩SPA',
+          title: 'Herbal Spa (Branch 1) 全身按摩 90分鐘 (Booked)',
+          notes: '✅ 已預約 16:30–18:00（5人同行 · 90分鐘全身按摩 · 已享 8 折優惠 / 20% off applied，折後約 ~$300/人）；指定 Branch 1 分店（99–101 Phan Tứ），搭早機＋逛街後徹底放鬆。',
+          transport: '從 Dezus 搭 7 人座 Grab 過龍橋往漢江東岸約 8 分鐘 (99–101 Phan Tứ, Ngũ Hành Sơn)',
+          costHKD: 300, mapQuery: 'Herbal Spa 99 Phan Tu Da Nang', done: false
         },
         {
           id: 'd1-6', day: 1, time: '18:30', category: '餐廳',
-          title: "Pizza 4P's Indochina Da Nang 歡迎晚餐",
-          notes: '越南必吃人氣手工芝士薄餅（強烈建議提前官網訂 5 人座）！必點布拉塔芝士巴馬火腿薄餅、蟹肉番茄忌廉意粉、四重芝士薄餅。',
-          transport: '位於 Indochina Riverside Towers 2 樓 (74 Bạch Đằng)，從 Trees Spa 搭 Grab 過橋約 6–8 分鐘（距酒店步行 6 分鐘）',
-          costHKD: 180, mapQuery: "Pizza 4P's Indochina Da Nang", done: false
+          title: 'Bếp Cuốn Đà Nẵng 越式庭院晚餐 (Booked)',
+          notes: '✅ 已訂位 18:30（5人座）！米芝蓮入選綠意庭院名店，主打招牌幾乎全為豬肉、大蝦與雞肉料理，完全照顧不吃牛的旅伴。必點招牌五彩春卷拼盤、脆皮越式煎餅 (Bánh xèo)、香茅烤豬肉串 (Nem lụi) 及菠蘿海鮮炒飯。',
+          transport: '位於 31-33 Trần Bạch Đằng；就在 Herbal Spa Branch 1 旁邊，搭 Grab 僅需 2–3 分鐘（步行約 7 分鐘），飯後回酒店約 10 分鐘',
+          costHKD: 125, mapQuery: 'Bep Cuon Da Nang', done: false
         },
 
         // DAY 2: 12/20 (日)
@@ -718,9 +892,9 @@
           costHKD: 45, mapQuery: 'Me Hoi An Rooftop Coffee & Kitchen', done: false
         },
         {
-          id: 'd2-5', day: 2, time: '18:30', category: '餐廳',
-          title: 'Phin Coffee Restaurant 晚餐 & 會安夜市',
-          notes: '於綠意庭院品嚐會安特色料理，飯後漫步燈籠夜市及秋盆河畔夜景，約 21:00 乘車返回峴港。',
+          id: 'd2-5', day: 2, time: '19:00', category: '餐廳',
+          title: 'Phin Coffee Restaurant 晚餐 (booked) & 會安夜市',
+          notes: '✅ 已訂位；於綠意庭院品嚐會安特色料理，飯後漫步燈籠夜市及秋盆河畔夜景，約 21:00 乘車返回峴港。',
           transport: '步行過安會橋 (An Hội Bridge) 約 6 分鐘；回程於原下車處搭車回峴港約 35 分鐘',
           costHKD: 115, mapQuery: 'Phin Coffee Restaurant Hoi An', done: false
         },
@@ -742,29 +916,29 @@
         },
         {
           id: 'd3-3', day: 3, time: '14:30', category: '按摩SPA',
-          title: 'Herbal Spa (Luxury Herbal Spa) 全身按摩 (90分鐘)',
-          notes: '峴港口碑極佳的草本 SPA（推薦招牌草本／熱石全身按摩 90 分鐘），建議提前官網或 WhatsApp 預約 5 人同時段房間。',
-          transport: '從韓市場／河畔搭 7 人座 Grab 過漢江橋往美溪沙灘方向約 8–10 分鐘 (201 Dương Đình Nghệ)',
-          costHKD: 220, mapQuery: 'Herbal Spa Da Nang', done: false
+          title: 'Trees Spa Da Nang 越式護髮洗頭 (60分鐘)',
+          notes: '小清新風格人氣 SPA！護髮洗頭含頭皮按摩、肩頸舒壓、臉部清潔敷臉及吹乾頭髮，吹整得美美的再去美溪沙灘拍照及赴約法式晚餐（約 350k VND，建議提前官網/WhatsApp +84 888 343 779 預約 5 人時段）。',
+          transport: '從韓市場／河畔搭 7 人座 Grab 過漢江橋往美溪沙灘方向約 8–10 分鐘 (301 Dương Đình Nghệ)',
+          costHKD: 125, mapQuery: 'Trees Spa Da Nang', done: false
         },
         {
           id: 'd3-4', day: 3, time: '16:15', category: '景點',
           title: '美溪沙灘 (My Khe Beach) & Esco Beach 海景小休',
-          notes: '按摩後在世界六大最美沙灘散步吹海風、拍黃昏美照，或於海灘第一排 Esco Beach 露台喝特飲（15:00–18:00 Happy Hour），約 17:15 出發往晚餐。',
-          transport: '從 Herbal Spa 搭 Grab 約 3 分鐘（或沿 Dương Đình Nghệ 步行 8 分鐘）即達濱海大道',
+          notes: '洗頭造型後在世界六大最美沙灘散步吹海風、拍黃昏美照，或於海灘第一排 Esco Beach 露台喝特飲（15:00–18:00 Happy Hour），約 17:15 出發往晚餐。',
+          transport: '從 Trees Spa 搭 Grab 約 3 分鐘（或沿 Dương Đình Nghệ 步行 8 分鐘）即達濱海大道',
           costHKD: 50, mapQuery: 'Esco Beach Bar Lounge & Restaurant Da Nang', done: false
         },
         {
           id: 'd3-5', day: 3, time: '16:15', category: '景點',
           title: '【雨天備案】3D 奇幻藝術館 / XLIII 玻璃屋咖啡',
           notes: '下雨天二選一：① Art in Paradise 3D 美術館（全室內冷氣，9 大主題區＋130 幅立體壁畫，5 位女生超好拍）；② 若想就近避雨，選距晚餐僅 2 分鐘步程的建築美學玻璃屋 XLIII Specialty Coffee (原 43 Factory)。',
-          transport: '往 3D 美術館：Herbal Spa 搭 Grab 往北 8 分鐘；往 XLIII 咖啡：搭 Grab 往南 6 分鐘 (422 Ngô Thì Sĩ)',
+          transport: '往 3D 美術館：Trees Spa 搭 Grab 往北 8 分鐘；往 XLIII 咖啡：搭 Grab 往南 6 分鐘 (422 Ngô Thì Sĩ)',
           costHKD: 55, mapQuery: 'Art in Paradise Danang', done: false
         },
         {
           id: 'd3-6', day: 3, time: '17:30', category: '餐廳',
-          title: 'Le Comptoir 法式精緻晚餐',
-          notes: '米芝蓮入選法式料理（週一照常營業 17:00–21:00）；推薦 Tasting Menu 或單點配紅酒，強烈建議提前官網預約 5 人座。',
+          title: 'Le Comptoir 法式精緻晚餐 Booked',
+          notes: '✅ 已訂位；米芝蓮入選法式料理（週一照常營業 17:00–21:00）；推薦 Tasting Menu 或單點配紅酒，優雅慶祝。',
           transport: '沿濱海大道往南搭 7 人座 Grab 約 5–6 分鐘即達 (16 Chế Lan Viên, Ngũ Hành Sơn)',
           costHKD: 650, mapQuery: 'Le Comptoir Danang', done: false
         },
@@ -778,34 +952,34 @@
           costHKD: 40, mapQuery: 'Trinh Ca Phe Da Nang', done: false
         },
         {
-          id: 'd4-2', day: 4, time: '11:30', category: '按摩SPA',
-          title: 'Maha Spa 洗頭＋肩頸按摩 (70分鐘)',
-          notes: '上機前最後貴婦享受，舒緩肩頸並吹整好柔順頭髮清爽登機。',
-          transport: '從 GO! 超市搭 7 人座 Grab 約 8 分鐘',
-          costHKD: 225, mapQuery: 'Maha Spa Da Nang', done: false
-        },
-        {
-          id: 'd4-3', day: 4, time: '13:15', category: '餐廳',
-          title: 'LoCo Restaurant - Danang Seafood 海鮮告別午餐',
-          notes: '漢江橋頭高評價現代冷氣海鮮餐廳（午市 10:30–15:00 營業，可 WhatsApp 訂位、支援刷卡）；必點牛油鹹蛋黃大蝦配蒜蓉包、清蒸香茅花甲、蒜蓉牛油焗扇貝及蟹肉炒飯。',
-          transport: '位於 1C Lê Duẩn；從 Maha Spa 搭 Grab 約 6 分鐘即達，距酒店僅 3 分鐘車程（步行 7 分鐘）',
+          id: 'd4-3', day: 4, time: '12:00', category: '餐廳',
+          title: 'LoCo Restaurant - Danang Seafood 海鮮午餐 (booked)',
+          notes: '✅ 已訂位；漢江橋頭高評價現代冷氣海鮮餐廳（午市 10:30–15:00 營業，支援刷卡）；必點牛油鹹蛋黃大蝦配蒜蓉包、清蒸香茅花甲、蒜蓉牛油焗扇貝及蟹肉炒飯。',
+          transport: '位於 1C Lê Duẩn；從 GO! 超市步行約 8 分鐘或搭 Grab 3 分鐘即達，距酒店僅 3 分鐘車程（步行 7 分鐘）',
           costHKD: 125, mapQuery: 'LoCo Restaurant Danang Seafood', done: false
         },
         {
-          id: 'd4-4', day: 4, time: '14:15', category: '交通',
-          title: '回酒店取行李 → 峴港國際機場 (16:30 起飛)',
-          notes: '滿載戰利品開心返港！建議 14:45 前從酒店出發往機場辦理登機與退稅。',
-          transport: '從餐廳步行 7 分鐘回 Centre Point 取行李，再搭 7 人座 Grab 約 15 分鐘直達「國際離境大堂 2 樓」',
+          id: 'd4-spa', day: 4, time: '14:30', category: '按摩SPA',
+          title: 'Bliss Spa「洗頭＋肩頸按摩」/ Clover Spa「全身精油／熱石按摩」',
+          notes: '上機前最後放鬆二選一：① Bliss Spa（122 Yên Bái：越式洗頭＋肩頸按摩清爽登機）；② Clover Spa（266 Trần Phú：會安燈籠庭院風，全身精油／熱石按摩，提前預約享 7–75 折）。',
+          transport: '兩間皆在海洲市中心，從 LoCo 搭 Grab 僅需 3–4 分鐘，按完回酒店取行李超順路',
+          costHKD: 130, mapQuery: 'Bliss Spa Da Nang 122 Yen Bai', done: false
+        },
+        {
+          id: 'd4-4', day: 4, time: '16:15', category: '交通',
+          title: '回酒店取行李 → 峴港國際機場 (18:30 起飛)',
+          notes: '滿載戰利品開心返港！建議 16:15 前從酒店出發往機場辦理登機與退稅。',
+          transport: '回 Centre Point 取行李，再搭 7 人座 Grab 約 15 分鐘直達「國際離境大堂 2 樓」',
           costHKD: 15, mapQuery: 'Da Nang International Airport', done: false
         }
       ];
     }
 
-    // Curated Explore Pocket List (Attractions, High-Rated Restaurants, Cafes, Shopping, Spas)
+    // Curated Explore Pocket List
     function getDefaultExploreSpots() {
       return [
         // Attractions
-        { id: 'exp-1', name: '粉紅教堂 (Danang Cathedral)', cat: '景點 Attraction', area: '峴港市區', cost: 0, rating: '4.5', desc: '法式哥德風夢幻粉紅外牆，位於市中心 Trần Phú 街，就在 Ăn Thôi 旁邊超順路打卡。', mapQuery: 'Da Nang Cathedral', fav: true },
+        { id: 'exp-1', name: '粉紅教堂 (Danang Cathedral)', cat: '景點 Attraction', area: '峴港市區', cost: 0, rating: '4.5', desc: '法式哥德風夢幻粉紅外牆，位於市中心 Trần Phú 街，超順路打卡。', mapQuery: 'Da Nang Cathedral', fav: true },
         { id: 'exp-2', name: '龍橋 (Dragon Bridge) 週末噴火秀', cat: '景點 Attraction', area: '峴港市區', cost: 0, rating: '4.7', desc: '週六及週日晚上 21:00 有噴火與噴水表演，可於漢江河畔步道或遊船欣賞。', mapQuery: 'Dragon Bridge Da Nang', fav: false },
         { id: 'exp-3', name: 'APEC 雕塑公園 (APEC Park)', cat: '景點 Attraction', area: '峴港市區', cost: 0, rating: '4.5', desc: '純白流線型巨型風箏建築頂棚，就在龍橋西端河畔，極簡建築美學必拍。', mapQuery: 'APEC Park Da Nang', fav: false },
         { id: 'exp-4', name: '美溪沙灘 (My Khe Beach)', cat: '景點 Attraction', area: '美溪/山茶', cost: 0, rating: '4.8', desc: '被譽為世界六大最美沙灘之一，沙質細白，傍晚散步吹海風最寫意。', mapQuery: 'My Khe Beach Da Nang', fav: true },
@@ -817,17 +991,17 @@
         { id: 'exp-10', name: '巴拿山佛手金橋 (Ba Na Hills)', cat: '景點 Attraction', area: '巴拿山/郊區', cost: 320, rating: '4.7', desc: '搭乘世界最長單線高空纜車登上雲端法國村與巨手托橋（需預留大半天時間）。', mapQuery: 'Golden Bridge Ba Na Hills', fav: false },
 
         // Restaurants
-        { id: 'exp-11', name: 'Ăn Thôi Restaurant (米芝蓮入選)', cat: '餐廳 Dining', area: '峴港市區', cost: 110, rating: '4.7', desc: '漢江畔超高人氣越菜館，必點越式煎餅、香茅烤肉串、菠蘿海鮮炒飯（建議提早取號）。', mapQuery: 'An Thoi Restaurant Da Nang', fav: true },
-        { id: 'exp-12', name: "Pizza 4P's Indochina Da Nang", cat: '餐廳 Dining', area: '峴港市區', cost: 180, rating: '4.9', desc: '自家製手工芝士薄餅神店！布拉塔火腿薄餅與蟹肉番茄忌廉意粉必吃。', mapQuery: "Pizza 4P's Indochina Da Nang", fav: true },
-        { id: 'exp-13', name: 'Le Comptoir Danang (米芝蓮法餐)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 650, rating: '4.9', desc: '法國主廚主理的精緻法式餐廳，氛圍優雅浪漫，適合閨蜜慶祝大餐。', mapQuery: 'Le Comptoir Danang', fav: true },
-        { id: 'exp-14', name: 'LoCo Restaurant - Danang Seafood', cat: '餐廳 Dining', area: '峴港市區', cost: 125, rating: '4.8', desc: '漢江橋頭現代冷氣海鮮餐廳，牛油鹹蛋黃大蝦、清蒸香茅花甲水準極高。', mapQuery: 'LoCo Restaurant Danang Seafood', fav: true },
-        { id: 'exp-15', name: 'Bếp Cuốn Đà Nẵng', cat: '餐廳 Dining', area: '美溪/山茶', cost: 115, rating: '4.8', desc: '庭院式精緻越菜餐廳，主打手工越式春卷拼盤、脆皮煎餅與香茅烤豬肉。', mapQuery: 'Bep Cuon Da Nang', fav: false },
-        { id: 'exp-16', name: 'Nhà Hàng Bếp Xưa (米芝蓮推薦)', cat: '餐廳 Dining', area: '峴港市區', cost: 100, rating: '4.7', desc: '復古懷舊裝潢，招牌現烤沙爹肉串配米紙及峴港特色廣南麵 (Mì Quảng)。', mapQuery: 'Nha Hang Bep Xua Da Nang', fav: false },
+        { id: 'exp-11', name: 'Mì Quảng 1A (1A Hải Phòng 廣南麵)', cat: '餐廳 Dining', area: '峴港市區', cost: 35, rating: '4.6', desc: '米芝蓮入選老字號！免排隊、上菜快，必試鮮蝦豬肉廣南麵配芝麻米餅。', mapQuery: 'Mi Quang 1A 1A Hai Phong Da Nang', fav: true },
+        { id: 'exp-12', name: 'Ăn Thôi Restaurant (米芝蓮入選)', cat: '餐廳 Dining', area: '峴港市區', cost: 110, rating: '4.7', desc: '漢江畔超高人氣越菜館，必點越式煎餅、香茅烤肉串、菠蘿海鮮炒飯（需排隊）。', mapQuery: 'An Thoi Restaurant Da Nang', fav: false },
+        { id: 'exp-13', name: "Pizza 4P's Indochina Da Nang", cat: '餐廳 Dining', area: '峴港市區', cost: 180, rating: '4.9', desc: '自家製手工芝士薄餅神店！布拉塔火腿薄餅與蟹肉番茄忌廉意粉必吃。', mapQuery: "Pizza 4P's Indochina Da Nang", fav: false },
+        { id: 'exp-14', name: 'Le Comptoir Danang (米芝蓮法餐)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 650, rating: '4.9', desc: '法國主廚主理的精緻法式餐廳，氛圍優雅浪漫，適合閨蜜慶祝大餐。', mapQuery: 'Le Comptoir Danang', fav: true },
+        { id: 'exp-15', name: 'LoCo Restaurant - Danang Seafood', cat: '餐廳 Dining', area: '峴港市區', cost: 125, rating: '4.8', desc: '漢江橋頭現代冷氣海鮮餐廳，牛油鹹蛋黃大蝦、清蒸香茅花甲水準極高。', mapQuery: 'LoCo Restaurant Danang Seafood', fav: true },
+        { id: 'exp-16', name: 'Bếp Cuốn Đà Nẵng (米芝蓮庭院越菜)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 125, rating: '4.8', desc: '庭院式精緻越菜餐廳，主打手工五彩春卷拼盤、脆皮煎餅與香茅烤豬肉（全豬/蝦/雞料理）。', mapQuery: 'Bep Cuon Da Nang', fav: true },
         { id: 'exp-17', name: 'Cô Ba Phở bò (河畔牛肉河粉)', cat: '餐廳 Dining', area: '峴港市區', cost: 50, rating: '4.6', desc: 'Bạch Đằng 河畔人氣老店，湯頭清甜濃郁，生熟牛肉河粉與石鍋河粉皆受歡迎。', mapQuery: 'Co Ba Pho Bo Da Nang', fav: false },
         { id: 'exp-18', name: 'All Seasons Buffet (龍蝦海鮮自助餐)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 280, rating: '4.7', desc: '峴港熱門現烤龍蝦、生蠔及多國料理自助餐，冷氣舒適海鮮控最愛。', mapQuery: 'All Seasons Buffet Da Nang', fav: false },
         { id: 'exp-19', name: 'Morning Glory Original (會安名店)', cat: '餐廳 Dining', area: '會安古鎮', cost: 120, rating: '4.7', desc: '會安必吃經典中越料理，白玫瑰、炸雲吞及會安高樓麵最正宗。', mapQuery: 'Morning Glory Original Hoi An', fav: true },
         { id: 'exp-20', name: 'Cargo Club Restaurant & Patisserie', cat: '餐廳 Dining', area: '會安古鎮', cost: 140, rating: '4.6', desc: '秋盆河畔兩層樓殖民地風餐廳，提供越式與西式料理，二樓露台景觀一流。', mapQuery: 'Cargo Club Hoi An', fav: false },
-        { id: 'exp-21', name: 'Phin Coffee Restaurant (會安庭院菜)', cat: '餐廳 Dining', area: '會安古鎮', cost: 115, rating: '4.8', desc: '隱藏於古鎮靜巷的綠意庭院餐廳，越式家常菜與滴漏咖啡口碑極佳。', mapQuery: 'Phin Coffee Restaurant Hoi An', fav: false },
+        { id: 'exp-21', name: 'Phin Coffee Restaurant (會安庭院菜)', cat: '餐廳 Dining', area: '會安古鎮', cost: 115, rating: '4.8', desc: '隱藏於古鎮靜巷的綠意庭院餐廳，越式家常菜與滴漏咖啡口碑極佳。', mapQuery: 'Phin Coffee Restaurant Hoi An', fav: true },
 
         // Cafes
         { id: 'exp-22', name: 'XLIII Specialty Coffee (原 43 Factory)', cat: '咖啡 Cafe', area: '美溪/山茶', cost: 55, rating: '4.8', desc: '純白建築美學玻璃屋＋錦鯉水池，手沖精品咖啡體驗極具儀式感（近 Le Comptoir）。', mapQuery: 'XLIII Specialty Coffee Da Nang', fav: true },
@@ -840,7 +1014,7 @@
         { id: 'exp-29', name: 'Faifo Coffee (會安百年天台)', cat: '咖啡 Cafe', area: '會安古鎮', cost: 45, rating: '4.6', desc: '位於古鎮中心 Trần Phú 街，三樓露台是拍攝會安古鎮全景的經典機位。', mapQuery: 'Faifo Coffee Hoi An', fav: false },
 
         // Shopping
-        { id: 'exp-30', name: 'Anna Jhee (極簡真絲亞麻設計師店)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.8', desc: '位於 Trần Phú 街（近 Ăn Thôi），主打質感真絲、亞麻度假服飾與設計感手袋。', mapQuery: 'Anna Jhee Da Nang', fav: true },
+        { id: 'exp-30', name: 'Anna Jhee (極簡真絲亞麻設計師店)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.8', desc: '位於 Trần Phú 街，主打質感真絲、亞麻度假服飾與設計感手袋。', mapQuery: 'Anna Jhee Da Nang', fav: true },
         { id: 'exp-31', name: 'OLV Boutique (47C Lê Duẩn)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '越南知名法式浪漫女裝品牌，主打碎花度假長裙、蕾絲上衣，剪裁顯瘦溫柔。', mapQuery: 'OLV Boutique 47C Le Duan Da Nang', fav: true },
         { id: 'exp-32', name: 'Rechic (292 Lê Duẩn)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '優雅名媛風本地女裝，西裝套裝與連身裙質感極佳，價格親民好入手。', mapQuery: 'Rechic 292 Le Duan Da Nang', fav: true },
         { id: 'exp-33', name: 'Lolem Clothing & LOLEM Luxury (462 Lê Duẩn)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '峴港人氣女裝店，款式從日常氣質款到晚宴小禮服一應俱全。', mapQuery: 'Lolem Clothing 462 Le Duan Da Nang', fav: true },
@@ -851,8 +1025,9 @@
 
         // Spas
         { id: 'exp-38', name: 'Trees Spa Da Nang (越式護髮洗頭)', cat: '按摩 SPA', area: '美溪/山茶', cost: 125, rating: '4.9', desc: '森林系小清新 SPA，60 分鐘護髮洗頭含敷臉、肩頸按摩與熱湯茶點，性價比極高。', mapQuery: 'Trees Spa Da Nang', fav: true },
-        { id: 'exp-39', name: 'Herbal Spa (Luxury Herbal Spa)', cat: '按摩 SPA', area: '美溪/山茶', cost: 220, rating: '4.9', desc: '峴港頂級口碑草本水療，招牌草本熱石全身按摩手法專業，環境私密雅致。', mapQuery: 'Herbal Spa Da Nang', fav: true },
-        { id: 'exp-40', name: 'Maha Spa Da Nang', cat: '按摩 SPA', area: '峴港市區', cost: 225, rating: '4.8', desc: '設計感十足的精品 SPA，洗頭＋肩頸按摩套餐深獲旅客好評，離境前放鬆首選。', mapQuery: 'Maha Spa Da Nang', fav: false }
+        { id: 'exp-39', name: 'Herbal Spa Branch 1 (99–101 Phan Tứ)', cat: '按摩 SPA', area: '美溪/山茶', cost: 300, rating: '4.9', desc: '峴港頂級口碑草本水療 Branch 1，招牌草本熱石全身按摩手法專業，8 折後約 ~$300/人。', mapQuery: 'Herbal Spa 99 Phan Tu Da Nang', fav: true },
+        { id: 'exp-40', name: 'Bliss Spa Da Nang (122 Yên Bái · 洗頭＋肩頸)', cat: '按摩 SPA', area: '峴港市區', cost: 130, rating: '4.9', desc: '市中心高性價比 SPA，主打越式草本洗頭吹整＋肩頸按摩，上機前清爽放鬆首選。', mapQuery: 'Bliss Spa Da Nang 122 Yen Bai', fav: true },
+        { id: 'exp-41', name: 'Clover Spa Da Nang (266 Trần Phú · 精油/熱石)', cat: '按摩 SPA', area: '峴港市區', cost: 130, rating: '4.8', desc: '會安燈籠庭院復古風 SPA，全身精油／熱石按摩提前預約享 7–75 折優惠。', mapQuery: 'Clover Spa Da Nang 266 Tran Phu', fav: true }
       ];
     }
 
@@ -887,7 +1062,7 @@
       itinerary: getDefaultItinerary(),
       exploreSpots: getDefaultExploreSpots(),
       members: [...DEFAULT_MEMBERS],
-      expenses: [],
+      expenses: getDefaultExpenses(),
       rate: 3250,
       activeDay: 1,
       activePhraseCat: '全部',
@@ -901,7 +1076,7 @@
     let expandedCards = {};
     let selectedExploreSpotId = null;
 
-    // Safe Storage Helpers (prevents crashes in private browsing or restricted iframes)
+    // Safe Storage Helpers
     function safeGetStorage(key) {
       try {
         return window.localStorage.getItem(key);
@@ -914,11 +1089,11 @@
       try {
         window.localStorage.setItem(key, val);
       } catch (e) {
-        // Ignore storage quota / security errors gracefully
+        // Ignore storage errors gracefully
       }
     }
 
-    // Load from LocalStorage with defensive hydration
+    // Load from LocalStorage
     function loadState() {
       try {
         const saved = safeGetStorage(STORAGE_KEY);
@@ -1051,9 +1226,9 @@
 
     // ==================== TAB 1: ITINERARY RENDER & ACTIONS ====================
     const DAY_META = {
-      1: { label: 'Day 1', date: '12/19 六', full: 'Day 1 (12/19 六) · 抵達與設計潮牌' },
+      1: { label: 'Day 1', date: '12/19 六', full: 'Day 1 (12/19 六) · 抵達與草本按摩' },
       2: { label: 'Day 2', date: '12/20 日', full: 'Day 2 (12/20 日) · 會安古鎮慢活' },
-      3: { label: 'Day 3', date: '12/21 一', full: 'Day 3 (12/21 一) · 按摩與法式晚餐' },
+      3: { label: 'Day 3', date: '12/21 一', full: 'Day 3 (12/21 一) · 洗頭與法式晚餐' },
       4: { label: 'Day 4', date: '12/22 二', full: 'Day 4 (12/22 二) · 離境海鮮饗宴' }
     };
 
@@ -1107,7 +1282,7 @@
       }
 
       listEl.innerHTML = items.map(item => {
-        const isExpanded = expandedCards[item.id] !== false; // default expanded so details are immediately readable
+        const isExpanded = expandedCards[item.id] !== false;
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery || item.title)}`;
         return `
           <div class="bg-white rounded-3xl p-4 shadow-card border ${item.done ? 'border-emerald-200 bg-emerald-50/20' : 'border-sand'} transition">
@@ -1778,6 +1953,58 @@
     }
 
     // ==================== TAB 5: PHRASEBOOK (越語) ====================
+    let currentTtsAudio = null;
+
+    function speakVietnamese(text, btnEl) {
+      if (!text) return;
+      showToast(`🔊 正在播放：${text}`);
+
+      if (btnEl) {
+        btnEl.classList.add('scale-95', 'ring-2', 'ring-terracotta');
+        setTimeout(() => btnEl.classList.remove('scale-95', 'ring-2', 'ring-terracotta'), 600);
+      }
+
+      // Stop any ongoing speech or audio
+      try {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        if (currentTtsAudio) {
+          currentTtsAudio.pause();
+          currentTtsAudio = null;
+        }
+      } catch (e) {}
+
+      // Primary: Browser Web Speech API with Vietnamese (vi-VN)
+      if ('speechSynthesis' in window) {
+        try {
+          const voices = window.speechSynthesis.getVoices();
+          const viVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('vi'));
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'vi-VN';
+          if (viVoice) utter.voice = viVoice;
+          utter.rate = 0.88;
+          utter.onerror = () => playFallbackVietnameseTTS(text);
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (e) {
+          // Fall through to online TTS fallback
+        }
+      }
+
+      playFallbackVietnameseTTS(text);
+    }
+
+    function playFallbackVietnameseTTS(text) {
+      try {
+        const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=vi&client=tw-ob`;
+        currentTtsAudio = new Audio(url);
+        currentTtsAudio.play().catch(() => {
+          showToast('請開啟手機媒體音量以收聽越語發音');
+        });
+      } catch (e) {
+        showToast('請開啟手機媒體音量以收聽越語發音');
+      }
+    }
+
     function setPhraseCat(cat) {
       appState.activePhraseCat = cat;
       renderPhrases();
@@ -1795,15 +2022,21 @@
       const list = PHRASES.filter(p => appState.activePhraseCat === '全部' || p.cat === appState.activePhraseCat);
       document.getElementById('phrase-list').innerHTML = list.map(p => `
         <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sand flex items-center justify-between gap-3">
-          <div>
+          <div class="min-w-0">
             <span class="text-[10px] font-bold text-terracottaDark bg-cream px-2 py-0.5 rounded-md border border-sand">${escapeHTML(p.cat)}</span>
             <div class="text-xs font-bold text-muted mt-1">${escapeHTML(p.zh)}</div>
             <div class="text-base font-extrabold text-emeraldDeep mt-0.5">${escapeHTML(p.vi)}</div>
             <div class="text-[11px] text-terracottaDark font-medium mt-0.5">${escapeHTML(p.pron)}</div>
           </div>
-          <button type="button" onclick="copyText('${escapeAttr(p.vi)}', '已複製越語：${escapeAttr(p.vi)}')" class="bg-cream hover:bg-sand text-emeraldDeep p-2.5 rounded-xl border border-sand shrink-0">
-            <i class="fa-regular fa-copy"></i>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="speakVietnamese('${escapeAttr(p.vi)}', this)" class="bg-emeraldDeep hover:bg-emeraldDeep/90 text-white px-3 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1 text-xs font-semibold" title="播放越語發音">
+              <i class="fa-solid fa-volume-high text-terracotta"></i>
+              <span>發音</span>
+            </button>
+            <button type="button" onclick="copyText('${escapeAttr(p.vi)}', '已複製越語：${escapeAttr(p.vi)}')" class="bg-cream hover:bg-sand text-emeraldDeep p-2.5 rounded-xl border border-sand transition" title="複製越語">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
         </div>
       `).join('');
     }
@@ -1880,6 +2113,7 @@
 
     // ==================== INITIALIZATION ====================
     document.addEventListener('DOMContentLoaded', () => {
+      initHomeScreenIcon();
       loadState();
       renderItinerary();
       renderExplore();
