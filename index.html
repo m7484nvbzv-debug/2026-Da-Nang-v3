@@ -1082,8 +1082,8 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Fresh LocalStorage key (v13) with Day 3 Beach -> Trees Spa -> Le Comptoir updated sequence
-    const STORAGE_KEY = 'danang_luxury_trip_v13';
+    // Reverted back to v15 with default Hotel $4,057 expense record intact
+    const STORAGE_KEY = 'danang_luxury_trip_v15';
     const DEFAULT_MEMBERS = ['Penny', 'Momo', 'Chaney', 'Ceci', 'Jamie'];
     const TARGET_BUDGET_HKD = 2100;
 
@@ -1212,7 +1212,7 @@
       }
     }
 
-    // Default Group Expenses
+    // Default Group Expenses (Restored $4,057 Hotel record paid by Penny)
     function getDefaultExpenses() {
       return [
         {
@@ -1226,7 +1226,7 @@
           paidBy: 'Penny',
           splitBetween: ['Penny', 'Momo', 'Chaney', 'Ceci', 'Jamie'],
           day: '共用',
-          createdAt: '下午03:19'
+          createdAt: '12:00'
         }
       ];
     }
@@ -1273,7 +1273,7 @@
         {
           id: 'd1-6', day: 1, time: '18:30', category: '餐廳',
           title: 'Bếp Cuốn Đà Nẵng 越式庭院晚餐 (Booked)',
-          notes: '✅ 已訂位 18:30（5人座）！米芝蓮入選綠意庭院名店，主打招牌幾乎全為豬肉、大蝦與雞肉料理，完全照顧不吃牛的旅伴。必點招牌五彩春卷拼盤、脆皮越式煎餅 (Bánh xèo)、香茅烤豬肉串 (Nem lụi) 及菠蘿海鮮炒飯。',
+          notes: '✅ 已訂位 18:30（5人座）！米芝蓮入選綠意庭院名店，必點招牌五彩春卷拼盤、脆皮越式煎餅 (Bánh xèo)、香茅烤豬肉串 (Nem lụi) 及菠蘿海鮮炒飯。',
           transport: '位於 31-33 Trần Bạch Đằng；就在 Herbal Spa Branch 1 旁邊，搭 Grab 僅需 2–3 分鐘（步行約 7 分鐘），飯後回酒店約 10 分鐘',
           costHKD: 125, mapQuery: 'Bep Cuon Da Nang', done: false
         },
@@ -1317,12 +1317,12 @@
         {
           id: 'd2-6', day: 2, time: '20:15', category: '景點',
           title: '會安燈籠夜市、秋盆河畔 & 外帶神級法包 (Bánh Mì)',
-          notes: '飯後步行過安會橋逛彩色絲綢燈籠夜市，也可在碼頭包 5 人小木船放水燈拍照；約 21:00 上車回峴港前，順路外帶 Bánh Mì Phượng (2B Phan Châu Trinh) 或 Madam Khanh (115 Trần Cao Vân) 回酒店當宵夜（選烤豬肉/烤雞口味，不吃牛也放心吃）。',
+          notes: '飯後步行過安會橋逛彩色絲綢燈籠夜市，也可在碼頭包 5 人小木船放水燈拍照；約 21:00 上車回峴港前，順路外帶 Bánh Mì Phượng (2B Phan Châu Trinh) 或 Madam Khanh (115 Trần Cao Vân) 回酒店當宵夜。',
           transport: '步行過安會橋 (An Hội Bridge) 約 6 分鐘；約 21:00 於古鎮北側下車處乘車返回峴港約 35 分鐘',
           costHKD: 15, mapQuery: 'Hoi An Night Market', done: false
         },
 
-        // DAY 3: 12/21 (一) — Beach first, then Trees Spa hair wash, then Le Comptoir dinner
+        // DAY 3: 12/21 (一) — Beach first, then Trees Spa (45m via KKday), then Le Comptoir dinner
         {
           id: 'd3-1', day: 3, time: '10:00', category: '咖啡',
           title: 'NAM house Cafe 復古咖啡',
@@ -1339,10 +1339,10 @@
         },
         {
           id: 'd3-3', day: 3, time: '14:15', category: '景點',
-          title: '美溪沙灘 (My Khe Beach) & Esco Beach 海景小休',
-          notes: '先在世界六大最美沙灘散步吹海風、趁下午柔和陽光拍美照，或於海灘第一排 Esco Beach 露台喝特飲，約 15:45 轉往 Trees Spa 洗頭吹整造型。',
-          transport: '從韓市場／河畔搭 7 人座 Grab 過漢江橋直達美溪濱海大道約 8–10 分鐘',
-          costHKD: 50, mapQuery: 'Esco Beach Bar Lounge & Restaurant Da Nang', done: false
+          title: '美溪沙灘 (My Khe Beach)、Esco Beach & 泳衣內衣小店',
+          notes: '先在世界六大最美沙灘散步吹海風、趁下午柔和陽光拍美照，或於海灘第一排 Esco Beach 露台喝特飲；順逛沙灘旁兩間超好逛小店：① Cornpink House（10 Mỹ Đa Đông 10 · 4.9★，人氣法式內衣、比堅尼與連身泳衣）；② Salt & Sand（214 Trần Bạch Đằng · 4.8★，質感度假泳裝與罩衫）。約 15:45 轉往 Trees Spa 洗頭吹整造型。',
+          transport: '從韓市場／河畔搭 7 人座 Grab 過漢江橋直達美溪濱海大道約 8–10 分鐘，兩間小店均在沙灘旁車程 3–4 分鐘內',
+          costHKD: 50, mapQuery: 'Cornpink House Lingerie 10 My Da Dong 10 Da Nang', done: false
         },
         {
           id: 'd3-4', day: 3, time: '14:15', category: '景點',
@@ -1353,8 +1353,8 @@
         },
         {
           id: 'd3-5', day: 3, time: '16:00', category: '按摩SPA',
-          title: 'Trees Spa Da Nang 越式護髮洗頭 (60分鐘)',
-          notes: '小清新風格人氣 SPA！先去沙灘吹海風後再來洗頭護髮（含頭皮按摩、肩頸舒壓、臉部清潔敷臉及吹乾頭髮），約 17:05 結束直接美美赴約法式晚餐（約 350k VND，建議提前官網/WhatsApp +84 888 343 779 預約 5 人時段）。',
+          title: 'Trees Spa Da Nang 越式護髮洗頭 (45分鐘)',
+          notes: '小清新風格人氣 SPA！先去沙灘吹海風後再來洗頭護髮（透過 KKday 預訂 5 人時段），約 16:50 結束直接美美赴約法式晚餐。',
           transport: '從美溪沙灘／Esco Beach 搭 Grab 約 3 分鐘（或沿 Dương Đình Nghệ 步行 8 分鐘）即達 (301 Dương Đình Nghệ)',
           costHKD: 125, mapQuery: 'Trees Spa Da Nang', done: false
         },
@@ -1377,14 +1377,14 @@
         {
           id: 'd4-3', day: 4, time: '11:45', category: '餐廳',
           title: 'Ăn Thôi 越菜午餐',
-          notes: '米芝蓮入選名店（114 Bạch Đằng，不開放訂位、週二平日提早 11:30–11:45 抵達取號入座更快）；必點越式脆皮煎餅、香茅烤豬肉串、芒果沙律及菠蘿海鮮炒飯（全海鮮/豬/雞料理，不吃牛也放心吃），飯後可順路拍對面的粉紅教堂。',
+          notes: '米芝蓮入選名店（114 Bạch Đằng，不開放訂位、週二平日提早 11:30–11:45 抵達取號入座更快）；必點越式脆皮煎餅、香茅烤豬肉串、芒果沙律及菠蘿海鮮炒飯，飯後可順路拍對面的粉紅教堂。',
           transport: '從 GO! 超市步行約 6–7 分鐘（或搭 Grab 2 分鐘）直達漢江河畔',
           costHKD: 110, mapQuery: 'An Thoi Restaurant Da Nang', done: false
         },
         {
           id: 'd4-spa', day: 4, time: '14:30', category: '按摩SPA',
-          title: 'Clover Spa Da Nang 全身精油／熱石按摩',
-          notes: '會安燈籠庭院復古風高評價 SPA（266 Trần Phú），60/75 分鐘全身精油或熱石按摩（提前預約享 7–75 折優惠），上機前徹底舒壓放鬆。',
+          title: 'Clover Spa Da Nang 精油／熱石按摩 (Booked)',
+          notes: '✅ 已預約 14:30（5人）；會安燈籠庭院復古風高評價 SPA（266 Trần Phú），60 / 90 分鐘精油或熱石全身按摩（已享 8 折優惠 / 20% off applied），上機前徹底舒壓放鬆。',
           transport: '從 Ăn Thôi 步行僅需 5 分鐘（或搭 Grab 2 分鐘）即達，按完搭 Grab 回酒店僅 4–5 分鐘',
           costHKD: 130, mapQuery: 'Clover Spa Da Nang 266 Tran Phu', done: false
         },
@@ -1419,7 +1419,7 @@
         { id: 'exp-13', name: "Pizza 4P's Indochina Da Nang", cat: '餐廳 Dining', area: '峴港市區', cost: 180, rating: '4.9', desc: '自家製手工芝士薄餅神店！布拉塔火腿薄餅與蟹肉番茄忌廉意粉必吃。', mapQuery: "Pizza 4P's Indochina Da Nang", fav: false },
         { id: 'exp-14', name: 'Le Comptoir Danang (米芝蓮法餐)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 650, rating: '4.9', desc: '法國主廚主理的精緻法式餐廳，氛圍優雅浪漫，適合閨蜜慶祝大餐。', mapQuery: 'Le Comptoir Danang', fav: true },
         { id: 'exp-15', name: 'LoCo Restaurant - Danang Seafood', cat: '餐廳 Dining', area: '峴港市區', cost: 125, rating: '4.8', desc: '漢江橋頭現代冷氣海鮮餐廳，牛油鹹蛋黃大蝦、清蒸香茅花甲水準極高。', mapQuery: 'LoCo Restaurant Danang Seafood', fav: true },
-        { id: 'exp-16', name: 'Bếp Cuốn Đà Nẵng (米芝蓮庭院越菜)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 125, rating: '4.8', desc: '庭院式精緻越菜餐廳，主打手工五彩春卷拼盤、脆皮煎餅與香茅烤豬肉（全豬/蝦/雞料理）。', mapQuery: 'Bep Cuon Da Nang', fav: true },
+        { id: 'exp-16', name: 'Bếp Cuốn Đà Nẵng (米芝蓮庭院越菜)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 125, rating: '4.8', desc: '庭院式精緻越菜餐廳，主打手工五彩春卷拼盤、脆皮煎餅與香茅烤豬肉。', mapQuery: 'Bep Cuon Da Nang', fav: true },
         { id: 'exp-17', name: 'Cô Ba Phở bò (河畔牛肉河粉)', cat: '餐廳 Dining', area: '峴港市區', cost: 50, rating: '4.6', desc: 'Bạch Đằng 河畔人氣老店，湯頭清甜濃郁，生熟牛肉河粉與石鍋河粉皆受歡迎。', mapQuery: 'Co Ba Pho Bo Da Nang', fav: false },
         { id: 'exp-18', name: 'All Seasons Buffet (龍蝦海鮮自助餐)', cat: '餐廳 Dining', area: '美溪/山茶', cost: 280, rating: '4.7', desc: '峴港熱門現烤龍蝦、生蠔及多國料理自助餐，冷氣舒適海鮮控最愛。', mapQuery: 'All Seasons Buffet Da Nang', fav: false },
         { id: 'exp-19', name: 'Morning Glory Original (會安名店)', cat: '餐廳 Dining', area: '會安古鎮', cost: 120, rating: '4.7', desc: '會安必吃經典中越料理，白玫瑰、炸雲吞及會安高樓麵最正宗。', mapQuery: 'Morning Glory Original Hoi An', fav: true },
@@ -1447,16 +1447,18 @@
         { id: 'exp-35', name: 'WONDERLUST Danang (文創選物店)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.7', desc: '白色工業風複合式空間，集合越南本地香薰、藤編袋、手工飾物與咖啡吧。', mapQuery: 'Wonderlust Danang', fav: false },
         { id: 'exp-36', name: '韓市場 (Han Market)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.4', desc: '峴港最熱鬧傳統市場，買手工藤編包、草帽、奧黛訂製及腰果伴手禮（記得議價）。', mapQuery: 'Han Market Da Nang', fav: false },
         { id: 'exp-37', name: 'GO! Da Nang (大型冷氣超市)', cat: '購物 Shopping', area: '峴港市區', cost: 0, rating: '4.6', desc: '明碼實價大型超市，掃帶皮鹽焗腰果、G7/中原咖啡、芒果乾與河粉包最齊全。', mapQuery: 'GO! Da Nang', fav: false },
+        { id: 'exp-48', name: 'Cornpink House Lingerie & Bikini (10 Mỹ Đa Đông 10)', cat: '購物 Shopping', area: '美溪/山茶', cost: 0, rating: '4.9', desc: '美溪沙灘旁 4.9★ 少女感小店（10:00–20:00），主打法式蕾絲內衣、Bralette、比堅尼與度假連身泳衣，款式甜美精緻。', mapQuery: 'Cornpink House Lingerie 10 My Da Dong 10 Da Nang', fav: true },
+        { id: 'exp-49', name: 'Salt & Sand Swimwear (214 Trần Bạch Đằng)', cat: '購物 Shopping', area: '美溪/山茶', cost: 0, rating: '4.8', desc: '美溪海灘區質感泳衣選物店（09:00–21:00），精選設計感連身泳裝、比堅尼、沙灘罩衫與草編配飾。', mapQuery: 'Salt & Sand 214 Tran Bach Dang Da Nang', fav: true },
         { id: 'exp-47', name: 'Be Bi Leather Shop (104 Trần Phú)', cat: '購物 Shopping', area: '會安古鎮', cost: 0, rating: '4.9', desc: '會安主購物街中心 4.9★ 人氣手工真皮包店，主打質感牛皮斜揹袋與卡套。', mapQuery: 'Be Bi Leather 104 Tran Phu Hoi An', fav: true },
         { id: 'exp-42', name: 'Friendly Shoe & Leather Shop (18 Trần Phú)', cat: '購物 Shopping', area: '會安古鎮', cost: 0, rating: '4.7', desc: '會安主購物街老字號手工皮革工坊，提供真皮手袋、涼鞋及量身訂製服務（數小時可取）。', mapQuery: 'Friendly shoe shop 18 Tran Phu Hoi An', fav: true },
         { id: 'exp-43', name: 'Hen Leather Shop (633 Hai Bà Trưng)', cat: '購物 Shopping', area: '會安古鎮', cost: 0, rating: '4.9', desc: '高評價手工全粒面真皮工坊，主打訂製皮鞋、真皮包款及免費燙字壓印服務（近 Phin Coffee）。', mapQuery: 'Hen Leather Shop 633 Hai Ba Trung Hoi An', fav: true },
         { id: 'exp-44', name: 'Metiseko (140 Trần Phú 法越真絲精品)', cat: '購物 Shopping', area: '會安古鎮', cost: 0, rating: '5.0', desc: '會安主購物街法越設計精品店，主打有機真絲與純棉度假洋裝、絲巾及家居織品。', mapQuery: 'Metiseko 140 Tran Phu Hoi An', fav: false },
 
         // Spas
-        { id: 'exp-38', name: 'Trees Spa Da Nang (越式護髮洗頭)', cat: '按摩 SPA', area: '美溪/山茶', cost: 125, rating: '4.9', desc: '森林系小清新 SPA，60 分鐘護髮洗頭含敷臉、肩頸按摩與熱湯茶點，性價比極高。', mapQuery: 'Trees Spa Da Nang', fav: true },
+        { id: 'exp-38', name: 'Trees Spa Da Nang (越式護髮洗頭 · KKday)', cat: '按摩 SPA', area: '美溪/山茶', cost: 125, rating: '4.9', desc: '森林系小清新 SPA，45 分鐘越式護髮洗頭（可透過 KKday 預訂），性價比極高。', mapQuery: 'Trees Spa Da Nang', fav: true },
         { id: 'exp-39', name: 'Herbal Spa Branch 1 (99–101 Phan Tứ)', cat: '按摩 SPA', area: '美溪/山茶', cost: 300, rating: '4.9', desc: '峴港頂級口碑草本水療 Branch 1，招牌草本熱石全身按摩手法專業，8 折後約 ~$300/人。', mapQuery: 'Herbal Spa 99 Phan Tu Da Nang', fav: true },
         { id: 'exp-40', name: 'Bliss Spa Da Nang (122 Yên Bái · 洗頭＋肩頸)', cat: '按摩 SPA', area: '峴港市區', cost: 130, rating: '4.9', desc: '市中心高性價比 SPA，主打越式草本洗頭吹整＋肩頸按摩，上機前清爽放鬆首選。', mapQuery: 'Bliss Spa Da Nang 122 Yen Bai', fav: true },
-        { id: 'exp-41', name: 'Clover Spa Da Nang (266 Trần Phú · 精油/熱石)', cat: '按摩 SPA', area: '峴港市區', cost: 130, rating: '4.8', desc: '會安燈籠庭院復古風 SPA，全身精油／熱石按摩提前預約享 7–75 折優惠。', mapQuery: 'Clover Spa Da Nang 266 Tran Phu', fav: true }
+        { id: 'exp-41', name: 'Clover Spa Da Nang (266 Trần Phú · 精油/熱石)', cat: '按摩 SPA', area: '峴港市區', cost: 130, rating: '4.8', desc: '會安燈籠庭院復古風 SPA，60 / 90 分鐘全身精油或熱石按摩享 8 折優惠。', mapQuery: 'Clover Spa Da Nang 266 Tran Phu', fav: true }
       ];
     }
 
@@ -2699,7 +2701,7 @@
       madamkhanh: {
         badge: '4.6★ 傳奇法包女王 · 營業至 22:00',
         title: 'Madam Khanh - The Banh Mi Queen (115 Trần Cao Vân)',
-        desc: '地址：115 Trần Cao Vân。當地人與遊客公認的會安法包雙雄之一，酥脆法包夾秘製烤豬肉、肝醬、木瓜絲與特製醬汁（有豬肉/雞肉/素食可選，不吃牛也能安心吃！）。',
+        desc: '地址：115 Trần Cao Vân。當地人與遊客公認的會安法包雙雄之一，酥脆法包夾秘製烤豬肉、肝醬、木瓜絲與特製醬汁。',
         url: 'https://www.google.com/maps/search/?api=1&query=Madam+Khanh+The+Banh+Mi+Queen+115+Tran+Cao+Van+Hoi+An'
       },
       phuong: {
